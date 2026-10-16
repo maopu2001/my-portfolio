@@ -1,6 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#fffcf3"/>
-  <rect width="64" height="64" rx="14" fill="#1a2332" fill-opacity="0.04"/>
-  <circle cx="32" cy="32" r="13" fill="none" stroke="#1a2332" stroke-width="6"/>
-  <circle cx="47" cy="17" r="8" fill="#ff4d00"/>
+  <style>
+    .bg { fill: #fffcf3; }
+    .ring { stroke: #1a2332; }
+    .dot { fill: #0284c7; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0b1120; }
+      .ring { stroke: #f8fafc; }
+      .dot { fill: #38bdf8; }
+    }
+  </style>
+  <rect width="64" height="64" rx="14" class="bg"/>
+  <circle cx="32" cy="32" r="13" fill="none" stroke-width="6" class="ring"/>
+  <circle cx="47" cy="17" r="8" class="dot"/>
 </svg>
