@@ -193,9 +193,6 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                     sizes="(max-width: 1024px) 100vw, 256px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute top-2 left-2 rounded-full bg-background/90 px-2.5 py-0.5 font-mono text-[0.65rem] text-accent-strong border border-border backdrop-blur-md font-semibold">
-                    {project.categoryLabel}
-                  </div>
                 </div>
               )}
 

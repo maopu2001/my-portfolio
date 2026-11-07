@@ -36,7 +36,8 @@ export function Navbar() {
     <>
       {/* 1. DESKTOP FLOATING NAVBAR (lg+) - Full, spacious, comfortable proportions */}
       <header className="fixed inset-x-0 top-5 z-50 flex justify-center px-4 max-lg:hidden">
-        <div className="flex items-center justify-between gap-6 xl:gap-8 rounded-full border border-border bg-background/90 px-6 py-2.5 backdrop-blur-xl shadow-md transition-all duration-300 hover:border-accent/50">
+        <div className="h-22 absolute -top-5 left-0 right-0 bg-linear-to-b from-background to-background/0" />
+        <div className="h-12 flex items-center justify-between gap-6 xl:gap-8 rounded-full border border-border bg-background/90 pl-5 pr-3 backdrop-blur-xl shadow-md transition-all duration-300 hover:border-accent/50">
           {/* Logo / Home Link */}
           <Link
             href="/"
@@ -102,16 +103,17 @@ export function Navbar() {
 
       {/* 2. MOBILE TOP BAR (Mobile only: Logo on left + Search & Theme on right) */}
       <header className="fixed inset-x-0 top-3 z-40 flex items-center justify-between px-4 lg:hidden pointer-events-none">
+        <div className="h-16 absolute -top-3 left-0 right-0 bg-linear-to-b from-background to-background/0" />
         <Link
           href="/"
-          className="pointer-events-auto flex items-center gap-2 rounded-full border border-border bg-background/90 px-3.5 py-1.5 backdrop-blur-xl shadow-sm font-mono text-xs font-semibold text-foreground active:scale-95 transition-transform"
+          className="h-10 pointer-events-auto flex items-center gap-2 rounded-full border border-border bg-background/90 px-5 py-1.5 backdrop-blur-xl shadow-sm font-mono text-xs font-semibold text-foreground active:scale-95 transition-transform"
           aria-label={`${profile.name} Home`}
         >
           <span className="flex h-2 w-2 rounded-full bg-accent animate-pulse" />
           <span>{profile.name}</span>
         </Link>
 
-        <div className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-border bg-background/90 p-1 backdrop-blur-xl shadow-sm">
+        <div className="h-10 pointer-events-auto flex items-center gap-1.5 rounded-full border border-border bg-background/90 p-1 backdrop-blur-xl shadow-sm">
           <button
             type="button"
             onClick={openCommandPalette}
@@ -158,6 +160,8 @@ export function Navbar() {
           })}
         </div>
       </nav>
+
+      <div className="h-10 fixed z-49 bottom-0 left-0 right-0 bg-linear-to-t from-background to-background/0" />
     </>
   );
 }

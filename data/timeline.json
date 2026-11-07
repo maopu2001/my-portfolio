@@ -17,32 +17,42 @@
       {
         "title": "Exam Studio",
         "slug": "exam-ques-gen",
-        "category": "WebAssembly Studio"
+        "category": "WebAssembly Studio / Software"
       },
       {
         "title": "Zero-Label Microscopy Anomaly Detection",
         "slug": "zero-label-microscopy-thesis",
-        "category": "Vision Thesis Research"
+        "category": "Computer Vision / AI Research"
       },
       {
         "title": "Teach Easy",
         "slug": "teach-easy",
-        "category": "E-Commerce Platform"
+        "category": "Web Platform / E-Commerce"
       },
       {
         "title": "CGPA Buddy",
         "slug": "cgpa-buddy",
-        "category": "Web Application"
+        "category": "Web Application / Utility"
+      },
+      {
+        "title": "Shimana (সীমানা)",
+        "slug": "shimana",
+        "category": "Interactive Map Game"
       },
       {
         "title": "VoltCalc",
         "slug": "voltcalc",
-        "category": "Web Application"
+        "category": "Web Application / Utility"
       },
       {
         "title": "RMSTU Notice Hub Reimagined",
         "slug": "rmstu-notice-hub-reimagined",
-        "category": "Web Application"
+        "category": "Web Application / Portal"
+      },
+      {
+        "title": "RMSTU CSE Department Tour 2026",
+        "slug": "cse-department-tour-2026",
+        "category": "University Portal / Event App"
       }
     ]
   },
@@ -69,12 +79,22 @@
       {
         "title": "RMSTU Transport Management System",
         "slug": "rmstu-bus-management-system",
-        "category": "Full-Stack Web App"
+        "category": "Full-Stack Web Application"
       },
       {
         "title": "Offline-First News PWA",
         "slug": "pwa-offline-news-app",
-        "category": "Web Application"
+        "category": "Offline PWA / Web Application"
+      },
+      {
+        "title": "Students Attendance Tracker",
+        "slug": "students-attendance-tracker",
+        "category": "Academic Utility Tool"
+      },
+      {
+        "title": "Computer Networks Error Detection Tool",
+        "slug": "error-detection-calculator",
+        "category": "CS Utility Tool"
       }
     ]
   },
@@ -96,17 +116,17 @@
       {
         "title": "Question Vault RMSTU",
         "slug": "question-vault-rmstu",
-        "category": "University App"
+        "category": "University Archive / Web App"
       },
       {
-        "title": "Library Management System",
+        "title": "Full-Stack Library Management System",
         "slug": "library-management-system",
-        "category": "Full-Stack"
+        "category": "Full-Stack Web Application"
       },
       {
-        "title": "Prize Bond Checker",
+        "title": "Bangladesh Prize Bond Checker",
         "slug": "price-bond-checker",
-        "category": "Utility Tool"
+        "category": "Financial Utility Tool"
       }
     ]
   },
@@ -117,8 +137,14 @@
     "description": "Learned modern web technologies including JavaScript, React, and backend APIs. Achieved Top 10 Finalist standing in the 14th National Undergraduate Mathematics Olympiad (NUMO 2023) Chattogram Regional Round.",
     "focus": "JavaScript, React, REST APIs, Mathematics Olympiad",
     "projects": [
-      { "title": "NUMO 2023 Top 10 Regional Finalist", "category": "Mathematics" },
-      { "title": "Frontend Projects & UI Practice", "category": "Web Engineering" },
+      {
+        "title": "NUMO 2023 Top 10 Regional Finalist",
+        "category": "Mathematics"
+      },
+      {
+        "title": "Frontend Projects & UI Practice",
+        "category": "Web Engineering"
+      },
       { "title": "REST API Implementations", "category": "Backend" }
     ]
   },
@@ -129,7 +155,10 @@
     "description": "Started CS undergraduate studies at RMSTU. Solved problem sets on Codeforces, LightOJ, and Beecrowd to build strong algorithm and data structure fundamentals in C++.",
     "focus": "C++, Data Structures, Algorithms, Problem Solving",
     "projects": [
-      { "title": "Codeforces Problem Archive", "category": "Competitive Programming" },
+      {
+        "title": "Codeforces Problem Archive",
+        "category": "Competitive Programming"
+      },
       { "title": "LightOJ Solutions", "category": "Algorithms" },
       { "title": "Beecrowd Repository", "category": "C++ Practice" }
     ]

@@ -1,5 +1,158 @@
 [
   {
+    "slug": "shimana",
+    "title": "Shimana (সীমানা)",
+    "tagline": "Interactive geographic map-guessing game and atlas with dynamic proximity feedback and offline PWA capability.",
+    "description": "I built Shimana (সীমানা) to transform geography education into an engaging game, enabling players to master 64 Bangladesh districts and 195 world countries through distance, compass bearing, and neighbor clues.",
+    "longDescription": "Shimana (সীমানা) is an interactive geographic map-guessing game and exploratory atlas inspired by daily puzzle games. It features dual arenas covering all 64 districts of Bangladesh and 195 nations globally. Powered by custom spherical geodesy calculations (Haversine formula and forward bearing math) and vector TopoJSON rendering via react-simple-maps, d3-geo, and d3-zoom, the game provides real-time proximity feedback (distance in kilometers, 8-point compass bearing arrows, and heat-map color tiers). It includes a synchronized Daily Mystery challenge with deterministic PRNG hashing, an unlimited Detective practice mode, three difficulty levels, a comprehensive interactive map explorer with click-to-pan dossiers, full bilingual English/Bengali localization, and an offline-first PWA architecture.",
+    "category": "web",
+    "categoryLabel": "Interactive Map Game",
+    "year": 2026,
+    "status": "Active Production",
+    "featured": true,
+    "displayOrder": 2,
+    "technologies": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Zustand",
+      "react-simple-maps",
+      "d3-geo",
+      "d3-zoom",
+      "TopoJSON",
+      "PWA Service Worker",
+      "Radix UI",
+      "Lucide React"
+    ],
+    "github": "https://github.com/maopu2001/map-learning-game",
+    "demo": "https://shimana.maopu.com.bd",
+    "image": "/images/shimana.webp",
+    "problem": "Learning regional and global geography through rote memorization often fails to build spatial intuition, while existing geography games lack localized regional depth for Bangladesh or offline support.",
+    "features": [
+      "Two distinct geographic arenas: 64 Bangladesh districts (with 8 divisions and cultural trivia) and 195 world countries",
+      "Spherical geodesy calculation engine computing Haversine distance, great-circle initial bearing, and 8-point compass navigation",
+      "Three difficulty scaling tiers: Easy (8 guesses with division/continent hints), Normal (6 guesses), and Hard (5 guesses)",
+      "Seeded daily challenge mode with deterministic PRNG synchronization alongside unlimited Detective practice mode",
+      "Interactive vector map explorer powered by react-simple-maps, d3-geo, and d3-zoom with click-to-pan neighboring territory dossiers",
+      "Bilingual interface with complete English and Bengali (বাংলা) localization across all district dossiers, country profiles, and clues",
+      "Offline-first PWA with custom service worker manifest and dedicated /offline fallback route",
+      "Client-side persistent game state and streak tracking using Zustand and localStorage"
+    ],
+    "architecture": "Built with Next.js 16 App Router and React 19. Vector maps render TopoJSON geometries via react-simple-maps, d3-geo projections, and d3-zoom behaviors. Spatial distance and compass azimuths run client-side through spherical trigonometry (Haversine formula and forward bearing math). Daily targets are deterministically synchronized using a string-hashing pseudo-random number generator, while game state, statistics, and guess history persist via Zustand.",
+    "challenges": [
+      "Optimizing interactive vector rendering of complex multi-polygon TopoJSON district and country boundaries on mobile browsers without frame drops during pinch-to-zoom.",
+      "Calculating accurate spatial bearings and distance metrics across the International Date Line and between fragmented island nations with maritime neighbor relations.",
+      "Designing an offline PWA caching architecture capable of storing high-resolution TopoJSON boundary files for instant map loads without network access."
+    ],
+    "lessons": [
+      "Combining vector topology (TopoJSON) with mathematical distance/bearing feedback creates an engaging spatial learning experience with zero server compute.",
+      "Seeded hash functions enable synchronized daily multiplayer puzzles purely on the client side without requiring backend database coordination."
+    ],
+    "relatedProjects": ["exam-ques-gen", "voltcalc", "pwa-offline-news-app"]
+  },
+  {
+    "slug": "cgpa-buddy",
+    "title": "CGPA Buddy",
+    "tagline": "GPA/CGPA calculator tailored for university department credit structures.",
+    "description": "I built CGPA Buddy to make semester-wise CGPA calculation easier for RMSTU students, eliminating manual course entry by providing pre-configured department course structures.",
+    "longDescription": "I built CGPA Buddy to solve a practical issue for students at RMSTU: calculating semester GPA accurately when course credits and grading rules differ across departments. Instead of forcing users to re-type course names and credit weights every semester, it provides department presets alongside a custom structure builder and quick cumulative calculator.",
+    "category": "web",
+    "categoryLabel": "Web Application / Utility",
+    "year": 2026,
+    "status": "Active Production",
+    "featured": true,
+    "displayOrder": 3,
+    "technologies": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Recharts",
+      "@react-pdf/renderer",
+      "Zod"
+    ],
+    "github": "https://github.com/maopu2001/cgpa_buddy",
+    "demo": "https://cgpa-buddy.maopu.com.bd",
+    "image": "/images/cgpa-buddy.webp",
+    "problem": "Students at RMSTU had no single tool configured for department-specific credit structures and theory/lab splits, requiring repetitive manual entry on generic calculator websites.",
+    "features": [
+      "RMSTU department presets with pre-filled semester course lists and credit weights",
+      "Custom calculator mode for building dynamic semester and course grids",
+      "Simple calculator for quick cumulative GPA estimation",
+      "GPA trend chart visualizations built with Recharts",
+      "Server-side transcript PDF export via Next.js route handler and @react-pdf/renderer",
+      "Local browser storage persistence without requiring account registration"
+    ],
+    "architecture": "Built with Next.js 16 App Router. State is maintained locally in the browser for instant calculations, while PDF generation runs on a server POST route (/api/pdf) using Zod validation schemas.",
+    "challenges": [
+      "Structuring state to handle both fixed department templates and arbitrary user-defined semester grids.",
+      "Ensuring IEEE floating-point precision matches the university's official 4.00 grading scale."
+    ],
+    "lessons": [
+      "Removing mandatory user sign-up increases utility app usage.",
+      "Validating PDF payloads with Zod on the server prevents broken document renders."
+    ],
+    "relatedProjects": [
+      "exam-ques-gen",
+      "question-vault-rmstu",
+      "rmstu-notice-hub-reimagined",
+      "voltcalc",
+      "shimana"
+    ]
+  },
+  {
+    "slug": "voltcalc",
+    "title": "VoltCalc",
+    "tagline": "Bangladesh electricity bill calculator and household load auditor under BERC LT-A tariff.",
+    "description": "I built VoltCalc to calculate, simulate, and analyze residential electricity bills under official BERC LT-A stepped tariffs, including reverse prepaid estimation and appliance duty-cycle auditing.",
+    "longDescription": "VoltCalc is a high-precision, client-side web application designed for Bangladeshi consumers across DPDC, DESCO, BPDB, NESCO, WZPDCL, and BREB meters. It implements official Bangladesh Energy Regulatory Commission (BERC) LT-A domestic stepped tariff slabs (including Life Line 0–50 kWh, stepped rates up to >600 kWh, ৳42/kW demand charges, 0.5% timely payment rebates, and 5.0% statutory VAT). Features forward bill calculation, reverse prepaid meter simulation (Taka to units), and an appliance-level household load auditor with compressor duty-cycle modeling, phantom load tracking, diversity-factored sanctioned load estimation, and what-if scenario forecasting.",
+    "category": "web",
+    "categoryLabel": "Web Application / Utility",
+    "year": 2026,
+    "status": "Active Production",
+    "featured": true,
+    "displayOrder": 4,
+    "technologies": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Recharts",
+      "shadcn/ui",
+      "Lucide React",
+      "useSyncExternalStore"
+    ],
+    "github": "https://github.com/maopu2001/electricity-bill-calculator",
+    "demo": "https://voltcalc.maopu.com.bd",
+    "image": "/images/voltcalc.webp",
+    "problem": "Bangladeshi consumers struggle to predict stepped-tier electricity bills, decode complex statutory adjustments (demand charge, 0.5% rebate, 5% VAT), reverse-engineer prepaid meter recharges, or audit household appliance power consumption.",
+    "features": [
+      "Official BERC LT-A domestic tariff matrix with Life Line (0–50 units) and progressive tiers up to >600 units",
+      "Statutory charge calculations: ৳42.00/kW demand charge, 0.5% rebate, and 5.0% post-rebate VAT",
+      "Reverse prepaid calculator inverting VAT, rebate, and fixed charges to compute exact kWh units from Taka recharge",
+      "Household appliance load auditor with Bangladeshi wattage defaults, compressor duty cycles, and vampire standby tracking",
+      "Sanctioned demand load estimator applying ~65% diversity factor on connected peak load",
+      "Interactive what-if simulator testing runtime adjustments and visualizing instant monthly kWh/Taka savings",
+      "100% client-side zero-latency architecture with persistent state synchronization using useSyncExternalStore and localStorage"
+    ],
+    "architecture": "Built with Next.js 16 App Router and React 19. Forward and reverse tariff calculation algorithms run entirely client-side with zero external latency. State management synchronizes form inputs, custom appliance configurations, and pre-built household templates across tabs using useSyncExternalStore and localStorage.",
+    "challenges": [
+      "Designing exact inverted math engine to reverse-engineer progressive stepped tariff slabs from gross recharge amounts including VAT and rebate deductions.",
+      "Accurately modeling non-linear appliance duty cycles (compressor/thermostat cycling) and standby vampire power."
+    ],
+    "lessons": [
+      "Client-side pure mathematical models provide instant feedback with zero server costs and total user data privacy.",
+      "Decoupling calculation engines from UI components enables seamless forward, reverse, and appliance load synchronization."
+    ],
+    "relatedProjects": [
+      "cgpa-buddy",
+      "exam-ques-gen",
+      "error-detection-calculator",
+      "shimana"
+    ]
+  },
+  {
     "slug": "exam-ques-gen",
     "title": "Exam Studio",
     "tagline": "Automated Bengali XeLaTeX examination studio in pure client-side WebAssembly.",
@@ -48,106 +201,7 @@
       "Heavy computational workloads like LaTeX typesetting can run entirely on client machines with WebAssembly and Web Workers, eliminating server scaling costs.",
       "Decoupling font shaping and asset management into dedicated worker threads keeps the editor UI responsive at 60 FPS."
     ],
-    "relatedProjects": ["question-vault-rmstu", "cgpa-buddy"]
-  },
-  {
-    "slug": "cgpa-buddy",
-    "title": "CGPA Buddy",
-    "tagline": "GPA/CGPA calculator tailored for university department credit structures.",
-    "description": "I built CGPA Buddy to make semester-wise CGPA calculation easier for RMSTU students, eliminating manual course entry by providing pre-configured department course structures.",
-    "longDescription": "I built CGPA Buddy to solve a practical issue for students at RMSTU: calculating semester GPA accurately when course credits and grading rules differ across departments. Instead of forcing users to re-type course names and credit weights every semester, it provides department presets alongside a custom structure builder and quick cumulative calculator.",
-    "category": "web",
-    "categoryLabel": "Web Application / Utility",
-    "year": 2026,
-    "status": "Active Production",
-    "featured": true,
-    "displayOrder": 2,
-    "technologies": [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "Recharts",
-      "@react-pdf/renderer",
-      "Zod"
-    ],
-    "github": "https://github.com/maopu2001/cgpa_buddy",
-    "demo": "https://cgpa-buddy.maopu.com.bd",
-    "image": "/images/cgpa-buddy.webp",
-    "problem": "Students at RMSTU had no single tool configured for department-specific credit structures and theory/lab splits, requiring repetitive manual entry on generic calculator websites.",
-    "features": [
-      "RMSTU department presets with pre-filled semester course lists and credit weights",
-      "Custom calculator mode for building dynamic semester and course grids",
-      "Simple calculator for quick cumulative GPA estimation",
-      "GPA trend chart visualizations built with Recharts",
-      "Server-side transcript PDF export via Next.js route handler and @react-pdf/renderer",
-      "Local browser storage persistence without requiring account registration"
-    ],
-    "architecture": "Built with Next.js 16 App Router. State is maintained locally in the browser for instant calculations, while PDF generation runs on a server POST route (/api/pdf) using Zod validation schemas.",
-    "challenges": [
-      "Structuring state to handle both fixed department templates and arbitrary user-defined semester grids.",
-      "Ensuring IEEE floating-point precision matches the university's official 4.00 grading scale."
-    ],
-    "lessons": [
-      "Removing mandatory user sign-up increases utility app usage.",
-      "Validating PDF payloads with Zod on the server prevents broken document renders."
-    ],
-    "relatedProjects": [
-      "exam-ques-gen",
-      "question-vault-rmstu",
-      "rmstu-notice-hub-reimagined",
-      "voltcalc"
-    ]
-  },
-  {
-    "slug": "voltcalc",
-    "title": "VoltCalc",
-    "tagline": "Bangladesh electricity bill calculator and household load auditor under BERC LT-A tariff.",
-    "description": "I built VoltCalc to calculate, simulate, and analyze residential electricity bills under official BERC LT-A stepped tariffs, including reverse prepaid estimation and appliance duty-cycle auditing.",
-    "longDescription": "VoltCalc is a high-precision, client-side web application designed for Bangladeshi consumers across DPDC, DESCO, BPDB, NESCO, WZPDCL, and BREB meters. It implements official Bangladesh Energy Regulatory Commission (BERC) LT-A domestic stepped tariff slabs (including Life Line 0–50 kWh, stepped rates up to >600 kWh, ৳42/kW demand charges, 0.5% timely payment rebates, and 5.0% statutory VAT). Features forward bill calculation, reverse prepaid meter simulation (Taka to units), and an appliance-level household load auditor with compressor duty-cycle modeling, phantom load tracking, diversity-factored sanctioned load estimation, and what-if scenario forecasting.",
-    "category": "web",
-    "categoryLabel": "Web Application / Utility",
-    "year": 2026,
-    "status": "Active Production",
-    "featured": true,
-    "displayOrder": 3,
-    "technologies": [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "Recharts",
-      "shadcn/ui",
-      "Lucide React",
-      "useSyncExternalStore"
-    ],
-    "github": "https://github.com/maopu2001/electricity-bill-calculator",
-    "demo": "https://voltcalc.maopu.com.bd",
-    "image": "/images/voltcalc.webp",
-    "problem": "Bangladeshi consumers struggle to predict stepped-tier electricity bills, decode complex statutory adjustments (demand charge, 0.5% rebate, 5% VAT), reverse-engineer prepaid meter recharges, or audit household appliance power consumption.",
-    "features": [
-      "Official BERC LT-A domestic tariff matrix with Life Line (0–50 units) and progressive tiers up to >600 units",
-      "Statutory charge calculations: ৳42.00/kW demand charge, 0.5% rebate, and 5.0% post-rebate VAT",
-      "Reverse prepaid calculator inverting VAT, rebate, and fixed charges to compute exact kWh units from Taka recharge",
-      "Household appliance load auditor with Bangladeshi wattage defaults, compressor duty cycles, and vampire standby tracking",
-      "Sanctioned demand load estimator applying ~65% diversity factor on connected peak load",
-      "Interactive what-if simulator testing runtime adjustments and visualizing instant monthly kWh/Taka savings",
-      "100% client-side zero-latency architecture with persistent state synchronization using useSyncExternalStore and localStorage"
-    ],
-    "architecture": "Built with Next.js 16 App Router and React 19. Forward and reverse tariff calculation algorithms run entirely client-side with zero external latency. State management synchronizes form inputs, custom appliance configurations, and pre-built household templates across tabs using useSyncExternalStore and localStorage.",
-    "challenges": [
-      "Designing exact inverted math engine to reverse-engineer progressive stepped tariff slabs from gross recharge amounts including VAT and rebate deductions.",
-      "Accurately modeling non-linear appliance duty cycles (compressor/thermostat cycling) and standby vampire power."
-    ],
-    "lessons": [
-      "Client-side pure mathematical models provide instant feedback with zero server costs and total user data privacy.",
-      "Decoupling calculation engines from UI components enables seamless forward, reverse, and appliance load synchronization."
-    ],
-    "relatedProjects": [
-      "cgpa-buddy",
-      "exam-ques-gen",
-      "error-detection-calculator"
-    ]
+    "relatedProjects": ["question-vault-rmstu", "cgpa-buddy", "shimana"]
   },
   {
     "slug": "question-vault-rmstu",
@@ -156,11 +210,11 @@
     "description": "I developed Question Vault to centralize historical mid-term and final exam question papers for RMSTU students, categorized by faculty, department, and course.",
     "longDescription": "Question Vault replaces informal chat groups and lost physical question copies with a structured digital archive. It organizes exam papers across faculties, departments, degrees, and courses, featuring search, paper bundling, and role-based access for student uploads and admin approvals.",
     "category": "university",
-    "categoryLabel": "Web Application / University",
+    "categoryLabel": "University Archive / Web App",
     "year": 2024,
     "status": "Production",
     "featured": true,
-    "displayOrder": 4,
+    "displayOrder": 5,
     "technologies": [
       "Next.js",
       "MongoDB",
@@ -207,7 +261,7 @@
     "year": 2025,
     "status": "Completed",
     "featured": true,
-    "displayOrder": 5,
+    "displayOrder": 6,
     "technologies": [
       "Next.js",
       "MongoDB",
@@ -250,7 +304,7 @@
     "year": 2026,
     "status": "Undergraduate Thesis",
     "featured": true,
-    "displayOrder": 6,
+    "displayOrder": 7,
     "technologies": [
       "PyTorch 2.2",
       "Python 3.12",
@@ -288,11 +342,11 @@
     "description": "I built RMSTU Notice Hub to provide a fast, searchable portal for university announcements with category filters and inline PDF viewing.",
     "longDescription": "Official university notices were previously posted across scattered web pages as raw PDF links. I built Notice Hub using TanStack Start to scrape, structure, and render announcements into a clean, searchable interface.",
     "category": "web",
-    "categoryLabel": "Web Application",
+    "categoryLabel": "Web Application / Portal",
     "year": 2026,
     "status": "Completed",
     "featured": true,
-    "displayOrder": 7,
+    "displayOrder": 8,
     "technologies": [
       "React 19",
       "TanStack Start",
@@ -330,11 +384,11 @@
     "description": "I built this web application for the Sundarban tour organized by the CSE Department at RMSTU, featuring bilingual content, schedules, and payment info.",
     "longDescription": "Coordinating the department tour required sharing schedules, guidelines, and bKash/Bank payment details. I built a dedicated bilingual web app so students and faculty could access all information and register easily.",
     "category": "university",
-    "categoryLabel": "Web Application / University",
+    "categoryLabel": "University Portal / Event App",
     "year": 2026,
     "status": "Completed",
     "featured": true,
-    "displayOrder": 8,
+    "displayOrder": 9,
     "technologies": [
       "Next.js 16",
       "TypeScript",
@@ -374,7 +428,7 @@
     "year": 2026,
     "status": "Active Production",
     "featured": false,
-    "displayOrder": 9,
+    "displayOrder": 10,
     "technologies": [
       "Next.js",
       "React.js",
@@ -408,11 +462,11 @@
     "description": "I worked as Full-Stack Developer, DBA, and Security Analyst in a team project to build the official conference management system for ICBC 2025 at RMSTU.",
     "longDescription": "Developed for the International Conference on Blockchain and Computing (ICBC 2025) hosted by RMSTU. Handled research paper submission pipelines, reviewer evaluation assignments, secure credential management, and reliable database transactions.",
     "category": "university",
-    "categoryLabel": "Web Platform / Academic Conference",
+    "categoryLabel": "Academic Conference Portal",
     "year": 2025,
     "status": "Completed",
     "featured": false,
-    "displayOrder": 10,
+    "displayOrder": 11,
     "technologies": [
       "Next.js",
       "React.js",
@@ -446,11 +500,11 @@
     "description": "I built an offline-first news reader PWA for Web Engineering Lab (CSE-3106) to allow reading articles without an active internet connection.",
     "longDescription": "Built using custom service workers and IndexedDB. Articles fetched online are cached locally so users can continue reading during network disconnections.",
     "category": "web",
-    "categoryLabel": "Web Application / Lab Project",
+    "categoryLabel": "Offline PWA / Web Application",
     "year": 2025,
     "status": "Completed",
     "featured": false,
-    "displayOrder": 11,
+    "displayOrder": 12,
     "technologies": [
       "Next.js 15",
       "TypeScript",
@@ -472,7 +526,8 @@
     ],
     "lessons": [
       "Offline applications require clear visual indicators so users know content is cached."
-    ]
+    ],
+    "relatedProjects": ["shimana"]
   },
   {
     "slug": "students-attendance-tracker",
@@ -480,11 +535,11 @@
     "tagline": "Web utility for logging and calculating student course attendance.",
     "description": "I built a frontend attendance tracker to help instructors record class attendance, calculate eligibility percentages, and flag low attendance.",
     "category": "tool",
-    "categoryLabel": "Utility Tool",
+    "categoryLabel": "Academic Utility Tool",
     "year": 2025,
     "status": "Completed",
     "featured": false,
-    "displayOrder": 12,
+    "displayOrder": 13,
     "technologies": ["Next.js", "TypeScript", "Tailwind CSS"],
     "github": "https://github.com/maopu2001/StudentsAttendanceTracker",
     "problem": "Calculating exam eligibility percentages manually from paper attendance sheets is slow and error-prone.",
@@ -506,7 +561,7 @@
     "year": 2025,
     "status": "Completed",
     "featured": false,
-    "displayOrder": 13,
+    "displayOrder": 14,
     "technologies": ["React", "TypeScript", "Tailwind CSS"],
     "github": "https://github.com/maopu2001/error-detection-calculator",
     "demo": "https://error-detection-calculator.vercel.app",
@@ -530,11 +585,11 @@
     "tagline": "Web tool for batch checking government prize bond numbers.",
     "description": "I built a tool to store prize bond numbers locally and automatically check them against draw result databases.",
     "category": "tool",
-    "categoryLabel": "Web Utility",
+    "categoryLabel": "Financial Utility Tool",
     "year": 2024,
     "status": "Completed",
     "featured": false,
-    "displayOrder": 14,
+    "displayOrder": 15,
     "technologies": ["JavaScript", "Web Storage API", "Tailwind CSS"],
     "github": "https://github.com/maopu2001/priceBondChecker",
     "demo": "https://price-bond-checker.vercel.app",
@@ -555,11 +610,11 @@
     "tagline": "Node.js & Express REST API with MongoDB for managing book loans.",
     "description": "I built a RESTful full-stack application to track book inventory, student loans, and return dates.",
     "category": "software",
-    "categoryLabel": "Full-Stack Application",
+    "categoryLabel": "Full-Stack Web Application",
     "year": 2024,
     "status": "Completed",
     "featured": false,
-    "displayOrder": 15,
+    "displayOrder": 16,
     "technologies": [
       "Node.js",
       "Express",

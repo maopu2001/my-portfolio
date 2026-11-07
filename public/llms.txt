@@ -29,6 +29,7 @@
 
 ## Core Technical Projects
 - Exam Studio: Next-generation in-browser XeLaTeX question generation system with WebAssembly compilation and live typography preview (React, TypeScript, WebAssembly).
+- Shimana (সীমানা): Interactive map-guessing game and geographic atlas for 64 Bangladesh districts and 195 world countries with Haversine distance, compass bearing feedback, bilingual interface, and offline PWA capability (Next.js 16, React 19, TypeScript, Tailwind CSS v4, react-simple-maps, Zustand).
 - Teach Easy: Offline-first student assessment and attendance tracking platform tailored for classroom educators.
 - CGPA Buddy: University grading policy forecaster and academic goal calculation manager.
 - VoltCalc: Bangladesh electricity bill calculator and household appliance energy auditor with official BERC LT-A tariff slabs, reverse prepaid meter estimation, and duty-cycle modeling (Next.js 16, React 19, TypeScript, Tailwind CSS v4, Recharts).

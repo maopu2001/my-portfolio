@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Poppins, Space_Grotesk, JetBrains_Mono, Noto_Serif_Bengali } from "next/font/google";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -27,6 +27,13 @@ const spaceGrotesk = Space_Grotesk({
 const mono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+});
+
+const notoSerifBengali = Noto_Serif_Bengali({
+  variable: "--font-noto-serif-bengali",
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const viewport: Viewport = {
@@ -116,7 +123,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(poppins.variable, spaceGrotesk.variable, mono.variable)}
+      className={cn(
+        poppins.variable,
+        spaceGrotesk.variable,
+        mono.variable,
+        notoSerifBengali.variable,
+      )}
       suppressHydrationWarning
     >
       <head>

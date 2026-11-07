@@ -36,9 +36,9 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans: var(--font-poppins);
-  --font-serif: var(--font-space-grotesk);
-  --font-heading: var(--font-space-grotesk);
+  --font-sans: var(--font-poppins), var(--font-noto-serif-bengali), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-space-grotesk), var(--font-noto-serif-bengali), system-ui, -apple-system, BlinkMacSystemFont, serif;
+  --font-heading: var(--font-space-grotesk), var(--font-noto-serif-bengali), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-mono);
 
   --radius-lg: var(--radius);

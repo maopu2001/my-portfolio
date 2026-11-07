@@ -39,9 +39,6 @@ export function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
               No Preview
             </div>
           )}
-          <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 rounded-full bg-background/90 px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[0.65rem] sm:text-[0.7rem] text-accent-strong border border-border backdrop-blur-md font-semibold">
-            {project.categoryLabel}
-          </div>
         </div>
 
         {/* Project Details */}
