@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mail, ArrowUpRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon, FacebookIcon } from "@/components/icons/BrandIcons";
 import { Section } from "@/components/Section";
+import { ContactForm } from "@/components/ContactForm";
 import { profile } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -56,8 +57,15 @@ export default function ContactPage() {
   return (
     <>
       <Section
-        title="Get in Touch"
-        subtitle="Open to engineering collaboration, research discussions in computer vision, and academic opportunities."
+        title="Send a Message"
+        subtitle="Have an inquiry, project proposal, or academic collaboration in mind? Drop a message below."
+      >
+        <ContactForm />
+      </Section>
+
+      <Section
+        title="Direct Channels"
+        subtitle="Prefer direct communication? Feel free to reach out via these channels."
       >
         <div className="grid gap-4 sm:grid-cols-2">
           {contactItems.map((item) => {
