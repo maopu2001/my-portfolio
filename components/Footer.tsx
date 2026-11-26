@@ -9,22 +9,24 @@ import {
 } from "@/components/icons/BrandIcons";
 import { profile } from "@/lib/content";
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export function Footer() {
   return (
     <footer className="border-t border-border bg-background/80 transition-colors max-md:pb-24">
       {/* Big CTA band — Aditya Gupta language: giant uppercase closing question */}
-      <div className="px-6 py-16 sm:py-20 text-center">
+      <div className="px-6 py-16 text-center sm:py-20">
         <FadeIn direction="up" duration={0.45}>
-          <p className="font-mono text-[0.68rem] sm:text-xs font-semibold text-accent-strong tracking-widest uppercase mb-3">
+          <p className="mb-3 font-mono text-[0.68rem] font-semibold tracking-widest text-accent-strong uppercase sm:text-xs">
             Interested in
           </p>
-          <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground uppercase leading-[0.95]">
+          <h2 className="font-serif text-3xl leading-[0.95] font-bold tracking-tight text-foreground uppercase sm:text-5xl lg:text-6xl">
             Working Together?
           </h2>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-primary-hover hover:-translate-y-0.5 shadow-md shadow-accent/25"
+              className="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-md shadow-accent/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover"
             >
               Get in Touch →
             </Link>
@@ -50,37 +52,37 @@ export function Footer() {
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
               <Link
                 href="/projects"
-                className="hover:text-accent-strong transition-colors"
+                className="transition-colors hover:text-accent-strong"
               >
                 Projects
               </Link>
               <Link
                 href="/research"
-                className="hover:text-accent-strong transition-colors"
+                className="transition-colors hover:text-accent-strong"
               >
                 Research
               </Link>
               <Link
                 href="/experiments"
-                className="hover:text-accent-strong transition-colors"
+                className="transition-colors hover:text-accent-strong"
               >
                 Experiments
               </Link>
               <Link
                 href="/journey"
-                className="hover:text-accent-strong transition-colors"
+                className="transition-colors hover:text-accent-strong"
               >
                 Journey
               </Link>
               <Link
                 href="/about"
-                className="hover:text-accent-strong transition-colors"
+                className="transition-colors hover:text-accent-strong"
               >
                 About
               </Link>
               <Link
                 href="/cv"
-                className="hover:text-accent-strong transition-colors"
+                className="transition-colors hover:text-accent-strong"
               >
                 CV
               </Link>
@@ -91,7 +93,7 @@ export function Footer() {
                 href={profile.socialLinks.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-accent-strong transition-colors"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-accent-strong"
               >
                 <GithubIcon className="size-3.5" />
                 <span>GitHub</span>
@@ -100,7 +102,7 @@ export function Footer() {
                 href={profile.socialLinks.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-accent-strong transition-colors"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-accent-strong"
               >
                 <LinkedinIcon className="size-3.5" />
                 <span>LinkedIn</span>
@@ -110,7 +112,7 @@ export function Footer() {
                   href={profile.socialLinks.orcid}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-accent-strong transition-colors"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-accent-strong"
                 >
                   <OrcidIcon className="size-3.5" />
                   <span>ORCID</span>
@@ -121,7 +123,7 @@ export function Footer() {
                   href={profile.socialLinks.facebook}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-accent-strong transition-colors"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-accent-strong"
                 >
                   <FacebookIcon className="size-3.5" />
                   <span>Facebook</span>
@@ -131,9 +133,9 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mx-auto mt-8 max-w-4xl border-t border-border pt-6 text-xs text-faint text-center">
+        <div className="mx-auto mt-8 max-w-4xl border-t border-border pt-6 text-center text-xs text-faint">
           <p>
-            © {new Date().getFullYear()} {profile.name}. Personal Engineering
+            © {CURRENT_YEAR} {profile.name}. Personal Engineering
             Portfolio.
           </p>
         </div>

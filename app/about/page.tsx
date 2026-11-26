@@ -34,9 +34,9 @@ export default function AboutPage() {
       >
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Main Story Column */}
-          <div className="space-y-6 lg:col-span-8 text-muted-foreground text-base leading-relaxed">
-            <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-sm">
-              <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+          <div className="space-y-6 text-base leading-relaxed text-muted-foreground lg:col-span-8">
+            <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+              <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
                 Who I Am
               </h2>
               <p>
@@ -70,42 +70,42 @@ export default function AboutPage() {
                 directly by students and faculty, including{" "}
                 <Link
                   href="/projects/exam-ques-gen"
-                  className="text-accent-strong hover:underline font-medium"
+                  className="font-medium text-accent-strong hover:underline"
                 >
                   Exam Studio
                 </Link>
                 ,{" "}
                 <Link
                   href="/projects/shimana"
-                  className="text-accent-strong hover:underline font-medium"
+                  className="font-medium text-accent-strong hover:underline"
                 >
                   Shimana (সীমানা)
                 </Link>
                 ,{" "}
                 <Link
                   href="/projects/teach-easy"
-                  className="text-accent-strong hover:underline font-medium"
+                  className="font-medium text-accent-strong hover:underline"
                 >
                   Teach Easy
                 </Link>
                 ,{" "}
                 <Link
                   href="/projects/cgpa-buddy"
-                  className="text-accent-strong hover:underline font-medium"
+                  className="font-medium text-accent-strong hover:underline"
                 >
                   CGPA Buddy
                 </Link>
                 ,{" "}
                 <Link
                   href="/projects/question-vault-rmstu"
-                  className="text-accent-strong hover:underline font-medium"
+                  className="font-medium text-accent-strong hover:underline"
                 >
                   Question Vault RMSTU
                 </Link>
                 , and the{" "}
                 <Link
                   href="/projects/rmstu-bus-management-system"
-                  className="text-accent-strong hover:underline font-medium"
+                  className="font-medium text-accent-strong hover:underline"
                 >
                   RMSTU Transport System
                 </Link>
@@ -113,8 +113,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-sm">
-              <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+            <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+              <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
                 What I Want to Become (Academic Goal)
               </h2>
               <p className="font-serif text-lg text-accent-strong">
@@ -130,13 +130,13 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-sm">
-              <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+            <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+              <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
                 What I Enjoy & Technical Interests
               </h2>
               <ul className="space-y-3 text-sm text-muted-foreground">
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-accent-strong font-bold">
+                  <span className="font-mono font-bold text-accent-strong">
                     01.
                   </span>
                   <span>
@@ -148,7 +148,7 @@ export default function AboutPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-accent-strong font-bold">
+                  <span className="font-mono font-bold text-accent-strong">
                     02.
                   </span>
                   <span>
@@ -161,7 +161,7 @@ export default function AboutPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-accent-strong font-bold">
+                  <span className="font-mono font-bold text-accent-strong">
                     03.
                   </span>
                   <span>
@@ -173,7 +173,7 @@ export default function AboutPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-accent-strong font-bold">
+                  <span className="font-mono font-bold text-accent-strong">
                     04.
                   </span>
                   <span>
@@ -190,59 +190,59 @@ export default function AboutPage() {
 
           {/* Quick Info Sidebar */}
           <div className="space-y-6 lg:col-span-4">
-            <div className="rounded-2xl border border-border bg-card p-6 space-y-3 font-mono text-xs shadow-sm">
-              <h3 className="font-serif text-sm font-bold text-foreground border-b border-border pb-2">
+            <div className="space-y-3 rounded-2xl border border-border bg-card p-6 font-mono text-xs shadow-sm">
+              <h3 className="border-b border-border pb-2 font-serif text-sm font-bold text-foreground">
                 Education & Location
               </h3>
               <div>
-                <span className="text-faint block">Degree</span>
-                <span className="text-foreground font-sans font-medium">
+                <span className="block text-faint">Degree</span>
+                <span className="font-sans font-medium text-foreground">
                   {profile.education.degree}
                 </span>
               </div>
               <div>
-                <span className="text-faint block">Merit Standing</span>
-                <span className="text-accent-strong font-sans font-bold">
+                <span className="block text-faint">Merit Standing</span>
+                <span className="font-sans font-bold text-accent-strong">
                   {profile.education.meritStanding} (CGPA:{" "}
                   {profile.education.cgpa} / {profile.education.scale})
                 </span>
               </div>
               <div>
-                <span className="text-faint block">Institution</span>
-                <span className="text-foreground font-sans">
+                <span className="block text-faint">Institution</span>
+                <span className="font-sans text-foreground">
                   {profile.education.institution}
                 </span>
               </div>
               <div>
-                <span className="text-faint block">Timeline</span>
+                <span className="block text-faint">Timeline</span>
                 <span className="text-foreground">
                   {profile.education.period}
                 </span>
               </div>
               <div>
-                <span className="text-faint block">Location</span>
+                <span className="block text-faint">Location</span>
                 <span className="text-foreground">
                   {profile.education.location}
                 </span>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border bg-card p-6 space-y-3 shadow-sm">
-              <h3 className="font-serif text-sm font-bold text-foreground border-b border-border pb-2">
+            <div className="space-y-3 rounded-2xl border border-border bg-card p-6 shadow-sm">
+              <h3 className="border-b border-border pb-2 font-serif text-sm font-bold text-foreground">
                 Direct Contact
               </h3>
               <div className="space-y-2.5 font-mono text-xs">
                 <p className="flex items-center gap-2 text-muted-foreground">
-                  <Mail className="size-3.5 text-accent-strong shrink-0" />
+                  <Mail className="size-3.5 shrink-0 text-accent-strong" />
                   <a
                     href={profile.socialLinks.email}
-                    className="text-foreground hover:text-accent-strong hover:underline truncate"
+                    className="truncate text-foreground hover:text-accent-strong hover:underline"
                   >
                     {profile.socialLinks.rawEmail}
                   </a>
                 </p>
                 <p className="flex items-center gap-2 text-muted-foreground">
-                  <GithubIcon className="size-3.5 text-accent-strong shrink-0" />
+                  <GithubIcon className="size-3.5 shrink-0 text-accent-strong" />
                   <a
                     href={profile.socialLinks.github}
                     target="_blank"
@@ -253,7 +253,7 @@ export default function AboutPage() {
                   </a>
                 </p>
                 <p className="flex items-center gap-2 text-muted-foreground">
-                  <LinkedinIcon className="size-3.5 text-accent-strong shrink-0" />
+                  <LinkedinIcon className="size-3.5 shrink-0 text-accent-strong" />
                   <a
                     href={profile.socialLinks.linkedin}
                     target="_blank"
@@ -265,7 +265,7 @@ export default function AboutPage() {
                 </p>
                 {profile.socialLinks.orcid && (
                   <p className="flex items-center gap-2 text-muted-foreground">
-                    <OrcidIcon className="size-3.5 text-accent-strong shrink-0" />
+                    <OrcidIcon className="size-3.5 shrink-0 text-accent-strong" />
                     <a
                       href={profile.socialLinks.orcid}
                       target="_blank"
@@ -297,10 +297,10 @@ export default function AboutPage() {
           {achievements.map((item, idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-border bg-card p-6 space-y-2.5 shadow-sm transition-all duration-300 hover:border-accent/50"
+              className="space-y-2.5 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:border-accent/50"
             >
               <div className="flex items-center justify-between font-mono text-xs text-faint">
-                <span className="rounded-full bg-muted px-3 py-0.5 text-accent-strong font-semibold border border-border">
+                <span className="rounded-full border border-border bg-muted px-3 py-0.5 font-semibold text-accent-strong">
                   {item.category}
                 </span>
                 <span>{item.year}</span>
@@ -313,7 +313,7 @@ export default function AboutPage() {
                   {item.organization}
                 </p>
               )}
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 {item.description}
               </p>
             </div>

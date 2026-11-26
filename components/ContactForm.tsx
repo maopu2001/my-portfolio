@@ -182,15 +182,15 @@ export function ContactForm() {
 
   if (submittedData) {
     return (
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-3 text-center shadow-sm">
+      <div className="space-y-3 rounded-2xl border border-border bg-card p-6 text-center shadow-sm sm:p-8">
         <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-green-500/30 text-green-600">
           <CheckCircle2 className="size-8" />
         </div>
         <div className="space-y-1 sm:space-y-2">
-          <h3 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+          <h3 className="font-serif text-xl font-bold text-foreground sm:text-2xl">
             Thank you, {submittedData.fullName}!
           </h3>
-          <p className="text-sm text-muted-foreground mx-auto max-w-2xl">
+          <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
             Your message regarding{" "}
             <span className="font-semibold text-foreground">
               {submittedData.subject === "Other"
@@ -201,10 +201,10 @@ export function ContactForm() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-muted/30 p-4 text-left font-mono text-xs space-y-1.5 max-w-md mx-auto">
+        <div className="mx-auto max-w-md space-y-1.5 rounded-xl border border-border bg-muted/30 p-4 text-left font-mono text-xs">
           <div className="flex justify-between">
             <span className="text-muted-foreground">From:</span>
-            <span className="text-foreground font-medium">
+            <span className="font-medium text-foreground">
               {submittedData.email}
             </span>
           </div>
@@ -226,7 +226,7 @@ export function ContactForm() {
           )}
         </div>
 
-        <p className="text-xs text-muted-foreground mx-auto">
+        <p className="mx-auto text-xs text-muted-foreground">
           I typically respond within 24–48 hours.
         </p>
 
@@ -247,13 +247,13 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-border bg-card p-4 sm:p-6 md:p-8 space-y-5 shadow-sm"
+      className="space-y-5 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6 md:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label
             htmlFor="fullName"
-            className="text-xs font-mono text-foreground font-medium"
+            className="font-mono text-xs font-medium text-foreground"
           >
             Full Name <span className="text-destructive">*</span>
           </Label>
@@ -273,7 +273,7 @@ export function ContactForm() {
           {hasAttemptedSubmit && errors.fullName && (
             <p
               id="fullName-error"
-              className="text-xs text-destructive font-mono"
+              className="font-mono text-xs text-destructive"
             >
               {errors.fullName}
             </p>
@@ -283,7 +283,7 @@ export function ContactForm() {
         <div className="space-y-2">
           <Label
             htmlFor="email"
-            className="text-xs font-mono text-foreground font-medium"
+            className="font-mono text-xs font-medium text-foreground"
           >
             Email Address <span className="text-destructive">*</span>
           </Label>
@@ -300,7 +300,7 @@ export function ContactForm() {
             }
           />
           {hasAttemptedSubmit && errors.email && (
-            <p id="email-error" className="text-xs text-destructive font-mono">
+            <p id="email-error" className="font-mono text-xs text-destructive">
               {errors.email}
             </p>
           )}
@@ -311,10 +311,10 @@ export function ContactForm() {
         <div className="space-y-2">
           <Label
             htmlFor="phoneNumber"
-            className="text-xs font-mono text-muted-foreground"
+            className="font-mono text-xs text-muted-foreground"
           >
             Contact Number{" "}
-            <span className="text-muted-foreground font-normal">
+            <span className="font-normal text-muted-foreground">
               (Optional)
             </span>
           </Label>
@@ -327,7 +327,7 @@ export function ContactForm() {
             onChange={(val) => handleChange("phoneNumber", val || "")}
           />
           {hasAttemptedSubmit && errors.phoneNumber && (
-            <p className="text-xs text-destructive font-mono">
+            <p className="font-mono text-xs text-destructive">
               {errors.phoneNumber}
             </p>
           )}
@@ -336,10 +336,10 @@ export function ContactForm() {
         <div className="space-y-2">
           <Label
             htmlFor="organization"
-            className="text-xs font-mono text-muted-foreground"
+            className="font-mono text-xs text-muted-foreground"
           >
             Organization{" "}
-            <span className="text-muted-foreground font-normal">
+            <span className="font-normal text-muted-foreground">
               (Optional)
             </span>
           </Label>
@@ -356,7 +356,7 @@ export function ContactForm() {
       <div className="space-y-2">
         <Label
           htmlFor="subject"
-          className="text-xs font-mono text-foreground font-medium"
+          className="font-mono text-xs font-medium text-foreground"
         >
           Subject <span className="text-destructive">*</span>
         </Label>
@@ -380,7 +380,7 @@ export function ContactForm() {
           </SelectContent>
         </Select>
         {hasAttemptedSubmit && errors.subject && (
-          <p id="subject-error" className="text-xs text-destructive font-mono">
+          <p id="subject-error" className="font-mono text-xs text-destructive">
             {errors.subject}
           </p>
         )}
@@ -397,7 +397,7 @@ export function ContactForm() {
           >
             <Label
               htmlFor="customSubject"
-              className="text-xs font-mono text-foreground font-medium"
+              className="font-mono text-xs font-medium text-foreground"
             >
               Specify Subject <span className="text-destructive">*</span>
             </Label>
@@ -417,7 +417,7 @@ export function ContactForm() {
             {hasAttemptedSubmit && errors.customSubject && (
               <p
                 id="customSubject-error"
-                className="text-xs text-destructive font-mono"
+                className="font-mono text-xs text-destructive"
               >
                 {errors.customSubject}
               </p>
@@ -429,7 +429,7 @@ export function ContactForm() {
       <div className="space-y-2">
         <Label
           htmlFor="message"
-          className="text-xs font-mono text-foreground font-medium"
+          className="font-mono text-xs font-medium text-foreground"
         >
           Message <span className="text-destructive">*</span>
         </Label>
@@ -446,14 +446,14 @@ export function ContactForm() {
           }
         />
         {hasAttemptedSubmit && errors.message && (
-          <p id="message-error" className="text-xs text-destructive font-mono">
+          <p id="message-error" className="font-mono text-xs text-destructive">
             {errors.message}
           </p>
         )}
       </div>
 
       {submitError && (
-        <div className="rounded-xl border border-destructive/30 bg-background/50 p-3 text-xs text-destructive font-mono">
+        <div className="rounded-xl border border-destructive/30 bg-background/50 p-3 font-mono text-xs text-destructive">
           {submitError}
         </div>
       )}
@@ -461,7 +461,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full sm:w-auto min-w-36 min-h-[44px] cursor-pointer"
+        className="min-h-[44px] w-full min-w-36 cursor-pointer sm:w-auto"
       >
         {isSubmitting ? (
           <>

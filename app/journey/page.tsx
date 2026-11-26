@@ -25,11 +25,11 @@ export default function JourneyPage() {
         title="Engineering & Learning Journey"
         subtitle="A chronological timeline recording how my technical interests developed—from core algorithms and competitive programming to full-stack web applications and computer vision thesis research."
       >
-        <div className="relative border-l border-border pl-8 space-y-12 ml-4 pb-4">
+        <div className="relative ml-4 space-y-12 border-l border-border pb-4 pl-8">
           {timeline.map((item) => (
-            <div key={item.year} className="relative group">
+            <div key={item.year} className="group relative">
               {/* Timeline Node Dot */}
-              <div className="absolute -left-[41px] top-1.5 h-4 w-4 rounded-full border-2 border-accent bg-background transition-transform group-hover:scale-125" />
+              <div className="absolute top-1.5 left-[-41px] size-4 rounded-full border-2 border-accent bg-background transition-transform group-hover:scale-125" />
 
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
@@ -37,7 +37,9 @@ export default function JourneyPage() {
                     {item.year}
                   </span>
                   <span className="text-faint">•</span>
-                  <span className="text-muted-foreground font-medium">{item.focus}</span>
+                  <span className="font-medium text-muted-foreground">
+                    {item.focus}
+                  </span>
                 </div>
 
                 <h2 className="font-serif text-2xl font-bold text-foreground">
@@ -48,13 +50,13 @@ export default function JourneyPage() {
                   “{item.headline}”
                 </p>
 
-                <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
+                <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
 
                 {/* Associated Projects */}
                 <div className="pt-2">
-                  <h3 className="font-mono text-xs font-semibold text-accent-strong uppercase tracking-wider mb-2">
+                  <h3 className="mb-2 font-mono text-xs font-semibold tracking-wider text-accent-strong uppercase">
                     Key Work & Projects
                   </h3>
                   <div className="flex flex-wrap gap-2">
@@ -63,7 +65,7 @@ export default function JourneyPage() {
                         key={p.title}
                         className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1 font-mono text-xs text-foreground shadow-sm"
                       >
-                        <span className="text-accent-strong font-bold">#</span>
+                        <span className="font-bold text-accent-strong">#</span>
                         {p.slug ? (
                           <Link
                             href={`/projects/${p.slug}`}

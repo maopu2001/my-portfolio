@@ -76,10 +76,10 @@ function getVisiblePages(
 
 function ProjectArchiveCard({ project }: { project: Project }) {
   return (
-    <article className="group flex flex-col gap-4 sm:gap-6 rounded-2xl border border-border bg-card p-4 sm:p-6 transition-all duration-300 hover:border-accent/50 hover:shadow-md hover:shadow-accent/5 lg:flex-row lg:items-start active:scale-[0.995]">
+    <article className="group flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 transition-all duration-300 hover:border-accent/50 hover:shadow-md hover:shadow-accent/5 active:scale-[0.995] sm:gap-6 sm:p-6 lg:flex-row lg:items-start">
       {/* Thumbnail */}
       {project.image && (
-        <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-border bg-muted lg:w-64 lg:h-full">
+        <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-border bg-muted lg:h-full lg:w-64">
           <Image
             src={getCdnUrl(project.image)}
             alt={project.title}
@@ -94,20 +94,20 @@ function ProjectArchiveCard({ project }: { project: Project }) {
       {/* Body */}
       <div className="flex flex-1 flex-col justify-between gap-3">
         <div>
-          <div className="flex items-center justify-between font-mono text-[0.7rem] sm:text-xs text-muted-foreground mb-1">
-            <span className="text-accent-strong font-semibold">
+          <div className="mb-1 flex items-center justify-between font-mono text-[0.7rem] text-muted-foreground sm:text-xs">
+            <span className="font-semibold text-accent-strong">
               {project.categoryLabel}
             </span>
             <div className="flex items-center gap-2">
               <span>{project.year}</span>
               <span>•</span>
-              <span className="text-foreground font-medium">
+              <span className="font-medium text-foreground">
                 {project.status}
               </span>
             </div>
           </div>
 
-          <h3 className="font-serif text-lg sm:text-xl font-bold text-foreground transition-colors group-hover:text-accent-strong">
+          <h3 className="font-serif text-lg font-bold text-foreground transition-colors group-hover:text-accent-strong sm:text-xl">
             <Link
               href={`/projects/${project.slug}`}
               className="hover:underline"
@@ -116,22 +116,22 @@ function ProjectArchiveCard({ project }: { project: Project }) {
             </Link>
           </h3>
 
-          <p className="text-xs font-medium text-accent-strong mt-0.5 sm:mt-1">
+          <p className="mt-0.5 text-xs font-medium text-accent-strong sm:mt-1">
             {project.tagline}
           </p>
 
-          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2 line-clamp-2">
+          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
             {project.description}
           </p>
         </div>
 
         <div>
           {/* Tech stack */}
-          <div className="flex flex-wrap gap-1 sm:gap-1.5 mt-2 sm:mt-3">
+          <div className="mt-2 flex flex-wrap gap-1 sm:mt-3 sm:gap-1.5">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[0.65rem] sm:text-[0.7rem] text-foreground border border-border"
+                className="rounded-full border border-border bg-muted px-2.5 py-0.5 font-mono text-[0.65rem] text-foreground sm:text-[0.7rem]"
               >
                 {tech}
               </span>
@@ -139,7 +139,7 @@ function ProjectArchiveCard({ project }: { project: Project }) {
           </div>
 
           {/* Actions */}
-          <div className="flex items-center gap-3 sm:gap-4 mt-3 sm:mt-4 font-mono text-xs">
+          <div className="mt-3 flex items-center gap-3 font-mono text-xs sm:mt-4 sm:gap-4">
             <Link
               href={`/projects/${project.slug}`}
               className="inline-flex items-center gap-1 font-semibold text-accent-strong hover:underline active:scale-95"
@@ -313,26 +313,26 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
   const visiblePages = getVisiblePages(currentPage, totalPages);
 
   return (
-    <div ref={archiveTopRef} className="space-y-6 sm:space-y-8 scroll-mt-24">
+    <div ref={archiveTopRef} className="scroll-mt-24 space-y-6 sm:space-y-8">
       {/* SEARCH + FILTER + RESET BAR */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 border-b border-border pb-6">
+      <div className="flex flex-col gap-2.5 border-b border-border pb-6 sm:flex-row sm:items-center sm:pb-8">
         {/* Search Input */}
-        <div className="relative flex flex-1 items-center min-w-0">
-          <Search className="absolute left-4 size-4 text-muted-foreground pointer-events-none" />
+        <div className="relative flex min-w-0 flex-1 items-center">
+          <Search className="pointer-events-none absolute left-4 size-4 text-muted-foreground" />
           <input
             type="text"
             placeholder="Search projects (e.g. Next.js, PyTorch, WASM, DINOv2)..."
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
             aria-label="Search projects by title, description or technology"
-            className="h-10 sm:h-11 w-full rounded-full border border-border bg-card pl-11 pr-11 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground outline-none transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/20 shadow-sm"
+            className="h-10 w-full rounded-full border border-border bg-card px-11 text-xs text-foreground shadow-sm transition-all duration-200 outline-none placeholder:text-muted-foreground focus:border-accent focus:ring-2 focus:ring-accent/20 sm:h-11 sm:text-sm"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => handleSearchChange("")}
               aria-label="Clear search"
-              className="absolute right-3 flex size-6 cursor-pointer items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground transition-colors"
+              className="absolute right-3 flex size-6 cursor-pointer items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground"
             >
               <X className="size-3.5" />
             </button>
@@ -340,27 +340,30 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
         </div>
 
         {/* Category Select + Reset Button */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-2">
           <Select
             value={selectedCategory}
             onValueChange={(value) => handleCategoryChange(value ?? "all")}
           >
             <SelectTrigger
               aria-label="Filter projects by category"
-              className="data-[size=default]:h-10 sm:data-[size=default]:h-11 w-full sm:w-58 rounded-full border-border bg-card px-4 font-mono text-xs text-foreground shadow-sm hover:border-accent focus-visible:border-accent focus-visible:ring-accent/20 cursor-pointer"
+              className="min-w-0 flex-1 cursor-pointer rounded-full border-border bg-card px-4 font-mono text-xs text-foreground shadow-sm hover:border-accent focus-visible:border-accent focus-visible:ring-accent/20 data-[size=default]:h-10 sm:w-58 sm:flex-none sm:data-[size=default]:h-11"
             >
-              <SlidersHorizontal className="size-3.5 text-accent-strong shrink-0" />
+              <SlidersHorizontal className="size-3.5 shrink-0 text-accent-strong" />
               <SelectValue>{activeCategoryDisplay}</SelectValue>
             </SelectTrigger>
             <SelectContent
+              side="bottom"
+              sideOffset={6}
               align="start"
-              className="min-w-full sm:min-w-58 rounded-xl font-mono text-xs"
+              alignItemWithTrigger={false}
+              className="rounded-xl p-1 font-mono text-xs"
             >
               {CATEGORIES.map((cat) => (
                 <SelectItem
                   key={cat.value}
                   value={cat.value}
-                  className="cursor-pointer text-xs h-8"
+                  className="h-8 cursor-pointer rounded-lg pl-2.5 text-xs"
                 >
                   {cat.label} ({categoryCounts[cat.value] ?? 0})
                 </SelectItem>
@@ -374,7 +377,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
             disabled={!hasActiveFilter}
             onClick={handleResetFilters}
             aria-label="Reset search and category filter"
-            className="size-10 sm:size-11 rounded-full border-border bg-card px-4 font-mono text-xs text-foreground shadow-sm hover:border-accent hover:text-accent-strong cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 shrink-0"
+            className="size-10 shrink-0 cursor-pointer rounded-full border-border bg-card px-4 font-mono text-xs text-foreground shadow-sm hover:border-accent hover:text-accent-strong disabled:cursor-not-allowed disabled:opacity-45 sm:size-11"
           >
             <RotateCcw className="size-3.5" />
           </Button>
@@ -382,7 +385,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
       </div>
 
       {/* RESULTS SUMMARY */}
-      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.72rem] sm:text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.72rem] text-muted-foreground sm:text-xs">
         <span role="status">
           Showing{" "}
           <strong className="text-foreground">
@@ -405,7 +408,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
           <button
             type="button"
             onClick={handleResetFilters}
-            className="mt-4 inline-flex cursor-pointer items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary-hover active:scale-95 transition-all"
+            className="mt-4 inline-flex cursor-pointer items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-all hover:bg-primary-hover active:scale-95"
           >
             Reset Filters
           </button>
@@ -424,7 +427,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                 >
                   Featured Projects
                 </h2>
-                <span className="font-mono text-xs text-accent-strong font-semibold">
+                <span className="font-mono text-xs font-semibold text-accent-strong">
                   {featuredOnPage.length} highlighted
                 </span>
               </div>
@@ -501,7 +504,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                         }}
                         className={
                           entry === currentPage
-                            ? "cursor-pointer rounded-full bg-primary text-primary-foreground border-primary hover:bg-primary-hover hover:text-primary-foreground font-semibold shadow-sm shadow-accent/25"
+                            ? "cursor-pointer rounded-full border-primary bg-primary font-semibold text-primary-foreground shadow-sm shadow-accent/25 hover:bg-primary-hover hover:text-primary-foreground"
                             : "cursor-pointer rounded-full border border-border bg-card hover:border-accent hover:text-accent-strong"
                         }
                       >

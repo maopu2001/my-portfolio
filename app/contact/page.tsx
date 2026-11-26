@@ -92,27 +92,27 @@ export default function ContactPage() {
                 href={item.href}
                 target={item.href.startsWith("mailto:") ? undefined : "_blank"}
                 rel="noreferrer"
-                className="group rounded-2xl border border-border bg-card p-6 space-y-3 shadow-sm transition-all duration-300 hover:border-accent/50 hover:shadow-md hover:shadow-accent/5 hover:-translate-y-0.5 active:scale-[0.99] block cursor-pointer"
+                className="group block cursor-pointer space-y-3 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-md hover:shadow-accent/5 active:scale-[0.99]"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex size-8 items-center justify-center rounded-xl border border-border bg-muted/60 text-foreground group-hover:border-accent/40 group-hover:text-accent-strong transition-colors">
+                    <div className="flex size-8 items-center justify-center rounded-xl border border-border bg-muted/60 text-foreground transition-colors group-hover:border-accent/40 group-hover:text-accent-strong">
                       <Icon className="size-4" />
                     </div>
-                    <span className="font-mono text-xs text-accent-strong font-semibold">
+                    <span className="font-mono text-xs font-semibold text-accent-strong">
                       {item.label}
                     </span>
                   </div>
-                  <ArrowUpRight className="size-4 text-muted-foreground group-hover:text-accent-strong group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  <ArrowUpRight className="size-4 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-strong" />
                 </div>
 
                 <div>
-                  <span className="font-serif text-lg font-bold text-foreground group-hover:text-accent-strong transition-colors block">
+                  <span className="block font-serif text-lg font-bold text-foreground transition-colors group-hover:text-accent-strong">
                     {item.value}
                   </span>
                 </div>
 
-                <p className="text-xs text-muted-foreground font-mono">
+                <p className="font-mono text-xs text-muted-foreground">
                   {item.note}
                 </p>
               </a>
@@ -122,8 +122,8 @@ export default function ContactPage() {
       </Section>
 
       <Section title="Academic & Engineering Collaboration">
-        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-sm">
-          <p className="text-sm text-muted-foreground leading-relaxed">
+        <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+          <p className="text-sm leading-relaxed text-muted-foreground">
             My primary objective is long-term growth toward university teaching
             and computer science research. If you are a researcher, educator, or
             software engineer working on meaningful open-source systems,

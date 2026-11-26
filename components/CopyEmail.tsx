@@ -26,9 +26,9 @@ export function CopyEmail() {
     >
       {profile.socialLinks.rawEmail}
       {copied ? (
-        <Check className="h-3.5 w-3.5 text-accent-strong" aria-hidden="true" />
+        <Check className="size-3.5 text-accent-strong" aria-hidden="true" />
       ) : (
-        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+        <Copy className="size-3.5" aria-hidden="true" />
       )}
       <span className="sr-only" role="status">
         {copied ? "Copied" : ""}

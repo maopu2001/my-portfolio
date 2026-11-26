@@ -24,7 +24,7 @@ export function Marquee({
     return (
       <div
         ref={containerRef}
-        className={`overflow-x-auto whitespace-nowrap flex ${className}`}
+        className={`flex overflow-x-auto whitespace-nowrap ${className}`}
       >
         <div className="flex shrink-0 items-center gap-6">{children}</div>
       </div>
@@ -34,7 +34,7 @@ export function Marquee({
   return (
     <div
       ref={containerRef}
-      className={`overflow-hidden whitespace-nowrap flex ${className}`}
+      className={`flex overflow-hidden whitespace-nowrap ${className}`}
     >
       <motion.div
         className="flex shrink-0 items-center gap-6"

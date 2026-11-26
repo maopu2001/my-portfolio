@@ -50,32 +50,32 @@ export default function CVPage() {
               href={getCdnUrl(profile.cvUrl)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-xs font-mono text-primary-foreground hover:bg-primary-hover transition-colors shadow-md shadow-accent/20 font-semibold"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 font-mono text-xs font-semibold text-primary-foreground shadow-md shadow-accent/20 transition-colors hover:bg-primary-hover"
             >
               Download PDF CV ↗
             </a>
           ) : undefined
         }
       >
-        <div className="rounded-2xl border border-border bg-card p-6 sm:p-10 space-y-10 shadow-sm">
+        <div className="space-y-10 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-10">
           {/* HEADER */}
-          <div className="border-b border-border pb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+          <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-start">
             <div>
               <h1 className="font-serif text-3xl font-bold text-foreground sm:text-4xl">
                 {profile.name}
               </h1>
-              <p className="font-mono text-sm text-accent-strong font-semibold mt-1">
+              <p className="mt-1 font-mono text-sm font-semibold text-accent-strong">
                 {profile.education.degree} (RMSTU)
               </p>
-              <p className="text-xs text-muted-foreground mt-2 max-w-xl">
+              <p className="mt-2 max-w-xl text-xs text-muted-foreground">
                 {profile.intro} {profile.subIntro}
               </p>
             </div>
-            <div className="font-mono text-xs text-muted-foreground space-y-1.5 sm:text-right shrink-0">
-              <p className="text-foreground font-semibold">
+            <div className="shrink-0 space-y-1.5 font-mono text-xs text-muted-foreground sm:text-right">
+              <p className="font-semibold text-foreground">
                 {profile.education.location}
               </p>
-              <p className="flex sm:justify-end items-center gap-1.5">
+              <p className="flex items-center gap-1.5 sm:justify-end">
                 <Mail className="size-3 text-accent-strong" />
                 <a
                   href={profile.socialLinks.email}
@@ -84,7 +84,7 @@ export default function CVPage() {
                   {profile.socialLinks.rawEmail}
                 </a>
               </p>
-              <p className="flex sm:justify-end items-center gap-1.5">
+              <p className="flex items-center gap-1.5 sm:justify-end">
                 <GithubIcon className="size-3 text-foreground" />
                 <a
                   href={profile.socialLinks.github}
@@ -95,7 +95,7 @@ export default function CVPage() {
                   github.com/maopu2001
                 </a>
               </p>
-              <p className="flex sm:justify-end items-center gap-1.5">
+              <p className="flex items-center gap-1.5 sm:justify-end">
                 <LinkedinIcon className="size-3 text-foreground" />
                 <a
                   href={profile.socialLinks.linkedin}
@@ -107,7 +107,7 @@ export default function CVPage() {
                 </a>
               </p>
               {profile.socialLinks.orcid && (
-                <p className="flex sm:justify-end items-center gap-1.5">
+                <p className="flex items-center gap-1.5 sm:justify-end">
                   <OrcidIcon className="size-3 text-foreground" />
                   <a
                     href={profile.socialLinks.orcid}
@@ -128,24 +128,24 @@ export default function CVPage() {
 
           {/* EDUCATION */}
           <section className="space-y-4">
-            <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
               Education
             </h2>
             <div className="space-y-4">
-              <div className="rounded-xl border border-border bg-muted/40 p-4 space-y-2">
+              <div className="space-y-2 rounded-xl border border-border bg-muted/40 p-4">
                 <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
                   <div>
-                    <h3 className="font-sans font-bold text-foreground text-base">
+                    <h3 className="font-sans text-base font-bold text-foreground">
                       {profile.education.degree}
                     </h3>
-                    <p className="text-sm text-accent-strong font-medium">
+                    <p className="text-sm font-medium text-accent-strong">
                       {profile.education.department},{" "}
                       {profile.education.institution}
                     </p>
                   </div>
                   <div className="font-mono text-xs text-muted-foreground sm:text-right">
                     <p>{profile.education.period}</p>
-                    <p className="text-accent-strong font-semibold">
+                    <p className="font-semibold text-accent-strong">
                       CGPA: {profile.education.cgpa} / {profile.education.scale}
                     </p>
                     <p className="font-semibold text-foreground">
@@ -153,20 +153,20 @@ export default function CVPage() {
                     </p>
                   </div>
                 </div>
-                <ul className="space-y-1 text-xs text-muted-foreground list-disc list-inside pt-1">
+                <ul className="list-inside list-disc space-y-1 pt-1 text-xs text-muted-foreground">
                   {profile.education.academicHighlights.map((hl, i) => (
                     <li key={i}>{hl}</li>
                   ))}
                 </ul>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2 font-mono text-xs">
+              <div className="grid gap-3 font-mono text-xs sm:grid-cols-2">
                 {profile.education.secondaryEducation.map((sec, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-border bg-card p-3.5 space-y-1"
+                    className="space-y-1 rounded-xl border border-border bg-card p-3.5"
                   >
-                    <div className="flex justify-between items-start relative">
+                    <div className="relative flex items-start justify-between">
                       <div className="flex flex-col gap-0.5">
                         <span className="font-bold text-foreground">
                           {sec.degree}
@@ -177,11 +177,11 @@ export default function CVPage() {
                       </div>
 
                       {/* for Desktop */}
-                      <span className="text-accent-strong font-semibold hidden lg:block">
+                      <span className="hidden font-semibold text-accent-strong lg:block">
                         GPA: {sec.gpa}
                       </span>
                       {/* for Mobile */}
-                      <span className="text-accent-strong font-semibold lg:hidden flex flex-col items-end">
+                      <span className="flex flex-col items-end font-semibold text-accent-strong lg:hidden">
                         <span>GPA</span>
                         <span>{sec.gpa}</span>
                       </span>
@@ -198,16 +198,16 @@ export default function CVPage() {
 
           {/* RESEARCH & UNDERGRADUATE THESIS */}
           <section className="space-y-4">
-            <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
               Undergraduate Thesis &amp; Research Interests
             </h2>
-            <div className="rounded-xl border border-border bg-card p-5 space-y-3">
+            <div className="space-y-3 rounded-xl border border-border bg-card p-5">
               <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
-                <h3 className="font-sans font-bold text-foreground text-base">
+                <h3 className="font-sans text-base font-bold text-foreground">
                   {profile.thesis.projectSlug ? (
                     <Link
                       href={`/projects/${profile.thesis.projectSlug}`}
-                      className="hover:text-accent-strong transition-colors"
+                      className="transition-colors hover:text-accent-strong"
                     >
                       {profile.thesis.title}
                     </Link>
@@ -215,21 +215,21 @@ export default function CVPage() {
                     profile.thesis.title
                   )}
                 </h3>
-                <span className="font-mono text-xs text-faint shrink-0">
+                <span className="shrink-0 font-mono text-xs text-faint">
                   {profile.thesis.period}
                 </span>
               </div>
-              <p className="text-xs text-accent-strong font-mono font-medium">
+              <p className="font-mono text-xs font-medium text-accent-strong">
                 Supervisor: {profile.thesis.supervisor}
               </p>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-sm leading-relaxed text-muted-foreground">
                 {profile.thesis.summary}
               </p>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {profile.thesis.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[0.68rem] text-foreground border border-border"
+                    className="rounded-full border border-border bg-muted px-2.5 py-0.5 font-mono text-[0.68rem] text-foreground"
                   >
                     {tag}
                   </span>
@@ -238,10 +238,10 @@ export default function CVPage() {
             </div>
 
             <div className="rounded-xl border border-dashed border-border p-4 font-mono text-xs">
-              <span className="text-foreground font-semibold">
+              <span className="font-semibold text-foreground">
                 Research Interests:
               </span>
-              <p className="text-muted-foreground mt-1">
+              <p className="mt-1 text-muted-foreground">
                 {profile.researchInterests.join(" • ")}
               </p>
             </div>
@@ -249,24 +249,24 @@ export default function CVPage() {
 
           {/* PEER-REVIEWED PUBLICATIONS */}
           <section className="space-y-4">
-            <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
               Peer-Reviewed Publications
             </h2>
             <div className="space-y-4">
               {publications.map((pub, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-border bg-card p-5 space-y-2.5"
+                  className="space-y-2.5 rounded-xl border border-border bg-card p-5"
                 >
                   <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
-                    <h3 className="font-sans font-bold text-foreground text-base">
+                    <h3 className="font-sans text-base font-bold text-foreground">
                       {pub.title}
                     </h3>
-                    <span className="font-mono text-xs text-accent-strong font-semibold shrink-0">
+                    <span className="shrink-0 font-mono text-xs font-semibold text-accent-strong">
                       {pub.publisher} {pub.year}
                     </span>
                   </div>
-                  <p className="font-mono text-xs text-accent-strong leading-relaxed">
+                  <p className="font-mono text-xs leading-relaxed text-accent-strong">
                     Authors:{" "}
                     {pub.authors
                       .map((author) =>
@@ -288,7 +288,7 @@ export default function CVPage() {
                         href={pub.ieeeXploreUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-accent-strong hover:underline font-semibold"
+                        className="font-semibold text-accent-strong hover:underline"
                       >
                         IEEE Xplore ↗
                       </a>
@@ -311,35 +311,35 @@ export default function CVPage() {
 
           {/* TEACHING EXPERIENCE */}
           <section className="space-y-4">
-            <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
               Teaching Experience &amp; Curriculum Interests
             </h2>
             <div className="space-y-4">
               {profile.teachingExperience.map((exp, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-border bg-card p-5 space-y-2"
+                  className="space-y-2 rounded-xl border border-border bg-card p-5"
                 >
                   <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
                     <div>
-                      <h3 className="font-sans font-bold text-foreground text-base">
+                      <h3 className="font-sans text-base font-bold text-foreground">
                         {exp.role}
                       </h3>
-                      <p className="text-sm text-accent-strong font-medium">
+                      <p className="text-sm font-medium text-accent-strong">
                         {exp.institution}, {exp.location}
                       </p>
                     </div>
-                    <span className="font-mono text-xs text-muted-foreground shrink-0">
+                    <span className="shrink-0 font-mono text-xs text-muted-foreground">
                       {exp.period}
                     </span>
                   </div>
-                  <ul className="space-y-1 text-xs text-muted-foreground list-disc list-inside pt-1">
+                  <ul className="list-inside list-disc space-y-1 pt-1 text-xs text-muted-foreground">
                     {exp.responsibilities.map((resp, i) => (
                       <li key={i}>{resp}</li>
                     ))}
                   </ul>
                   <div className="pt-2 font-mono text-xs text-faint">
-                    <span className="text-foreground font-semibold">
+                    <span className="font-semibold text-foreground">
                       Modules Covered:
                     </span>{" "}
                     {exp.topics.join(" • ")}
@@ -348,10 +348,10 @@ export default function CVPage() {
               ))}
 
               <div className="rounded-xl border border-dashed border-border p-4 font-mono text-xs">
-                <span className="text-foreground font-semibold">
+                <span className="font-semibold text-foreground">
                   Teaching Interests:
                 </span>
-                <p className="text-muted-foreground mt-1">
+                <p className="mt-1 text-muted-foreground">
                   {profile.teachingInterests.join(" • ")}
                 </p>
               </div>
@@ -360,22 +360,22 @@ export default function CVPage() {
 
           {/* AWARDS, SCHOLARSHIPS, CERTIFICATIONS & CONTESTS */}
           <section className="space-y-4">
-            <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
               Awards, Certifications &amp; Competitive Programming
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {achievements.map((item, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-border bg-card p-4 space-y-1.5 shadow-sm"
+                  className="space-y-1.5 rounded-xl border border-border bg-card p-4 shadow-sm"
                 >
                   <div className="flex items-center justify-between font-mono text-xs">
-                    <span className="rounded-full bg-muted px-2.5 py-0.5 text-accent-strong font-semibold border border-border text-[0.7rem]">
+                    <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-[0.7rem] font-semibold text-accent-strong">
                       {item.category}
                     </span>
                     <span className="text-faint">{item.year}</span>
                   </div>
-                  <h3 className="font-sans font-bold text-foreground text-sm">
+                  <h3 className="font-sans text-sm font-bold text-foreground">
                     {item.title}
                   </h3>
                   {item.organization && (
@@ -383,7 +383,7 @@ export default function CVPage() {
                       {item.organization}
                     </p>
                   )}
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <p className="text-xs leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
                 </div>
@@ -393,35 +393,35 @@ export default function CVPage() {
 
           {/* KEY ENGINEERING PROJECTS */}
           <section className="space-y-4">
-            <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
               Key Engineering Projects &amp; Systems
             </h2>
             <div className="space-y-4">
               {featuredWork.map((proj) => (
                 <div
                   key={proj.slug}
-                  className="rounded-xl border border-border bg-card p-4 sm:p-5 space-y-1.5"
+                  className="space-y-1.5 rounded-xl border border-border bg-card p-4 sm:p-5"
                 >
                   <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
-                    <h3 className="font-sans font-bold text-foreground text-base">
+                    <h3 className="font-sans text-base font-bold text-foreground">
                       <Link
                         href={`/projects/${proj.slug}`}
-                        className="hover:text-accent-strong transition-colors"
+                        className="transition-colors hover:text-accent-strong"
                       >
                         {proj.title}
                       </Link>
-                      <span className="text-xs font-normal text-faint ml-2 font-mono">
+                      <span className="ml-2 font-mono text-xs font-normal text-faint">
                         ({proj.categoryLabel})
                       </span>
                     </h3>
-                    <span className="font-mono text-xs text-faint shrink-0">
+                    <span className="shrink-0 font-mono text-xs text-faint">
                       {proj.year} • {proj.status}
                     </span>
                   </div>
-                  <p className="text-xs text-accent-strong font-mono">
+                  <p className="font-mono text-xs text-accent-strong">
                     Tech: {proj.technologies.join(", ")}
                   </p>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <p className="text-xs leading-relaxed text-muted-foreground">
                     {proj.description}
                   </p>
                 </div>
@@ -431,28 +431,28 @@ export default function CVPage() {
 
           {/* TECHNICAL SKILLS & LANGUAGES */}
           <section className="space-y-4">
-            <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
               Technical Proficiencies &amp; Languages
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {skillGroups.map((group) => (
                 <div
                   key={group.category}
-                  className="rounded-xl border border-border bg-card p-4 space-y-1"
+                  className="space-y-1 rounded-xl border border-border bg-card p-4"
                 >
-                  <h3 className="font-mono text-xs font-bold text-accent-strong uppercase tracking-wider">
+                  <h3 className="font-mono text-xs font-bold tracking-wider text-accent-strong uppercase">
                     {group.category}
                   </h3>
-                  <p className="text-xs text-foreground leading-relaxed">
+                  <p className="text-xs leading-relaxed text-foreground">
                     {group.skills.map((s) => s.name).join(" • ")}
                   </p>
                 </div>
               ))}
-              <div className="rounded-xl border border-border bg-card p-4 space-y-1">
-                <h3 className="font-mono text-xs font-bold text-accent-strong uppercase tracking-wider">
+              <div className="space-y-1 rounded-xl border border-border bg-card p-4">
+                <h3 className="font-mono text-xs font-bold tracking-wider text-accent-strong uppercase">
                   Languages
                 </h3>
-                <p className="text-xs text-foreground leading-relaxed">
+                <p className="text-xs leading-relaxed text-foreground">
                   {profile.languages
                     .map((lang) => `${lang.name}: ${lang.proficiency}`)
                     .join(" • ")}
@@ -463,19 +463,19 @@ export default function CVPage() {
 
           {/* ACADEMIC REFERENCES */}
           <section className="space-y-4">
-            <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
               Academic References
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {profile.references.map((ref, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-border bg-card p-5 space-y-1.5 font-mono text-xs shadow-sm"
+                  className="space-y-1.5 rounded-xl border border-border bg-card p-5 font-mono text-xs shadow-sm"
                 >
-                  <h3 className="font-sans font-bold text-foreground text-sm">
+                  <h3 className="font-sans text-sm font-bold text-foreground">
                     {ref.name}
                   </h3>
-                  <p className="text-accent-strong font-medium">
+                  <p className="font-medium text-accent-strong">
                     {ref.designation}
                   </p>
                   <p className="text-muted-foreground">{ref.department}</p>

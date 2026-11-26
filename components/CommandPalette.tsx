@@ -239,14 +239,14 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-1000 flex items-start justify-center p-4 sm:p-6 md:p-20 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-1000 flex animate-in items-start justify-center bg-black/60 p-4 backdrop-blur-sm duration-150 fade-in sm:p-6 md:p-20"
       onClick={() => setIsOpen(false)}
       role="dialog"
       aria-modal="true"
       aria-label="Command Palette"
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl transition-all animate-in zoom-in-95 duration-150"
+        className="w-full max-w-xl animate-in overflow-hidden rounded-2xl border border-border bg-card shadow-2xl transition-all duration-150 zoom-in-95"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDownList}
       >
@@ -272,12 +272,12 @@ export function CommandPalette() {
                 setSelectedIndex(0);
               }}
               aria-label="Clear search query"
-              className="rounded p-1 text-muted-foreground hover:text-foreground cursor-pointer"
+              className="cursor-pointer rounded p-1 text-muted-foreground hover:text-foreground"
             >
               <X className="size-3.5" />
             </button>
           )}
-          <kbd className="hidden sm:inline-flex items-center gap-1 rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[0.65rem] text-muted-foreground">
+          <kbd className="hidden items-center gap-1 rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[0.65rem] text-muted-foreground sm:inline-flex">
             ESC
           </kbd>
         </div>
@@ -311,7 +311,7 @@ export function CommandPalette() {
                         : "text-foreground hover:bg-muted"
                     }`}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex min-w-0 items-center gap-3">
                       <div
                         className={`flex size-8 shrink-0 items-center justify-center rounded-lg border ${
                           isSelected
@@ -322,7 +322,7 @@ export function CommandPalette() {
                         <Icon className="size-4" />
                       </div>
                       <div className="truncate">
-                        <div className="truncate text-xs font-semibold leading-tight sm:text-sm">
+                        <div className="truncate text-xs leading-tight font-semibold sm:text-sm">
                           {item.title}
                         </div>
                         {item.subtitle && (
@@ -337,9 +337,9 @@ export function CommandPalette() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0 font-mono text-[0.68rem]">
+                    <div className="flex shrink-0 items-center gap-2 font-mono text-[0.68rem]">
                       <span
-                        className={`rounded-full px-2 py-0.5 border ${
+                        className={`rounded-full border px-2 py-0.5 ${
                           isSelected
                             ? "border-primary-foreground/30 bg-primary-foreground/20 text-primary-foreground"
                             : "border-border bg-muted text-muted-foreground"
@@ -383,7 +383,7 @@ export function CommandPalette() {
             </span>
           </div>
           <span className="hidden sm:inline">
-            <Command className="inline size-3 mr-0.5" /> + K anywhere
+            <Command className="mr-0.5 inline size-3" /> + K anywhere
           </span>
         </div>
       </div>

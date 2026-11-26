@@ -186,7 +186,7 @@ export function ThemeCustomizer({ className }: { className?: string }) {
         ref={triggerRef}
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="group relative flex size-8 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-all duration-200 hover:border-accent hover:text-accent-strong active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group relative flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-all duration-200 hover:border-accent hover:text-accent-strong focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-95"
         aria-label="Customize theme & palette"
         aria-expanded={isOpen}
         aria-haspopup="true"
@@ -199,7 +199,7 @@ export function ThemeCustomizer({ className }: { className?: string }) {
         )}
         {/* Palette dot indicator */}
         <span
-          className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full ring-1 ring-background shadow-xs"
+          className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full shadow-xs ring-1 ring-background"
           style={{ backgroundColor: activePaletteMeta.primaryColor }}
           aria-hidden="true"
         />
@@ -210,31 +210,31 @@ export function ThemeCustomizer({ className }: { className?: string }) {
         <div
           role="dialog"
           aria-label="Theme settings"
-          className="absolute right-0 top-full mt-2 w-72 rounded-2xl border border-border bg-card p-4 shadow-xl backdrop-blur-xl z-50 animate-in fade-in zoom-in-95 duration-150"
+          className="absolute top-full right-0 z-50 mt-2 w-72 animate-in rounded-2xl border border-border bg-card p-4 shadow-xl backdrop-blur-xl duration-150 zoom-in-95 fade-in"
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-border mb-3">
+          <div className="mb-3 flex items-center justify-between border-b border-border pb-3">
             <div className="flex items-center gap-2">
               <Palette className="size-4 text-accent-strong" />
-              <span className="text-xs font-semibold text-foreground uppercase tracking-wider font-mono">
+              <span className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
                 Theme System
               </span>
             </div>
           </div>
 
           {/* Axis 1: Color Scheme / Mode */}
-          <div className="space-y-2 mb-4">
-            <label className="text-[0.7rem] font-mono font-medium text-muted-foreground block">
+          <div className="mb-4 space-y-2">
+            <p className="block font-mono text-[0.7rem] font-medium text-muted-foreground">
               COLOR MODE
-            </label>
+            </p>
             <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-muted/50 p-1">
               <button
                 type="button"
                 onClick={() => handleModeChange("light")}
                 className={cn(
-                  "flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition-all duration-150 cursor-pointer active:scale-95",
+                  "flex cursor-pointer items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition-all duration-150 active:scale-95",
                   !isDark
-                    ? "bg-card text-foreground shadow-xs font-semibold"
+                    ? "bg-card font-semibold text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground",
                 )}
                 aria-pressed={!isDark}
@@ -246,9 +246,9 @@ export function ThemeCustomizer({ className }: { className?: string }) {
                 type="button"
                 onClick={() => handleModeChange("dark")}
                 className={cn(
-                  "flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition-all duration-150 cursor-pointer active:scale-95",
+                  "flex cursor-pointer items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition-all duration-150 active:scale-95",
                   isDark
-                    ? "bg-card text-foreground shadow-xs font-semibold"
+                    ? "bg-card font-semibold text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground",
                 )}
                 aria-pressed={isDark}
@@ -261,9 +261,9 @@ export function ThemeCustomizer({ className }: { className?: string }) {
 
           {/* Axis 2: Palette Selection */}
           <div className="space-y-2">
-            <label className="text-[0.7rem] font-mono font-medium text-muted-foreground block">
+            <p className="block font-mono text-[0.7rem] font-medium text-muted-foreground">
               COLOR PALETTE
-            </label>
+            </p>
             <div className="space-y-1.5">
               {PALETTES.map((palette) => {
                 const isSelected = currentPalette === palette.id;
@@ -273,16 +273,16 @@ export function ThemeCustomizer({ className }: { className?: string }) {
                     type="button"
                     onClick={() => handlePaletteChange(palette.id)}
                     className={cn(
-                      "group flex w-full items-center justify-between rounded-xl border p-2.5 text-left transition-all duration-150 cursor-pointer active:scale-[0.99]",
+                      "group flex w-full cursor-pointer items-center justify-between rounded-xl border p-2.5 text-left transition-all duration-150 active:scale-[0.99]",
                       isSelected
                         ? "border-accent bg-accent/10 shadow-xs"
                         : "border-border hover:border-accent/40 hover:bg-muted/40",
                     )}
                     aria-pressed={isSelected}
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex min-w-0 items-center gap-2.5">
                       {/* Swatch Pill */}
-                      <div className="flex -space-x-1 shrink-0">
+                      <div className="flex shrink-0 -space-x-1">
                         <span
                           className="size-4 rounded-full border border-background shadow-xs"
                           style={{ backgroundColor: palette.primaryColor }}
@@ -298,27 +298,27 @@ export function ThemeCustomizer({ className }: { className?: string }) {
                         <div className="flex items-center gap-1.5">
                           <span
                             className={cn(
-                              "text-xs font-medium leading-none",
+                              "text-xs leading-none font-medium",
                               isSelected
-                                ? "text-foreground font-semibold"
+                                ? "font-semibold text-foreground"
                                 : "text-muted-foreground group-hover:text-foreground",
                             )}
                           >
                             {palette.name}
                           </span>
                           {palette.id === DEFAULT_PALETTE && (
-                            <span className="rounded-full bg-muted px-1.5 py-0.5 text-[0.6rem] font-mono text-muted-foreground border border-border">
+                            <span className="rounded-full border border-border bg-muted px-1.5 py-0.5 font-mono text-[0.6rem] text-muted-foreground">
                               Default
                             </span>
                           )}
                         </div>
-                        <p className="text-[0.65rem] text-muted-foreground truncate mt-0.5">
+                        <p className="mt-0.5 truncate text-[0.65rem] text-muted-foreground">
                           {palette.description}
                         </p>
                       </div>
                     </div>
                     {isSelected && (
-                      <Check className="size-4 text-accent-strong shrink-0 ml-2" />
+                      <Check className="ml-2 size-4 shrink-0 text-accent-strong" />
                     )}
                   </button>
                 );

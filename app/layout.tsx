@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Space_Grotesk, JetBrains_Mono, Noto_Serif_Bengali } from "next/font/google";
+import {
+  Poppins,
+  Space_Grotesk,
+  JetBrains_Mono,
+  Noto_Serif_Bengali,
+} from "next/font/google";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -137,18 +142,24 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen font-sans antialiased">
         {/* Skip to Content Link for Keyboard / Screen Reader Accessibility */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-99999 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-primary-foreground focus:shadow-lg focus:outline-none"
-        >
-          Skip to main content
-        </a>
+        <div className="pointer-events-none fixed top-4 left-4 z-99999 focus-within:pointer-events-auto">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:inline-block focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-primary-foreground focus:shadow-lg focus:outline-none"
+          >
+            Skip to main content
+          </a>
+        </div>
 
         {/* Painted with the initial HTML so content never flashes first */}
         <div className="preloader-static" aria-hidden="true">
           <div className="preloader-grain" />
         </div>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+        >
           <Preloader />
           <ScrollManager />
           <CommandPalette />
@@ -157,7 +168,7 @@ export default function RootLayout({
             <main
               id="main-content"
               tabIndex={-1}
-              className="mx-auto w-full max-w-5xl flex-1 px-4 sm:px-6 pt-20 lg:pt-24 focus:outline-none"
+              className="mx-auto w-full max-w-5xl flex-1 px-4 pt-20 focus:outline-none sm:px-6 lg:pt-24"
             >
               {children}
             </main>

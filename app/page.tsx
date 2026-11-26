@@ -51,14 +51,14 @@ export default function Home() {
       <Hero />
 
       {/* TECH SKILLS TICKER MARQUEE (ADITYA GUPTA STYLE) */}
-      <div className="my-8 rounded-full border border-border bg-card/80 p-3 backdrop-blur-md shadow-sm overflow-hidden">
+      <div className="my-8 overflow-hidden rounded-full border border-border bg-card/80 p-3 shadow-sm backdrop-blur-md">
         <Marquee speed={100} className="rounded-full">
           {allSkills.map((skill) => (
             <span
               key={skill.name}
               className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-4 py-1.5 font-mono text-xs text-foreground"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              <span className="size-1.5 rounded-full bg-primary" />
               <span>{skill.name}</span>
             </span>
           ))}
@@ -73,7 +73,7 @@ export default function Home() {
         action={
           <Link
             href="/projects"
-            className="rounded-full border border-border bg-card px-4 py-1.5 font-mono text-xs text-accent-strong hover:border-accent transition-colors"
+            className="rounded-full border border-border bg-card px-4 py-1.5 font-mono text-xs text-accent-strong transition-colors hover:border-accent"
           >
             All Projects ({projects.length}) →
           </Link>
@@ -96,9 +96,9 @@ export default function Home() {
           {skillGroups.map((group) => (
             <div
               key={group.category}
-              className="rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:border-accent/40 hover:-translate-y-1 shadow-sm"
+              className="rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/40"
             >
-              <h3 className="font-serif text-lg font-bold text-foreground mb-4 border-b border-border pb-2">
+              <h3 className="mb-4 border-b border-border pb-2 font-serif text-lg font-bold text-foreground">
                 {group.category}
               </h3>
               <ul className="space-y-3.5 text-sm">
@@ -145,7 +145,7 @@ export default function Home() {
         action={
           <Link
             href="/experiments"
-            className="rounded-full border border-border bg-card px-4 py-1.5 font-mono text-xs text-accent-strong hover:border-accent transition-colors"
+            className="rounded-full border border-border bg-card px-4 py-1.5 font-mono text-xs text-accent-strong transition-colors hover:border-accent"
           >
             All Experiments ({experiments.length}) →
           </Link>
@@ -155,29 +155,29 @@ export default function Home() {
           {featuredExperiments.map((exp) => (
             <div
               key={exp.slug}
-              className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:border-accent/40 hover:-translate-y-1 shadow-sm"
+              className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/40"
             >
               <div>
-                <div className="flex items-center justify-between font-mono text-[0.72rem] text-faint mb-2">
-                  <span className="text-accent-strong font-semibold">
+                <div className="mb-2 flex items-center justify-between font-mono text-[0.72rem] text-faint">
+                  <span className="font-semibold text-accent-strong">
                     {exp.category}
                   </span>
                   <span>{exp.year}</span>
                 </div>
-                <h3 className="font-serif text-base font-bold text-foreground mb-2">
+                <h3 className="mb-2 font-serif text-base font-bold text-foreground">
                   {exp.title}
                 </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+                <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
                   {exp.summary}
                 </p>
               </div>
 
               <div>
-                <div className="flex flex-wrap gap-1 mb-3">
+                <div className="mb-3 flex flex-wrap gap-1">
                   {exp.technology.map((t) => (
                     <span
                       key={t}
-                      className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[0.68rem] text-foreground border border-border"
+                      className="rounded-full border border-border bg-muted px-2.5 py-0.5 font-mono text-[0.68rem] text-foreground"
                     >
                       {t}
                     </span>
@@ -188,7 +188,7 @@ export default function Home() {
                     href={exp.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-xs text-accent-strong hover:underline active:scale-95 transition-transform"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs text-accent-strong transition-transform hover:underline active:scale-95"
                   >
                     <GithubIcon className="size-3.5" />
                     <span>View Code</span>
@@ -208,30 +208,30 @@ export default function Home() {
         action={
           <Link
             href="/journey"
-            className="rounded-full border border-border bg-card px-4 py-1.5 font-mono text-xs text-accent-strong hover:border-accent transition-colors"
+            className="rounded-full border border-border bg-card px-4 py-1.5 font-mono text-xs text-accent-strong transition-colors hover:border-accent"
           >
             Full Journey →
           </Link>
         }
       >
-        <div className="relative border-l border-border pl-6 space-y-8 ml-3">
+        <div className="relative ml-3 space-y-8 border-l border-border pl-6">
           {recentTimeline.map((item) => (
-            <div key={item.year} className="relative group">
-              <div className="absolute -left-[31px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent bg-background transition-transform duration-300 group-hover:scale-125" />
+            <div key={item.year} className="group relative">
+              <div className="absolute top-1.5 left-[-31px] size-3.5 rounded-full border-2 border-accent bg-background transition-transform duration-300 group-hover:scale-125" />
               <span className="font-mono text-xs font-semibold text-accent-strong">
                 {item.year}
               </span>
-              <h3 className="font-serif text-lg font-bold text-foreground mt-0.5">
+              <h3 className="mt-0.5 font-serif text-lg font-bold text-foreground">
                 {item.title}
               </h3>
-              <p className="text-xs text-muted-foreground mt-1 max-w-xl">
+              <p className="mt-1 max-w-xl text-xs text-muted-foreground">
                 {item.description}
               </p>
-              <div className="flex flex-wrap gap-2 mt-3">
+              <div className="mt-3 flex flex-wrap gap-2">
                 {item.projects.map((p) => (
                   <span
                     key={p.title}
-                    className="inline-flex items-center gap-1 rounded-full bg-muted px-3 py-1 font-mono text-[0.72rem] text-foreground border border-border"
+                    className="inline-flex items-center gap-1 rounded-full border border-border bg-muted px-3 py-1 font-mono text-[0.72rem] text-foreground"
                   >
                     <span className="text-accent-strong">#</span>
                     {p.slug ? (
@@ -254,12 +254,12 @@ export default function Home() {
 
       {/* ABOUT & LONG-TERM ACADEMIC DIRECTION */}
       <Section id="about" title="Academic Direction & Vision">
-        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
-          <blockquote className="border-l-2 border-accent pl-4 font-serif text-xl text-foreground sm:text-2xl mb-6">
+        <div className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+          <blockquote className="mb-6 border-l-2 border-accent pl-4 font-serif text-xl text-foreground sm:text-2xl">
             “{profile.statement}”
           </blockquote>
 
-          <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-3xl">
+          <div className="max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
             <p>
               I hold a B.Sc. (Engg.) in CSE from Rangamati Science and
               Technology University (RMSTU). My practical engineering journey
@@ -273,7 +273,7 @@ export default function Home() {
               foundations—computer vision, vision transformers (DINOv2,
               SQAFormer), and zero-label anomaly detection.
             </p>
-            <p className="text-faint font-serif border-t border-border pt-4">
+            <p className="border-t border-border pt-4 font-serif text-faint">
               Long-term goal: {profile.longTermGoal}
             </p>
           </div>
@@ -281,13 +281,13 @@ export default function Home() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/about"
-              className="rounded-full border border-border bg-muted px-5 py-2 text-xs font-mono text-foreground hover:border-accent hover:text-accent-strong transition-colors"
+              className="rounded-full border border-border bg-muted px-5 py-2 font-mono text-xs text-foreground transition-colors hover:border-accent hover:text-accent-strong"
             >
               Read Full About Page →
             </Link>
             <a
               href={profile.socialLinks.email}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-5 py-2 text-xs font-mono text-muted-foreground hover:text-accent-strong transition-colors active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-5 py-2 font-mono text-xs text-muted-foreground transition-colors hover:text-accent-strong active:scale-95"
             >
               <Mail className="size-3.5" />
               <span>Get in Touch ({profile.socialLinks.rawEmail})</span>

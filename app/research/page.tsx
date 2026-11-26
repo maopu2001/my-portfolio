@@ -101,7 +101,7 @@ export default function ResearchPage() {
               href={profile.socialLinks.orcid}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-1.5 font-mono text-xs text-accent-strong hover:border-accent transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-1.5 font-mono text-xs text-accent-strong transition-colors hover:border-accent"
             >
               <OrcidIcon className="size-3.5" />
               <span>
@@ -115,27 +115,27 @@ export default function ResearchPage() {
         <div className="space-y-8">
           {/* Peer-Reviewed Publications Section */}
           <div className="space-y-4">
-            <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
               Peer-Reviewed Conference Publications
             </h2>
             <div className="space-y-4">
               {publications.map((pub, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-sm transition-all duration-300 hover:border-accent/50"
+                  className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:border-accent/50 sm:p-8"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-faint">
-                    <span className="rounded-full bg-primary/10 px-3 py-1 text-accent-strong border border-border font-bold">
+                    <span className="rounded-full border border-border bg-primary/10 px-3 py-1 font-bold text-accent-strong">
                       {pub.publisher} Conference Proceedings
                     </span>
                     <span>{pub.year}</span>
                   </div>
 
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+                  <h3 className="font-serif text-xl font-bold text-foreground sm:text-2xl">
                     {pub.title}
                   </h3>
 
-                  <p className="font-mono text-xs text-accent-strong leading-relaxed">
+                  <p className="font-mono text-xs leading-relaxed text-accent-strong">
                     Authors:{" "}
                     {pub.authors
                       .map((author) =>
@@ -147,14 +147,14 @@ export default function ResearchPage() {
                       .join(", ")}
                   </p>
 
-                  <p className="text-xs text-muted-foreground font-medium">
+                  <p className="text-xs font-medium text-muted-foreground">
                     Published in: <em>{pub.venue}</em>, {pub.location},{" "}
                     {pub.year}
                     {pub.pages ? `, pp. ${pub.pages}` : ""}.
                   </p>
 
                   {pub.abstract && (
-                    <p className="text-sm text-muted-foreground leading-relaxed">
+                    <p className="text-sm leading-relaxed text-muted-foreground">
                       {pub.abstract}
                     </p>
                   )}
@@ -165,7 +165,7 @@ export default function ResearchPage() {
                         href={pub.ieeeXploreUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-primary-foreground hover:bg-primary-hover transition-colors font-semibold shadow-sm active:scale-95"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover active:scale-95"
                       >
                         IEEE Xplore Digital Library ↗
                       </a>
@@ -175,7 +175,7 @@ export default function ResearchPage() {
                         href={pub.doiUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-foreground hover:border-accent hover:text-accent-strong transition-colors active:scale-95"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-foreground transition-colors hover:border-accent hover:text-accent-strong active:scale-95"
                       >
                         DOI: {pub.doi} ↗
                       </a>
@@ -183,7 +183,7 @@ export default function ResearchPage() {
                   </div>
 
                   {/* One-Click BibTeX Citation Tool */}
-                  <div className="pt-2 border-t border-border/60">
+                  <div className="border-t border-border/60 pt-2">
                     <BibtexCopyButton publication={pub} />
                   </div>
                 </div>
@@ -192,9 +192,9 @@ export default function ResearchPage() {
           </div>
 
           {/* Main Thesis Spotlight */}
-          <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-sm">
+          <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-faint">
-              <span className="rounded-full bg-muted px-3 py-1 text-accent-strong border border-border font-bold">
+              <span className="rounded-full border border-border bg-muted px-3 py-1 font-bold text-accent-strong">
                 Undergraduate Research Thesis
               </span>
               <span>{profile.thesis.period}</span>
@@ -204,7 +204,7 @@ export default function ResearchPage() {
               {thesisProject ? (
                 <Link
                   href={`/projects/${thesisProject.slug}`}
-                  className="hover:text-accent-strong transition-colors"
+                  className="transition-colors hover:text-accent-strong"
                 >
                   {profile.thesis.title}
                 </Link>
@@ -213,11 +213,11 @@ export default function ResearchPage() {
               )}
             </h2>
 
-            <p className="text-xs font-mono font-medium text-accent-strong">
+            <p className="font-mono text-xs font-medium text-accent-strong">
               Supervisor: {profile.thesis.supervisor}
             </p>
 
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {profile.thesis.summary}
             </p>
 
@@ -225,7 +225,7 @@ export default function ResearchPage() {
               {profile.thesis.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-muted px-3 py-0.5 font-mono text-[0.68rem] text-foreground border border-border"
+                  className="rounded-full border border-border bg-muted px-3 py-0.5 font-mono text-[0.68rem] text-foreground"
                 >
                   {tag}
                 </span>
@@ -233,7 +233,7 @@ export default function ResearchPage() {
             </div>
 
             {thesisProject && (
-              <div className="pt-2 flex flex-wrap gap-4 font-mono text-xs">
+              <div className="flex flex-wrap gap-4 pt-2 font-mono text-xs">
                 <Link
                   href={`/projects/${thesisProject.slug}`}
                   className="inline-flex items-center gap-1 font-bold text-accent-strong hover:underline"
@@ -245,7 +245,7 @@ export default function ResearchPage() {
                     href={thesisProject.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground active:scale-95 transition-transform"
+                    className="inline-flex items-center gap-1.5 text-muted-foreground transition-transform hover:text-foreground active:scale-95"
                   >
                     <GithubIcon className="size-3.5" />
                     <span>GitHub Code Repository</span>
@@ -257,26 +257,26 @@ export default function ResearchPage() {
 
           {/* Research Focus Grid */}
           <div className="space-y-4">
-            <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
               Research &amp; Theoretical Focus Areas
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {researchFocusAreas.map((area) => (
                 <div
                   key={area.title}
-                  className="rounded-2xl border border-border bg-card p-6 space-y-3 shadow-sm transition-all duration-300 hover:border-accent/50"
+                  className="space-y-3 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:border-accent/50"
                 >
                   <h3 className="font-serif text-lg font-bold text-foreground">
                     {area.title}
                   </h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <p className="text-xs leading-relaxed text-muted-foreground">
                     {area.description}
                   </p>
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {area.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-muted px-3 py-0.5 font-mono text-[0.68rem] text-foreground border border-border"
+                        className="rounded-full border border-border bg-muted px-3 py-0.5 font-mono text-[0.68rem] text-foreground"
                       >
                         {tag}
                       </span>

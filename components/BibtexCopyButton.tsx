@@ -44,12 +44,12 @@ export function BibtexCopyButton({ publication }: BibtexCopyButtonProps) {
           type="button"
           onClick={handleCopy}
           aria-label="Copy BibTeX citation to clipboard"
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 font-mono text-xs text-foreground transition-all duration-150 hover:border-accent hover:text-accent-strong active:scale-95 shadow-sm"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 font-mono text-xs text-foreground shadow-sm transition-all duration-150 hover:border-accent hover:text-accent-strong active:scale-95"
         >
           {copied ? (
             <>
               <Check className="size-3.5 text-emerald-500" />
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+              <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                 Copied BibTeX!
               </span>
             </>
@@ -66,7 +66,7 @@ export function BibtexCopyButton({ publication }: BibtexCopyButtonProps) {
           onClick={() => setShowPreview((prev) => !prev)}
           aria-expanded={showPreview}
           aria-label="Toggle BibTeX preview block"
-          className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-border bg-muted/60 px-3 py-1.5 font-mono text-[0.7rem] text-muted-foreground hover:text-foreground hover:border-accent transition-colors active:scale-95"
+          className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-border bg-muted/60 px-3 py-1.5 font-mono text-[0.7rem] text-muted-foreground transition-colors hover:border-accent hover:text-foreground active:scale-95"
         >
           <Code2 className="size-3" />
           <span>{showPreview ? "Hide Citation" : "View BibTeX"}</span>
@@ -75,7 +75,7 @@ export function BibtexCopyButton({ publication }: BibtexCopyButtonProps) {
 
       {showPreview && (
         <div className="relative mt-2 overflow-x-auto rounded-xl border border-border bg-muted/80 p-3 font-mono text-[0.72rem] text-foreground">
-          <pre className="whitespace-pre-wrap leading-relaxed">{bibtex}</pre>
+          <pre className="leading-relaxed whitespace-pre-wrap">{bibtex}</pre>
         </div>
       )}
     </div>
