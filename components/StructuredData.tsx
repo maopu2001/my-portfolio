@@ -25,14 +25,18 @@ export function RootStructuredData() {
     sameAs: [
       profile.socialLinks.github,
       profile.socialLinks.linkedin,
+      profile.socialLinks.orcid,
       profile.socialLinks.facebook,
     ].filter(Boolean),
     knowsAbout: [
       "Computer Science",
       "Software Engineering",
       "Computer Vision",
+      "Self-Supervised Learning",
       "Vision Transformers",
+      "Zero-Label Anomaly Detection",
       "DINOv2",
+      "Multi-Criteria Decision Making",
       "Machine Learning",
       "Next.js",
       "React",
@@ -40,8 +44,9 @@ export function RootStructuredData() {
       "Web Development",
     ],
     award: [
+      "ITEE FE Exam Full Passer (Level-2) - IPA Japan",
       "UGC Merit Scholarship 2025",
-      "1st Merit Standing (Rank 1) - RMSTU CSE",
+      "Ranked 1st (out of cohort) - RMSTU CSE",
     ],
   };
 

@@ -9,16 +9,16 @@
   {
     "title": "ITEE FE Exam — Full Passer (Level-2)",
     "category": "Technical",
-    "year": 2026,
+    "year": "Apr 2026",
     "organization": "BD-ITEC / IPA Japan",
-    "description": "Passed the Fundamental Information Technology Engineer (FE) Examination administered by Bangladesh Information Technology Examination Committee under Information-technology Promotion Agency (IPA), Japan."
+    "description": "Full Passer (Level-2) of the Fundamental Information Technology Engineer (FE) Examination administered by Bangladesh IT Examination Committee (BD-ITEC) under Information-technology Promotion Agency (IPA), Japan."
   },
   {
     "title": "Department Merit Rank 1st (CGPA 3.96 / 4.00)",
     "category": "Academic",
     "year": 2026,
     "organization": "Department of CSE, RMSTU",
-    "description": "Ranked 1st in the Department of Computer Science & Engineering with CGPA 3.96/4.00, securing 1st position across 7 semesters and achieving perfect 4.00 GPAs in 3 consecutive terms."
+    "description": "Ranked 1st out of cohort in the Department of Computer Science & Engineering with CGPA 3.96/4.00, securing 1st position across 7 semesters and achieving perfect 4.00 GPAs in 3 consecutive terms."
   },
   {
     "title": "ICPC Asia Dhaka Regional Contest Finalist (2024 & 2025)",
@@ -42,11 +42,25 @@
     "description": "Achieved 5th Place in the Inter-University Divisional Programming Contest at CoU CSE Fest 2025 among competing university teams."
   },
   {
+    "title": "IIUC CSE Fest 2025 IUPC (Divisional) — Contestant",
+    "category": "Contest",
+    "year": 2025,
+    "organization": "International Islamic University Chittagong (IIUC)",
+    "description": "Competed in the Inter-University Programming Contest (Divisional) at IIUC CSE Fest 2025."
+  },
+  {
+    "title": "CUET IUPC 2024 — Contestant",
+    "category": "Contest",
+    "year": 2024,
+    "organization": "Chittagong University of Engineering & Technology (CUET)",
+    "description": "Competed in the CUET Inter-University Programming Contest (IUPC) 2024."
+  },
+  {
     "title": "Undergraduate Research Thesis in Computer Vision",
     "category": "Academic",
     "year": 2026,
     "organization": "Department of CSE, RMSTU",
-    "description": "Benchmarked vision transformer models (DINOv2, SQAFormer, CAE-IF) for zero-label microscopy anomaly detection on 5,239 frames of the LIVECell corpus under Asst. Prof. Md. Mynoddin."
+    "description": "Tested seven zero-label anomaly detection models on 5,239 LIVECell frames across five optical degradations under Asst. Prof. Md. Mynoddin. Fixed pixel-MSE blur sign inversion (0.0151) with CAE-IF (0.8967) and built SQAFormer (frozen DINOv2 multi-scale coreset), reaching 0.9342 average AUROC (DeLong p < 0.001)."
   },
   {
     "title": "Organizing Committee Lead — CSE Department Tour 2026",

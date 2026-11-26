@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Mail, ArrowUpRight } from "lucide-react";
-import { GithubIcon, LinkedinIcon, FacebookIcon } from "@/components/icons/BrandIcons";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  OrcidIcon,
+  FacebookIcon,
+} from "@/components/icons/BrandIcons";
 import { Section } from "@/components/Section";
 import { ContactForm } from "@/components/ContactForm";
 import { profile } from "@/lib/content";
@@ -35,11 +40,22 @@ const contactItems = [
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/m-aktaruzzaman-opu",
+    value: "linkedin.com/in/maopu",
     href: profile.socialLinks.linkedin,
     note: "Professional profile & updates",
     icon: LinkedinIcon,
   },
+  ...(profile.socialLinks.orcid
+    ? [
+        {
+          label: "ORCID",
+          value: profile.socialLinks.orcid.replace("https://orcid.org/", ""),
+          href: profile.socialLinks.orcid,
+          note: "Academic researcher identifier & publications",
+          icon: OrcidIcon,
+        },
+      ]
+    : []),
   ...(profile.socialLinks.facebook
     ? [
         {
@@ -96,7 +112,9 @@ export default function ContactPage() {
                   </span>
                 </div>
 
-                <p className="text-xs text-muted-foreground font-mono">{item.note}</p>
+                <p className="text-xs text-muted-foreground font-mono">
+                  {item.note}
+                </p>
               </a>
             );
           })}
@@ -106,7 +124,11 @@ export default function ContactPage() {
       <Section title="Academic & Engineering Collaboration">
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-sm">
           <p className="text-sm text-muted-foreground leading-relaxed">
-            My primary objective is long-term growth toward university teaching and computer science research. If you are a researcher, educator, or software engineer working on meaningful open-source systems, computer vision models, or educational technology, feel free to reach out directly via email.
+            My primary objective is long-term growth toward university teaching
+            and computer science research. If you are a researcher, educator, or
+            software engineer working on meaningful open-source systems,
+            computer vision models, or educational technology, feel free to
+            reach out directly via email.
           </p>
         </div>
       </Section>

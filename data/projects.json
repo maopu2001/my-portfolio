@@ -10,7 +10,7 @@
     "year": 2026,
     "status": "Active Production",
     "featured": true,
-    "displayOrder": 2,
+    "displayOrder": 1,
     "technologies": [
       "Next.js 16",
       "React 19",
@@ -23,7 +23,8 @@
       "TopoJSON",
       "PWA Service Worker",
       "Radix UI",
-      "Lucide React"
+      "Lucide React",
+      "IndexedDB"
     ],
     "github": "https://github.com/maopu2001/map-learning-game",
     "demo": "https://shimana.maopu.com.bd",
@@ -37,7 +38,7 @@
       "Interactive vector map explorer powered by react-simple-maps, d3-geo, and d3-zoom with click-to-pan neighboring territory dossiers",
       "Bilingual interface with complete English and Bengali (বাংলা) localization across all district dossiers, country profiles, and clues",
       "Offline-first PWA with custom service worker manifest and dedicated /offline fallback route",
-      "Client-side persistent game state and streak tracking using Zustand and localStorage"
+      "Client-side persistent game state, explorer progress, and streak tracking using Zustand and local IndexedDB persistence"
     ],
     "architecture": "Built with Next.js 16 App Router and React 19. Vector maps render TopoJSON geometries via react-simple-maps, d3-geo projections, and d3-zoom behaviors. Spatial distance and compass azimuths run client-side through spherical trigonometry (Haversine formula and forward bearing math). Daily targets are deterministically synchronized using a string-hashing pseudo-random number generator, while game state, statistics, and guess history persist via Zustand.",
     "challenges": [
@@ -49,7 +50,136 @@
       "Combining vector topology (TopoJSON) with mathematical distance/bearing feedback creates an engaging spatial learning experience with zero server compute.",
       "Seeded hash functions enable synchronized daily multiplayer puzzles purely on the client side without requiring backend database coordination."
     ],
-    "relatedProjects": ["exam-ques-gen", "voltcalc", "pwa-offline-news-app"]
+    "relatedProjects": [
+      "exam-ques-gen",
+      "voltcalc",
+      "pwa-offline-news-app"
+    ]
+  },
+  {
+    "slug": "icbc-conference-management-system",
+    "title": "ICBC 2025 Conference Management System",
+    "tagline": "Centralized submission, reviewer workflow, and conference portal for ICBC 2025 RMSTU.",
+    "description": "I worked as Full-Stack Developer, DBA, and Security Analyst in a team project to build the official conference management system for ICBC 2025 at RMSTU.",
+    "longDescription": "Developed for the International Conference on Blockchain and Computing (ICBC 2025) hosted by RMSTU. Handled research paper submission pipelines, double-blind review workflows, reviewer evaluation assignments, automated author notifications, secure credential management, and reliable database transactions.",
+    "category": "university",
+    "categoryLabel": "Academic Conference Portal",
+    "year": 2025,
+    "status": "Completed",
+    "featured": true,
+    "displayOrder": 2,
+    "technologies": [
+      "Next.js",
+      "React.js",
+      "Node.js",
+      "MongoDB",
+      "Tailwind CSS",
+      "REST APIs"
+    ],
+    "demo": "https://icbc.rmstu-conf.ac.bd",
+    "image": "/images/icbc-conference-management-system.webp",
+    "problem": "Academic conferences need an organized portal to manage research paper submissions, author anonymization for double-blind reviews, and reliable database transactions without data loss.",
+    "features": [
+      "Research paper submission workflow with document attachments",
+      "Double-blind review workflow with reviewer assignment and evaluation dashboard",
+      "Automated author notification pipeline and submission status tracking",
+      "Reliable MongoDB database transactions and REST APIs for paper statuses",
+      "HTTPS endpoint security and secure credential handling",
+      "Conference announcements, guidelines, and schedule display"
+    ],
+    "challenges": [
+      "Managing concurrent paper submissions and multi-stage review assignments without transaction collisions.",
+      "Securing submission endpoints and referee feedback."
+    ],
+    "lessons": [
+      "Academic conference workflows benefit greatly from explicit state machine modeling for paper acceptance cycles."
+    ],
+    "relatedProjects": [
+      "rmstu-notice-hub-reimagined",
+      "question-vault-rmstu"
+    ]
+  },
+  {
+    "slug": "zero-label-microscopy-thesis",
+    "title": "Zero-Label Microscopy Anomaly Detection",
+    "tagline": "Beyond Pixel Reconstruction: Benchmarking CAE-IF, SQAFormer & DINOv2 for cell anomaly detection.",
+    "description": "My undergraduate thesis tests seven zero-label anomaly detection models on 5,239 unlabelled phase-contrast cell microscopy frames from the LIVECell corpus across five optical degradations, fixing pixel-MSE blur sign inversion with CAE-IF and introducing SQAFormer (0.9342 average AUROC).",
+    "longDescription": "Automated quality control in live-cell microscopy often relies on pixel-reconstruction autoencoders. In this thesis, I tested seven zero-label anomaly detection models on 5,239 LIVECell microscopy frames across five optical degradations. Found that the pixel-MSE autoencoder suffers from sign inversion on blur (AUROC = 0.0151) and fixed this issue using CAE-IF (AUROC = 0.8967). Built SQAFormer, a frozen DINOv2 multi-scale coreset framework that reaches 0.9342 average AUROC (DeLong p < 0.001) while producing interpretable spatial anomaly heatmaps.",
+    "category": "computer-vision",
+    "categoryLabel": "Computer Vision / AI Research",
+    "year": 2026,
+    "status": "Undergraduate Thesis",
+    "featured": true,
+    "displayOrder": 3,
+    "technologies": [
+      "PyTorch 2.2",
+      "Python 3.12",
+      "DINOv2",
+      "SQAFormer",
+      "CAE-IF",
+      "OpenCV",
+      "LIVECell Dataset"
+    ],
+    "github": "https://github.com/maopu2001/zero-label-microscopy-thesis",
+    "image": "/images/zero-label-microscopy-thesis.webp",
+    "problem": "Pixel-reconstruction autoencoders fail on microscopy anomaly detection when corrupted images yield lower reconstruction error than sharp, high-contrast healthy cell membranes.",
+    "features": [
+      "Benchmarking 7 zero-label anomaly detection models across 5,239 LIVECell frames and 5 optical degradations",
+      "Empirical identification of pixel-MSE autoencoder sign inversion on blur (AUROC = 0.0151) and resolution via CAE-IF (AUROC = 0.8967)",
+      "SQAFormer: frozen DINOv2 multi-scale coreset framework achieving 0.9342 average AUROC (DeLong p < 0.001)",
+      "Zero-shot metric evaluation including AUROC, AUPR, and statistical DeLong significance testing",
+      "Interpretable spatial anomaly heatmaps localizing cell image degradations"
+    ],
+    "architecture": "PyTorch benchmarking pipeline. Cell frames pass through frozen DINOv2 ViT backbones across multiple spatial scales into a memory-bank coreset (SQAFormer), computing patch-level anomaly scores and interpretable spatial anomaly heatmaps rather than relying on pixel-MSE reconstruction error.",
+    "challenges": [
+      "Handling high-dimensional embeddings across 8 distinct cell lines without supervision.",
+      "Analyzing why mean squared error favors smooth blurred artifacts over sharp cell textures."
+    ],
+    "lessons": [
+      "Pixel MSE reconstruction error is an unreliable metric for biological visual anomaly detection.",
+      "Self-supervised vision foundation models capture structure far better than task-specific trained autoencoders."
+    ],
+    "relatedProjects": [
+      "cgpa-buddy"
+    ]
+  },
+  {
+    "slug": "teach-easy",
+    "title": "Teach Easy",
+    "tagline": "E-commerce and educational management platform.",
+    "description": "I served as System Architect, Full-Stack Developer, DBA, and Security Analyst for Teach Easy, architecting a production educational platform with role-based access control and scalable database design.",
+    "longDescription": "Teach Easy is a production educational and e-commerce platform. As System Architect and Full-Stack Developer, I designed the relational MongoDB schemas, query optimizations, role-based access control (RBAC), and authentication pipelines, while conducting security audits and vulnerability protection.",
+    "category": "web",
+    "categoryLabel": "Web Platform / E-Commerce",
+    "year": 2026,
+    "status": "Active Production",
+    "featured": true,
+    "displayOrder": 4,
+    "technologies": [
+      "Next.js",
+      "React.js",
+      "Node.js",
+      "MongoDB",
+      "Tailwind CSS",
+      "Role-Based Access Control (RBAC)"
+    ],
+    "demo": "https://teacheasy.com.bd",
+    "image": "/images/teach-easy.webp",
+    "problem": "Educational platforms require scalable data schemas, distinct permission tiers for instructors and students, and robust transactional security against injection attacks.",
+    "features": [
+      "Scalable database schemas and query indexing in MongoDB",
+      "Granular Role-Based Access Control (RBAC)",
+      "Secure authentication and session management",
+      "Security audits, input sanitization, and vulnerability protection",
+      "Responsive UI built with Next.js and Tailwind CSS"
+    ],
+    "challenges": [
+      "Designing zero-trust role-based authorization hierarchies for administrative and customer roles.",
+      "Optimizing multi-collection MongoDB aggregation pipelines for fast product search."
+    ],
+    "lessons": [
+      "Implementing strict server-side validation and schema constraints early prevents data consistency bugs in production."
+    ]
   },
   {
     "slug": "cgpa-buddy",
@@ -62,7 +192,7 @@
     "year": 2026,
     "status": "Active Production",
     "featured": true,
-    "displayOrder": 3,
+    "displayOrder": 5,
     "technologies": [
       "Next.js 16",
       "React 19",
@@ -102,108 +232,6 @@
     ]
   },
   {
-    "slug": "voltcalc",
-    "title": "VoltCalc",
-    "tagline": "Bangladesh electricity bill calculator and household load auditor under BERC LT-A tariff.",
-    "description": "I built VoltCalc to calculate, simulate, and analyze residential electricity bills under official BERC LT-A stepped tariffs, including reverse prepaid estimation and appliance duty-cycle auditing.",
-    "longDescription": "VoltCalc is a high-precision, client-side web application designed for Bangladeshi consumers across DPDC, DESCO, BPDB, NESCO, WZPDCL, and BREB meters. It implements official Bangladesh Energy Regulatory Commission (BERC) LT-A domestic stepped tariff slabs (including Life Line 0–50 kWh, stepped rates up to >600 kWh, ৳42/kW demand charges, 0.5% timely payment rebates, and 5.0% statutory VAT). Features forward bill calculation, reverse prepaid meter simulation (Taka to units), and an appliance-level household load auditor with compressor duty-cycle modeling, phantom load tracking, diversity-factored sanctioned load estimation, and what-if scenario forecasting.",
-    "category": "web",
-    "categoryLabel": "Web Application / Utility",
-    "year": 2026,
-    "status": "Active Production",
-    "featured": true,
-    "displayOrder": 4,
-    "technologies": [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "Recharts",
-      "shadcn/ui",
-      "Lucide React",
-      "useSyncExternalStore"
-    ],
-    "github": "https://github.com/maopu2001/electricity-bill-calculator",
-    "demo": "https://voltcalc.maopu.com.bd",
-    "image": "/images/voltcalc.webp",
-    "problem": "Bangladeshi consumers struggle to predict stepped-tier electricity bills, decode complex statutory adjustments (demand charge, 0.5% rebate, 5% VAT), reverse-engineer prepaid meter recharges, or audit household appliance power consumption.",
-    "features": [
-      "Official BERC LT-A domestic tariff matrix with Life Line (0–50 units) and progressive tiers up to >600 units",
-      "Statutory charge calculations: ৳42.00/kW demand charge, 0.5% rebate, and 5.0% post-rebate VAT",
-      "Reverse prepaid calculator inverting VAT, rebate, and fixed charges to compute exact kWh units from Taka recharge",
-      "Household appliance load auditor with Bangladeshi wattage defaults, compressor duty cycles, and vampire standby tracking",
-      "Sanctioned demand load estimator applying ~65% diversity factor on connected peak load",
-      "Interactive what-if simulator testing runtime adjustments and visualizing instant monthly kWh/Taka savings",
-      "100% client-side zero-latency architecture with persistent state synchronization using useSyncExternalStore and localStorage"
-    ],
-    "architecture": "Built with Next.js 16 App Router and React 19. Forward and reverse tariff calculation algorithms run entirely client-side with zero external latency. State management synchronizes form inputs, custom appliance configurations, and pre-built household templates across tabs using useSyncExternalStore and localStorage.",
-    "challenges": [
-      "Designing exact inverted math engine to reverse-engineer progressive stepped tariff slabs from gross recharge amounts including VAT and rebate deductions.",
-      "Accurately modeling non-linear appliance duty cycles (compressor/thermostat cycling) and standby vampire power."
-    ],
-    "lessons": [
-      "Client-side pure mathematical models provide instant feedback with zero server costs and total user data privacy.",
-      "Decoupling calculation engines from UI components enables seamless forward, reverse, and appliance load synchronization."
-    ],
-    "relatedProjects": [
-      "cgpa-buddy",
-      "exam-ques-gen",
-      "error-detection-calculator",
-      "shimana"
-    ]
-  },
-  {
-    "slug": "exam-ques-gen",
-    "title": "Exam Studio",
-    "tagline": "Automated Bengali XeLaTeX examination studio in pure client-side WebAssembly.",
-    "description": "I built Exam Studio to enable educators and academic institutions to generate official Bangladeshi NCTB-standard examination papers with Bengali typography, mathematical equations, dynamic option grids, and 2x1 booklet imposition directly in the browser.",
-    "longDescription": "Exam Studio is a high-performance, client-side examination typesetting studio that compiles Bengali LaTeX documents without requiring local TeX Live installations or remote servers. It executes XeLaTeX directly in the browser via WebAssembly (texlyre-busytex), handling complex Bengali font shaping (Kalpurush.ttf via fontspec and polyglossia), multi-column layouts, automated NCTB-standard formatting (Creative Questions, dynamic 1x4/2x2/4x1 MCQ grids, Short Questions, solutions), and automated 2x1 landscape booklet imposition via pdf-lib.",
-    "category": "software",
-    "categoryLabel": "WebAssembly Studio / Software",
-    "year": 2026,
-    "status": "Active Production",
-    "featured": true,
-    "displayOrder": 1,
-    "technologies": [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "WebAssembly (XeLaTeX)",
-      "pdf-lib",
-      "pdfjs-dist",
-      "Monaco Editor",
-      "Web Workers",
-      "IndexedDB",
-      "Zod"
-    ],
-    "github": "https://github.com/maopu2001/exam-ques-gen",
-    "demo": "https://examstudio.maopu.com.bd/",
-    "image": "/images/exam-ques-gen.webp",
-    "problem": "NCTB-standard exam papers with complex Bengali typography, formulas, and 2×1 booklet imposition often require bulky TeX Live installations or costly, privacy-sensitive backend compilation.",
-    "features": [
-      "100% client-side XeLaTeX compilation in WebAssembly using texlyre-busytex with zero server latency or hosting costs",
-      "Bengali OpenType font shaping with Kalpurush.ttf via fontspec and polyglossia packages",
-      "Automated NCTB-standard paper formatting for Creative Questions (CQ), Short Questions (SQ), and 2-column MCQs with dynamic option grid layouts",
-      "Automated 2x1 landscape booklet imposition ({pLast, pFirst, pSecond, pThird}) and document merging via pdf-lib",
-      "Dual Web Worker architecture offloading asset downloading and multi-pass WASM compilation from the UI thread",
-      "30-day instant persistent caching in IndexedDB with background verification and pre-warming",
-      "Monaco JSON editor with Zod schema validation, Bengali math symbol quick-input bar, and mobile clipboard integration",
-      "High-DPR HTML5 PDF canvas viewer with dynamic fit-to-width and IntersectionObserver scroll tracking"
-    ],
-    "architecture": "Dual Web Worker pipeline: Worker 1 handles streamed asset downloading and IndexedDB unpacking; Worker 2 executes multi-pass WebAssembly XeLaTeX compilation. Generated A5 CQ/SQ pages are reordered into 2x1 printable A4 booklet signatures via in-memory pdf-lib manipulation, merged with MCQ sections, and rendered through a native HTML5 DPR canvas viewer.",
-    "challenges": [
-      "Compiling complex Bengali font shaping (fontspec/polyglossia) inside memory-constrained browser WebAssembly runtimes without crashing mobile tabs.",
-      "Designing automated 2x1 booklet imposition algorithms that correctly calculate page signatures and offsets for double-sided folding.",
-      "Managing a 78MB compiler bundle efficiently using IndexedDB chunked caching and persistent storage locks."
-    ],
-    "lessons": [
-      "Heavy computational workloads like LaTeX typesetting can run entirely on client machines with WebAssembly and Web Workers, eliminating server scaling costs.",
-      "Decoupling font shaping and asset management into dedicated worker threads keeps the editor UI responsive at 60 FPS."
-    ],
-    "relatedProjects": ["question-vault-rmstu", "cgpa-buddy", "shimana"]
-  },
-  {
     "slug": "question-vault-rmstu",
     "title": "Question Vault RMSTU",
     "tagline": "Digital archive for searching and organizing university exam question papers.",
@@ -214,7 +242,7 @@
     "year": 2024,
     "status": "Production",
     "featured": true,
-    "displayOrder": 5,
+    "displayOrder": 6,
     "technologies": [
       "Next.js",
       "MongoDB",
@@ -261,7 +289,7 @@
     "year": 2025,
     "status": "Completed",
     "featured": true,
-    "displayOrder": 6,
+    "displayOrder": 7,
     "technologies": [
       "Next.js",
       "MongoDB",
@@ -291,49 +319,116 @@
       "Real-time tracking systems require polling fallbacks for weak network conditions.",
       "Database queries must enforce authorization checks independently of UI views."
     ],
-    "relatedProjects": ["question-vault-rmstu", "pwa-offline-news-app"]
+    "relatedProjects": [
+      "question-vault-rmstu",
+      "pwa-offline-news-app"
+    ]
   },
   {
-    "slug": "zero-label-microscopy-thesis",
-    "title": "Zero-Label Microscopy Anomaly Detection",
-    "tagline": "Benchmarking CAE-IF, SQAFormer & DINOv2 for cell anomaly detection.",
-    "description": "My undergraduate thesis benchmarks vision transformers and reconstruction autoencoders on 5,239 unlabelled phase-contrast cell microscopy frames from the LIVECell corpus.",
-    "longDescription": "Automated quality control in live-cell microscopy often relies on pixel-reconstruction autoencoders. My thesis benchmarked CAE-IF, SQAFormer, and DINOv2 models on LIVECell images, identifying a key limitation: pixel reconstruction models suffer from score sign inversion (AUROC = 0.0151) because optical blur corruptions are paradoxically easier to reconstruct than detailed cell structures.",
-    "category": "computer-vision",
-    "categoryLabel": "Computer Vision / AI Research",
+    "slug": "exam-ques-gen",
+    "title": "Exam Studio",
+    "tagline": "Automated Bengali XeLaTeX examination studio in pure client-side WebAssembly.",
+    "description": "I built Exam Studio to enable educators and academic institutions to generate official Bangladeshi NCTB-standard examination papers with Bengali typography, mathematical equations, dynamic option grids, and 2x1 booklet imposition directly in the browser.",
+    "longDescription": "Exam Studio is a high-performance, client-side examination typesetting studio that compiles Bengali LaTeX documents without requiring local TeX Live installations or remote servers. It executes XeLaTeX directly in the browser via WebAssembly (texlyre-busytex), handling complex Bengali font shaping (Kalpurush.ttf via fontspec and polyglossia), multi-column layouts, automated NCTB-standard formatting (Creative Questions, dynamic 1x4/2x2/4x1 MCQ grids, Short Questions, solutions), and automated 2x1 landscape booklet imposition via pdf-lib.",
+    "category": "software",
+    "categoryLabel": "WebAssembly Studio / Software",
     "year": 2026,
-    "status": "Undergraduate Thesis",
-    "featured": true,
-    "displayOrder": 7,
+    "status": "Active Production",
+    "featured": false,
+    "displayOrder": 8,
     "technologies": [
-      "PyTorch 2.2",
-      "Python 3.12",
-      "DINOv2",
-      "SQAFormer",
-      "CAE-IF",
-      "OpenCV",
-      "LIVECell Dataset"
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "WebAssembly (XeLaTeX)",
+      "pdf-lib",
+      "pdfjs-dist",
+      "Monaco Editor",
+      "Web Workers",
+      "IndexedDB",
+      "Zod"
     ],
-    "github": "https://github.com/maopu2001/zero-label-microscopy-thesis",
-    "image": "/images/zero-label-microscopy-thesis.webp",
-    "problem": "Pixel-reconstruction autoencoders fail on microscopy anomaly detection when corrupted images yield lower reconstruction error than sharp, high-contrast healthy cell membranes.",
+    "github": "https://github.com/maopu2001/exam-ques-gen",
+    "demo": "https://examstudio.maopu.com.bd/",
+    "image": "/images/exam-ques-gen.webp",
+    "problem": "NCTB-standard exam papers with complex Bengali typography, formulas, and 2×1 booklet imposition often require bulky TeX Live installations or costly, privacy-sensitive backend compilation.",
     "features": [
-      "Benchmarking 3 model paradigms (CAE-IF, SQAFormer, DINOv2 ViT embeddings) across 5,239 LIVECell frames",
-      "Empirical identification of catastrophic score sign inversion in reconstruction loss metrics",
-      "Feature extraction using self-supervised DINOv2 vision transformer backbones",
-      "Zero-shot metric evaluation including AUROC, AUPR, and Mahalanobis distance scoring",
-      "Anomaly visualization maps for cell image patches"
+      "100% client-side XeLaTeX compilation in WebAssembly using texlyre-busytex with zero server latency or hosting costs",
+      "Bengali OpenType font shaping with Kalpurush.ttf via fontspec and polyglossia packages",
+      "Automated NCTB-standard paper formatting for Creative Questions (CQ), Short Questions (SQ), and 2-column MCQs with dynamic option grid layouts",
+      "Automated 2x1 landscape booklet imposition ({pLast, pFirst, pSecond, pThird}) and document merging via pdf-lib",
+      "Dual Web Worker architecture offloading asset downloading and multi-pass WASM compilation from the UI thread",
+      "30-day instant persistent caching in IndexedDB with background verification and pre-warming",
+      "Monaco JSON editor with Zod schema validation, Bengali math symbol quick-input bar, and mobile clipboard integration",
+      "High-DPR HTML5 PDF canvas viewer with dynamic fit-to-width and IntersectionObserver scroll tracking"
     ],
-    "architecture": "PyTorch benchmarking pipeline. Cell frames pass through DINOv2 ViT backbones, and anomaly scoring is computed via latent feature space distances rather than pixel reconstruction error.",
+    "architecture": "Dual Web Worker pipeline: Worker 1 handles streamed asset downloading and IndexedDB unpacking; Worker 2 executes multi-pass WebAssembly XeLaTeX compilation. Generated A5 CQ/SQ pages are reordered into 2x1 printable A4 booklet signatures via in-memory pdf-lib manipulation, merged with MCQ sections, and rendered through a native HTML5 DPR canvas viewer.",
     "challenges": [
-      "Handling high-dimensional embeddings across 8 distinct cell lines without supervision.",
-      "Analyzing why mean squared error favors smooth blurred artifacts over sharp cell textures."
+      "Compiling complex Bengali font shaping (fontspec/polyglossia) inside memory-constrained browser WebAssembly runtimes without crashing mobile tabs.",
+      "Designing automated 2x1 booklet imposition algorithms that correctly calculate page signatures and offsets for double-sided folding.",
+      "Managing a 78MB compiler bundle efficiently using IndexedDB chunked caching and persistent storage locks."
     ],
     "lessons": [
-      "Pixel MSE reconstruction error is an unreliable metric for biological visual anomaly detection.",
-      "Self-supervised vision foundation models capture structure far better than task-specific trained autoencoders."
+      "Heavy computational workloads like LaTeX typesetting can run entirely on client machines with WebAssembly and Web Workers, eliminating server scaling costs.",
+      "Decoupling font shaping and asset management into dedicated worker threads keeps the editor UI responsive at 60 FPS."
     ],
-    "relatedProjects": ["cgpa-buddy"]
+    "relatedProjects": [
+      "question-vault-rmstu",
+      "cgpa-buddy",
+      "shimana"
+    ]
+  },
+  {
+    "slug": "voltcalc",
+    "title": "VoltCalc",
+    "tagline": "Bangladesh electricity bill calculator and household load auditor under BERC LT-A tariff.",
+    "description": "I built VoltCalc to calculate, simulate, and analyze residential electricity bills under official BERC LT-A stepped tariffs, including reverse prepaid estimation and appliance duty-cycle auditing.",
+    "longDescription": "VoltCalc is a high-precision, client-side web application designed for Bangladeshi consumers across DPDC, DESCO, BPDB, NESCO, WZPDCL, and BREB meters. It implements official Bangladesh Energy Regulatory Commission (BERC) LT-A domestic stepped tariff slabs (including Life Line 0–50 kWh, stepped rates up to >600 kWh, ৳42/kW demand charges, 0.5% timely payment rebates, and 5.0% statutory VAT). Features forward bill calculation, reverse prepaid meter simulation (Taka to units), and an appliance-level household load auditor with compressor duty-cycle modeling, phantom load tracking, diversity-factored sanctioned load estimation, and what-if scenario forecasting.",
+    "category": "web",
+    "categoryLabel": "Web Application / Utility",
+    "year": 2026,
+    "status": "Active Production",
+    "featured": false,
+    "displayOrder": 9,
+    "technologies": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Recharts",
+      "shadcn/ui",
+      "Lucide React",
+      "useSyncExternalStore"
+    ],
+    "github": "https://github.com/maopu2001/electricity-bill-calculator",
+    "demo": "https://voltcalc.maopu.com.bd",
+    "image": "/images/voltcalc.webp",
+    "problem": "Bangladeshi consumers struggle to predict stepped-tier electricity bills, decode complex statutory adjustments (demand charge, 0.5% rebate, 5% VAT), reverse-engineer prepaid meter recharges, or audit household appliance power consumption.",
+    "features": [
+      "Official BERC LT-A domestic tariff matrix with Life Line (0–50 units) and progressive tiers up to >600 units",
+      "Statutory charge calculations: ৳42.00/kW demand charge, 0.5% rebate, and 5.0% post-rebate VAT",
+      "Reverse prepaid calculator inverting VAT, rebate, and fixed charges to compute exact kWh units from Taka recharge",
+      "Household appliance load auditor with Bangladeshi wattage defaults, compressor duty cycles, and vampire standby tracking",
+      "Sanctioned demand load estimator applying ~65% diversity factor on connected peak load",
+      "Interactive what-if simulator testing runtime adjustments and visualizing instant monthly kWh/Taka savings",
+      "100% client-side zero-latency architecture with persistent state synchronization using useSyncExternalStore and localStorage"
+    ],
+    "architecture": "Built with Next.js 16 App Router and React 19. Forward and reverse tariff calculation algorithms run entirely client-side with zero external latency. State management synchronizes form inputs, custom appliance configurations, and pre-built household templates across tabs using useSyncExternalStore and localStorage.",
+    "challenges": [
+      "Designing exact inverted math engine to reverse-engineer progressive stepped tariff slabs from gross recharge amounts including VAT and rebate deductions.",
+      "Accurately modeling non-linear appliance duty cycles (compressor/thermostat cycling) and standby vampire power."
+    ],
+    "lessons": [
+      "Client-side pure mathematical models provide instant feedback with zero server costs and total user data privacy.",
+      "Decoupling calculation engines from UI components enables seamless forward, reverse, and appliance load synchronization."
+    ],
+    "relatedProjects": [
+      "cgpa-buddy",
+      "exam-ques-gen",
+      "error-detection-calculator",
+      "shimana"
+    ]
   },
   {
     "slug": "rmstu-notice-hub-reimagined",
@@ -345,8 +440,8 @@
     "categoryLabel": "Web Application / Portal",
     "year": 2026,
     "status": "Completed",
-    "featured": true,
-    "displayOrder": 8,
+    "featured": false,
+    "displayOrder": 10,
     "technologies": [
       "React 19",
       "TanStack Start",
@@ -375,7 +470,10 @@
     "lessons": [
       "Server-side scraping and caching significantly improve access to unstructured public data."
     ],
-    "relatedProjects": ["cgpa-buddy", "cse-department-tour-2026"]
+    "relatedProjects": [
+      "cgpa-buddy",
+      "cse-department-tour-2026"
+    ]
   },
   {
     "slug": "cse-department-tour-2026",
@@ -387,8 +485,8 @@
     "categoryLabel": "University Portal / Event App",
     "year": 2026,
     "status": "Completed",
-    "featured": true,
-    "displayOrder": 9,
+    "featured": false,
+    "displayOrder": 11,
     "technologies": [
       "Next.js 16",
       "TypeScript",
@@ -415,83 +513,9 @@
     "lessons": [
       "A simple dedicated event page eliminates repetitive coordination questions in student groups."
     ],
-    "relatedProjects": ["rmstu-notice-hub-reimagined"]
-  },
-  {
-    "slug": "teach-easy",
-    "title": "Teach Easy",
-    "tagline": "E-commerce and educational management platform.",
-    "description": "I served as System Architect, Full-Stack Developer, DBA, and Security Analyst for Teach Easy, architecting a production educational platform with role-based access control and scalable database design.",
-    "longDescription": "Teach Easy is a production educational and e-commerce platform. As System Architect and Full-Stack Developer, I designed the relational MongoDB schemas, query optimizations, role-based access control (RBAC), and authentication pipelines, while conducting security audits and vulnerability protection.",
-    "category": "web",
-    "categoryLabel": "Web Platform / E-Commerce",
-    "year": 2026,
-    "status": "Active Production",
-    "featured": false,
-    "displayOrder": 10,
-    "technologies": [
-      "Next.js",
-      "React.js",
-      "Node.js",
-      "MongoDB",
-      "Tailwind CSS",
-      "Role-Based Access Control (RBAC)"
-    ],
-    "demo": "https://teacheasy.com.bd",
-    "image": "/images/teach-easy.webp",
-    "problem": "Educational platforms require scalable data schemas, distinct permission tiers for instructors and students, and robust transactional security against injection attacks.",
-    "features": [
-      "Scalable database schemas and query indexing in MongoDB",
-      "Granular Role-Based Access Control (RBAC)",
-      "Secure authentication and session management",
-      "Security audits, input sanitization, and vulnerability protection",
-      "Responsive UI built with Next.js and Tailwind CSS"
-    ],
-    "challenges": [
-      "Designing zero-trust role-based authorization hierarchies for administrative and customer roles.",
-      "Optimizing multi-collection MongoDB aggregation pipelines for fast product search."
-    ],
-    "lessons": [
-      "Implementing strict server-side validation and schema constraints early prevents data consistency bugs in production."
+    "relatedProjects": [
+      "rmstu-notice-hub-reimagined"
     ]
-  },
-  {
-    "slug": "icbc-conference-management-system",
-    "title": "ICBC 2025 Conference Management System",
-    "tagline": "Centralized submission, reviewer workflow, and conference portal for ICBC 2025 RMSTU.",
-    "description": "I worked as Full-Stack Developer, DBA, and Security Analyst in a team project to build the official conference management system for ICBC 2025 at RMSTU.",
-    "longDescription": "Developed for the International Conference on Blockchain and Computing (ICBC 2025) hosted by RMSTU. Handled research paper submission pipelines, reviewer evaluation assignments, secure credential management, and reliable database transactions.",
-    "category": "university",
-    "categoryLabel": "Academic Conference Portal",
-    "year": 2025,
-    "status": "Completed",
-    "featured": false,
-    "displayOrder": 11,
-    "technologies": [
-      "Next.js",
-      "React.js",
-      "Node.js",
-      "MongoDB",
-      "Tailwind CSS"
-    ],
-    "demo": "https://icbc.rmstu-conf.ac.bd",
-    "image": "/images/icbc-conference-management-system.webp",
-    "problem": "Academic conferences need an organized portal to manage research paper submissions, author anonymization for double-blind reviews, and reliable database transactions without data loss.",
-    "features": [
-      "Research paper submission workflow with document attachments",
-      "Reviewer assignment and evaluation dashboard",
-      "Reliable MongoDB database transactions for paper statuses",
-      "HTTPS endpoint security and secure credential handling",
-      "Conference announcements, guidelines, and schedule display"
-    ],
-    "challenges": [
-      "Managing concurrent paper submissions and multi-stage review assignments without transaction collisions.",
-      "Securing submission endpoints and referee feedback."
-    ],
-    "lessons": [
-      "Academic conference workflows benefit greatly from explicit state machine modeling for paper acceptance cycles."
-    ],
-    "relatedProjects": ["rmstu-notice-hub-reimagined", "question-vault-rmstu"]
   },
   {
     "slug": "pwa-offline-news-app",
@@ -527,7 +551,9 @@
     "lessons": [
       "Offline applications require clear visual indicators so users know content is cached."
     ],
-    "relatedProjects": ["shimana"]
+    "relatedProjects": [
+      "shimana"
+    ]
   },
   {
     "slug": "students-attendance-tracker",
@@ -540,7 +566,11 @@
     "status": "Completed",
     "featured": false,
     "displayOrder": 13,
-    "technologies": ["Next.js", "TypeScript", "Tailwind CSS"],
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
     "github": "https://github.com/maopu2001/StudentsAttendanceTracker",
     "problem": "Calculating exam eligibility percentages manually from paper attendance sheets is slow and error-prone.",
     "features": [
@@ -548,8 +578,12 @@
       "Automatic attendance percentage calculation",
       "Exportable summary data"
     ],
-    "challenges": ["Optimizing data grid inputs for rapid keyboard entry."],
-    "lessons": ["Keyboard shortcuts significantly improve data entry tools."]
+    "challenges": [
+      "Optimizing data grid inputs for rapid keyboard entry."
+    ],
+    "lessons": [
+      "Keyboard shortcuts significantly improve data entry tools."
+    ]
   },
   {
     "slug": "error-detection-calculator",
@@ -562,7 +596,11 @@
     "status": "Completed",
     "featured": false,
     "displayOrder": 14,
-    "technologies": ["React", "TypeScript", "Tailwind CSS"],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
     "github": "https://github.com/maopu2001/error-detection-calculator",
     "demo": "https://error-detection-calculator.vercel.app",
     "image": "/images/error-detection-calculator.webp",
@@ -590,7 +628,11 @@
     "status": "Completed",
     "featured": false,
     "displayOrder": 15,
-    "technologies": ["JavaScript", "Web Storage API", "Tailwind CSS"],
+    "technologies": [
+      "JavaScript",
+      "Web Storage API",
+      "Tailwind CSS"
+    ],
     "github": "https://github.com/maopu2001/priceBondChecker",
     "demo": "https://price-bond-checker.vercel.app",
     "problem": "Checking multi-page prize bond result lists manually line-by-line takes considerable time.",
@@ -599,7 +641,9 @@
       "Automatic matching against official draw results",
       "Local browser storage persistence"
     ],
-    "challenges": ["Parsing unstructured draw result documents."],
+    "challenges": [
+      "Parsing unstructured draw result documents."
+    ],
     "lessons": [
       "Building simple tools for personal tasks develops solid web fundamentals."
     ]
@@ -632,7 +676,11 @@
       "Student authentication and loan requests",
       "Admin stock control and return date tracking"
     ],
-    "challenges": ["Structuring relational data using Mongoose schemas."],
-    "lessons": ["Building custom REST backends clarifies HTTP request cycles."]
+    "challenges": [
+      "Structuring relational data using Mongoose schemas."
+    ],
+    "lessons": [
+      "Building custom REST backends clarifies HTTP request cycles."
+    ]
   }
 ]

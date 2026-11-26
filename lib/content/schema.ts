@@ -39,6 +39,7 @@ export const ProjectsSchema = z.array(ProjectSchema);
 export const PublicationSchema = z.object({
   title: z.string().min(1),
   authors: z.array(z.string().min(1)),
+  correspondingAuthor: z.string().optional(),
   venue: z.string().min(1),
   year: z.number().int(),
   location: z.string().min(1),
@@ -148,6 +149,20 @@ export const TeachingExperienceSchema = z.object({
   responsibilities: z.array(z.string().min(1)),
 });
 
+export const ThesisSchema = z.object({
+  title: z.string().min(1),
+  period: z.string().min(1),
+  supervisor: z.string().min(1),
+  summary: z.string().min(1),
+  tags: z.array(z.string().min(1)),
+  projectSlug: z.string().optional(),
+});
+
+const LanguageSkillSchema = z.object({
+  name: z.string().min(1),
+  proficiency: z.string().min(1),
+});
+
 export const AcademicReferenceSchema = z.object({
   name: z.string().min(1),
   designation: z.string().min(1),
@@ -167,6 +182,7 @@ export const NavigationItemSchema = z.object({
 const SocialLinksSchema = z.object({
   github: z.string().url(),
   linkedin: z.string().url(),
+  orcid: z.string().url().optional(),
   facebook: z.string().url().optional(),
   email: z.string().min(1),
   rawEmail: z.string().email(),
@@ -184,8 +200,11 @@ export const ProfileSchema = z.object({
   longTermGoal: z.string().min(1),
   socialLinks: SocialLinksSchema,
   education: EducationSchema,
+  thesis: ThesisSchema,
+  researchInterests: z.array(z.string().min(1)),
   teachingExperience: z.array(TeachingExperienceSchema),
   teachingInterests: z.array(z.string().min(1)),
+  languages: z.array(LanguageSkillSchema),
   references: z.array(AcademicReferenceSchema),
   navigationItems: z.array(NavigationItemSchema),
   mobileNavigationItems: z.array(NavigationItemSchema),

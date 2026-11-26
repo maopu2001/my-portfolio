@@ -8,23 +8,24 @@
   "longTermGoal": "My long-term goal is to become a university professor. I want to combine teaching, technical work, and research.",
   "socialLinks": {
     "github": "https://github.com/maopu2001",
-    "linkedin": "https://www.linkedin.com/in/m-aktaruzzaman-opu-81716742b",
+    "linkedin": "https://www.linkedin.com/in/maopu",
+    "orcid": "https://orcid.org/0009-0005-8969-855X",
     "facebook": "https://facebook.com/maopu2001",
     "email": "mailto:maopu.cse@gmail.com",
     "rawEmail": "maopu.cse@gmail.com",
     "secondaryEmail": "aktaruzzaman_2001011002@student.rmstu.ac.bd",
-    "phone": "(+880) 1521712539"
+    "phone": "+8801521712539"
   },
   "education": {
     "institution": "Rangamati Science and Technology University (RMSTU)",
-    "degree": "B.Sc. (Engg.) in Computer Science & Engineering",
+    "degree": "B.Sc. (Engg.) in Computer Science and Engineering",
     "department": "Department of Computer Science and Engineering",
     "period": "February 2022 — August 2026",
-    "location": "Rangamati, Bangladesh",
-    "status": "Undergraduate (Final Year)",
+    "location": "Rangamati-4500, Bangladesh",
+    "status": "B.Sc. (Engg.) in CSE",
     "cgpa": "3.96",
     "scale": "4.00",
-    "meritStanding": "Ranked 1st (Department Top)",
+    "meritStanding": "Ranked 1st (out of cohort)",
     "academicHighlights": [
       "Secured 1st Position in 7 semesters (1st, 2nd, 3rd, 4th, 5th, 6th, and 8th Semesters)",
       "Achieved a Perfect GPA of 4.00 / 4.00 in 3 consecutive terms (2nd - 4th Semesters)"
@@ -48,28 +49,51 @@
       }
     ]
   },
+  "thesis": {
+    "title": "Beyond Pixel Reconstruction: Benchmarking CAE-IF, SQAFormer, and DINOv2 Models for Zero-Label Microscopy Anomaly Detection",
+    "period": "Nov 2025 — Aug 2026",
+    "supervisor": "Md. Mynoddin, Assistant Professor, Dept. of CSE, RMSTU",
+    "summary": "Tested seven zero-label anomaly detection models on 5,239 LIVECell microscopy frames across five optical degradations. Found that the pixel-MSE autoencoder suffers from sign inversion on blur (AUROC = 0.0151) and fixed this issue using CAE-IF (AUROC = 0.8967). Built SQAFormer, a frozen DINOv2 multi-scale coreset framework that reaches 0.9342 average AUROC (DeLong p < 0.001) while producing interpretable spatial anomaly heatmaps.",
+    "tags": [
+      "Self-Supervised Learning",
+      "DINOv2",
+      "CAE-IF",
+      "Biomedical Vision",
+      "LIVECell"
+    ],
+    "projectSlug": "zero-label-microscopy-thesis"
+  },
+  "researchInterests": [
+    "Deep Learning & Computer Vision",
+    "Self-Supervised Learning & ViTs",
+    "Zero-Label Anomaly Detection",
+    "Multi-Criteria Decision Making (MCDM)",
+    "Distributed & Database Systems"
+  ],
   "teachingExperience": [
     {
-      "role": "Higher Mathematics Instructor",
-      "institution": "Rangamati Govt. Women's College",
+      "role": "Higher Mathematics Instructor (Part-Time)",
+      "institution": "Rangamati Govt. Mohila College",
       "location": "Rangamati, Bangladesh",
       "period": "November 2024 — March 2025",
       "topics": ["Calculus", "Coordinate Geometry", "Matrices", "Trigonometry"],
       "responsibilities": [
-        "Taught Higher Mathematics curriculum to higher secondary college students",
-        "Covered core analytical modules including Calculus, Coordinate Geometry, Matrices, and Trigonometry",
-        "Designed periodic problem-solving assessments and held mentorship sessions"
+        "Taught Higher Mathematics to higher secondary students covering Calculus, Coordinate Geometry, Matrices, and Trigonometry.",
+        "Prepared comprehensive assessments, problem sheets, and guided students in problem-solving methodology."
       ]
     }
   ],
   "teachingInterests": [
-    "Programming Fundamentals",
-    "Object-Oriented Programming",
+    "Programming Fundamentals (C/C++)",
+    "Object-Oriented Programming (Java)",
     "Data Structures & Algorithms",
     "Database Management Systems",
     "Software Engineering",
-    "Machine Learning",
-    "Computer Vision"
+    "Machine Learning"
+  ],
+  "languages": [
+    { "name": "Bengali", "proficiency": "Native" },
+    { "name": "English", "proficiency": "Professional Working" }
   ],
   "references": [
     {
@@ -78,8 +102,17 @@
       "department": "Department of Computer Science and Engineering",
       "institution": "Rangamati Science and Technology University (RMSTU)",
       "location": "Rangamati-4500, Bangladesh",
-      "email": "mynoddin@rmstu.edu.bd",
+      "email": "mynoddin@rmstu.ac.bd",
       "role": "Undergraduate Thesis Supervisor"
+    },
+    {
+      "name": "Dr. Touhidul Alam",
+      "designation": "Associate Professor & Dean",
+      "department": "Faculty of Science, Engineering & Technology",
+      "institution": "Rangamati Science and Technology University (RMSTU)",
+      "location": "Rangamati-4500, Bangladesh",
+      "email": "touhid@rmstu.ac.bd",
+      "role": "Faculty Dean"
     }
   ],
   "navigationItems": [

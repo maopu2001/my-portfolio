@@ -1,6 +1,6 @@
 # M. Aktaruzzaman Opu — Portfolio & Technical Profile
 
-> Software Engineer, Computer Science Undergraduate (Rank 1st, CGPA 3.96/4.00, UGC Merit Scholar 2025), and Computer Vision Researcher at Rangamati Science and Technology University (RMSTU), Bangladesh.
+> Software Engineer, B.Sc. (Engg.) in CSE (Rank 1st out of cohort, CGPA 3.96/4.00, UGC Merit Scholar 2025, ITEE FE Level-2 Passer), and Computer Vision Researcher at Rangamati Science and Technology University (RMSTU), Bangladesh.
 
 ## Core Navigation & URLs
 - Canonical Website: https://maopu.com.bd
@@ -14,23 +14,27 @@
 
 ## Verified Profiles & Social Links
 - GitHub: https://github.com/maopu2001
-- LinkedIn: https://www.linkedin.com/in/m-aktaruzzaman-opu-81716742b
+- LinkedIn: https://www.linkedin.com/in/maopu
+- ORCID: https://orcid.org/0009-0005-8969-855X
 - Facebook: https://facebook.com/maopu2001
 - Primary Email: maopu.cse@gmail.com
 - Academic Email: aktaruzzaman_2001011002@student.rmstu.ac.bd
 
 ## Academic & Research Profile
 - Institution: Rangamati Science and Technology University (RMSTU)
-- Department: Department of Computer Science and Engineering (CSE)
-- Merit Standing: 1st Position (Rank 1st), CGPA 3.96 / 4.00
-- Research Focus: Vision Transformers (ViTs, DINOv2, SQAFormer), Zero-Label Cell Microscopy Anomaly Detection, Multi-Criteria Decision Making (MCDM)
-- Publications: IEEE PECCII 2026 conference publication on sustainable energy infrastructure evaluation using MCDM frameworks.
+- Degree: B.Sc. (Engg.) in Computer Science and Engineering (Feb 2022 – Aug 2026)
+- Merit Standing: Ranked 1st (out of cohort), CGPA 3.96 / 4.00
+- Research Focus: Deep Learning & Computer Vision, Self-Supervised Learning & ViTs (DINOv2, SQAFormer, CAE-IF), Zero-Label Anomaly Detection, Multi-Criteria Decision Making (MCDM), Distributed & Database Systems
+- Undergraduate Thesis: "Beyond Pixel Reconstruction: Benchmarking CAE-IF, SQAFormer, and DINOv2 Models for Zero-Label Microscopy Anomaly Detection" — tested 7 models on 5,239 LIVECell frames across 5 optical degradations; resolved pixel-MSE blur sign inversion (AUROC = 0.0151) using CAE-IF (AUROC = 0.8967) and introduced SQAFormer (frozen DINOv2 multi-scale coreset, 0.9342 average AUROC, DeLong p < 0.001).
+- Publications: IEEE PECCII 2026 conference publication on sustainable energy infrastructure evaluation in Rangamati using MCDM frameworks (Ishtiaq Uddin, M. Aktaruzzaman Opu*, et al., pp. 1–6, DOI: 10.1109/PECCII70991.2026.11661914).
+- Certification: ITEE FE Exam Full Passer (Level-2) under IPA Japan (Apr 2026).
 - Long-term Vision: University professor combining teaching, technical work, and machine learning research.
 
 ## Core Technical Projects
 - Exam Studio: Next-generation in-browser XeLaTeX question generation system with WebAssembly compilation and live typography preview (React, TypeScript, WebAssembly).
-- Shimana (সীমানা): Interactive map-guessing game and geographic atlas for 64 Bangladesh districts and 195 world countries with Haversine distance, compass bearing feedback, bilingual interface, and offline PWA capability (Next.js 16, React 19, TypeScript, Tailwind CSS v4, react-simple-maps, Zustand).
-- Teach Easy: Offline-first student assessment and attendance tracking platform tailored for classroom educators.
+- Shimana (সীমানা): Interactive map-guessing game and geographic atlas for 64 Bangladesh districts and 195 world countries with dynamic proximity feedback, bilingual interface, local IndexedDB persistence, and offline PWA capability (Next.js 16, React 19, TypeScript, Tailwind CSS v4, Zustand, PWA, IndexedDB).
+- ICBC 2025 Conference Management System: Official conference portal for RMSTU managing paper submissions, double-blind review workflows, author notifications, and secure database transactions (Next.js, React, Node.js, MongoDB, REST APIs).
+- Teach Easy: Educational and e-commerce platform with role-based access control and scalable MongoDB architecture.
 - CGPA Buddy: University grading policy forecaster and academic goal calculation manager.
 - VoltCalc: Bangladesh electricity bill calculator and household appliance energy auditor with official BERC LT-A tariff slabs, reverse prepaid meter estimation, and duty-cycle modeling (Next.js 16, React 19, TypeScript, Tailwind CSS v4, Recharts).
 - Question Vault RMSTU: Open-access repository indexing previous semester exam questions for university departments.

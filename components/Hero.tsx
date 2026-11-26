@@ -25,7 +25,7 @@ export function Hero() {
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 py-1 sm:px-4 sm:py-1.5 font-mono text-[0.7rem] sm:text-xs font-medium text-muted-foreground backdrop-blur-md shadow-sm transition-transform duration-300 hover:scale-105">
             <span className="h-2 w-2 rounded-full bg-accent animate-ping shrink-0" />
             <span className="text-accent-strong font-semibold">
-              CSE Undergraduate
+              B.Sc. (Engg.) in CSE
             </span>
             <span className="text-faint">|</span>
             <span className="truncate">Software &amp; Vision</span>

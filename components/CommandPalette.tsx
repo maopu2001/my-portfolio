@@ -19,7 +19,7 @@ import {
   ArrowRight,
   X,
 } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/icons/BrandIcons";
+import { GithubIcon, LinkedinIcon, OrcidIcon } from "@/components/icons/BrandIcons";
 import { projects, experiments, publications, profile } from "@/lib/content";
 import { usePalette, PALETTES } from "@/lib/themes";
 
@@ -156,7 +156,7 @@ export function CommandPalette() {
       {
         id: "link-gh",
         title: "GitHub Profile",
-        subtitle: "github.com/Aktaruzzaman-Opu",
+        subtitle: "github.com/maopu2001",
         category: "Links",
         href: profile.socialLinks.github,
         external: true,
@@ -165,12 +165,25 @@ export function CommandPalette() {
       {
         id: "link-li",
         title: "LinkedIn Profile",
-        subtitle: "linkedin.com/in/aktaruzzaman-opu",
+        subtitle: "linkedin.com/in/maopu",
         category: "Links",
         href: profile.socialLinks.linkedin,
         external: true,
         icon: LinkedinIcon,
       },
+      ...(profile.socialLinks.orcid
+        ? [
+            {
+              id: "link-orcid",
+              title: "ORCID Profile",
+              subtitle: profile.socialLinks.orcid.replace("https://", ""),
+              category: "Links" as const,
+              href: profile.socialLinks.orcid,
+              external: true,
+              icon: OrcidIcon,
+            },
+          ]
+        : []),
     ];
 
     return [...pageItems, ...projectItems, ...researchItems, ...experimentItems, ...actionItems, ...linkItems];

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ProjectsArchive } from "@/components/ProjectsArchive";
 import { Section } from "@/components/Section";
@@ -25,7 +26,9 @@ export default function ProjectsPage() {
         title="Project Inventory & Archive"
         subtitle="A record of software systems, web applications, and technical tools built over the years. Filter by domain or search by technology."
       >
-        <ProjectsArchive initialProjects={projects} />
+        <Suspense fallback={<div className="min-h-96" />}>
+          <ProjectsArchive initialProjects={projects} />
+        </Suspense>
       </Section>
     </>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BibtexCopyButton } from "@/components/BibtexCopyButton";
-import { GithubIcon } from "@/components/icons/BrandIcons";
+import { GithubIcon, OrcidIcon } from "@/components/icons/BrandIcons";
 import { Section } from "@/components/Section";
 import { ResearchStructuredData } from "@/components/StructuredData";
 import { profile, projects, publications } from "@/lib/content";
@@ -9,15 +9,19 @@ import { profile, projects, publications } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Computer Vision & Research Exploration",
   description:
-    "Undergraduate research in Computer Vision, Vision Transformers (DINOv2, SQAFormer), zero-label microscopy anomaly detection, and peer-reviewed IEEE publications by M. Aktaruzzaman Opu.",
+    "Research in Deep Learning, Computer Vision, Self-Supervised Learning & Vision Transformers (DINOv2, SQAFormer, CAE-IF), Zero-Label Anomaly Detection, and peer-reviewed IEEE publications by M. Aktaruzzaman Opu.",
   keywords: [
     "Computer Vision Research",
+    "Deep Learning",
+    "Self-Supervised Learning",
     "Vision Transformers",
     "DINOv2",
+    "CAE-IF",
     "Zero-Label Anomaly Detection",
     "IEEE Publications",
     "SQAFormer",
     "LIVECell",
+    "MCDM",
     profile.name,
   ],
   alternates: {
@@ -43,22 +47,22 @@ export const metadata: Metadata = {
 
 const researchFocusAreas = [
   {
+    title: "Deep Learning & Computer Vision",
+    description:
+      "Applying deep neural architectures and representation learning to phase-contrast cellular microscopy and biomedical visual quality control.",
+    tags: ["PyTorch", "OpenCV", "Biomedical Vision"],
+  },
+  {
+    title: "Self-Supervised Learning & ViTs",
+    description:
+      "Evaluating frozen self-supervised Vision Transformer backbones (DINOv2, SQAFormer) for robust spatial feature extraction invariant to optical degradations.",
+    tags: ["DINOv2", "SQAFormer", "Vision Transformers"],
+  },
+  {
     title: "Zero-Label Anomaly Detection",
     description:
-      "Investigating latent representation distances and feature distribution shifts in unlabelled cell microscopy frames without requiring manual annotation.",
-    tags: ["DINOv2", "CAE-IF", "SQAFormer", "LIVECell Corpus"],
-  },
-  {
-    title: "Vision Foundation Models (ViTs)",
-    description:
-      "Evaluating self-supervised vision transformers for robust feature extraction that remains invariant to optical blur and illumination noise.",
-    tags: ["PyTorch", "Self-Supervised Learning", "Latent Space Analysis"],
-  },
-  {
-    title: "Medical & Biological Cell Imaging",
-    description:
-      "Applying computer vision techniques to phase-contrast cellular imagery to automate quality control and benchmark model failure modes.",
-    tags: ["OpenCV", "Biomedical Imaging", "Empirical Benchmarking"],
+      "Benchmarking reconstruction vs. multi-scale coreset methods on 5,239 unlabelled LIVECell frames across five optical degradations without manual annotations.",
+    tags: ["CAE-IF", "LIVECell Corpus", "DeLong Test"],
   },
   {
     title: "Multi-Criteria Decision Making (MCDM)",
@@ -67,22 +71,23 @@ const researchFocusAreas = [
     tags: ["MCDM", "Decision Systems", "IEEE PECCII 2026"],
   },
   {
+    title: "Distributed & Database Systems",
+    description:
+      "Designing high-reliability role-based systems, relational document schemas, and ACID transaction integrity for academic portals.",
+    tags: ["MongoDB", "PostgreSQL", "RBAC"],
+  },
+  {
     title: "Client-Side Typesetting & WASM",
     description:
       "Engineering in-browser WebAssembly XeLaTeX compilation pipelines for high-precision mathematical formulas and multilingual typography.",
     tags: ["WebAssembly", "XeLaTeX", "Exam Studio"],
   },
-  {
-    title: "Database Optimization & Distributed Systems",
-    description:
-      "Designing high-reliability role-based systems, relational document schemas, and transaction integrity for academic portals.",
-    tags: ["MongoDB", "RBAC", "System Architecture"],
-  },
 ];
 
 export default function ResearchPage() {
   const thesisProject = projects.find(
-    (p) => p.slug === "zero-label-microscopy-thesis",
+    (p) =>
+      p.slug === (profile.thesis.projectSlug || "zero-label-microscopy-thesis"),
   );
 
   return (
@@ -90,6 +95,22 @@ export default function ResearchPage() {
       <Section
         title="Research & Academic Publications"
         subtitle="Exploring where theoretical computer science, mathematical abstraction, computer vision, and decision systems converge."
+        action={
+          profile.socialLinks.orcid ? (
+            <a
+              href={profile.socialLinks.orcid}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-1.5 font-mono text-xs text-accent-strong hover:border-accent transition-colors"
+            >
+              <OrcidIcon className="size-3.5" />
+              <span>
+                ORCID:{" "}
+                {profile.socialLinks.orcid.replace("https://orcid.org/", "")} ↗
+              </span>
+            </a>
+          ) : undefined
+        }
       >
         <div className="space-y-8">
           {/* Peer-Reviewed Publications Section */}
@@ -114,8 +135,16 @@ export default function ResearchPage() {
                     {pub.title}
                   </h3>
 
-                  <p className="font-mono text-xs text-accent-strong">
-                    Authors: {pub.authors.join(", ")}
+                  <p className="font-mono text-xs text-accent-strong leading-relaxed">
+                    Authors:{" "}
+                    {pub.authors
+                      .map((author) =>
+                        pub.correspondingAuthor &&
+                        author === pub.correspondingAuthor
+                          ? `${author}*`
+                          : author,
+                      )
+                      .join(", ")}
                   </p>
 
                   <p className="text-xs text-muted-foreground font-medium">
@@ -163,32 +192,47 @@ export default function ResearchPage() {
           </div>
 
           {/* Main Thesis Spotlight */}
-          {thesisProject && (
-            <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-faint">
-                <span className="rounded-full bg-muted px-3 py-1 text-accent-strong border border-border font-bold">
-                  Undergraduate Research Thesis
-                </span>
-                <span>{thesisProject.year}</span>
-              </div>
+          <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-faint">
+              <span className="rounded-full bg-muted px-3 py-1 text-accent-strong border border-border font-bold">
+                Undergraduate Research Thesis
+              </span>
+              <span>{profile.thesis.period}</span>
+            </div>
 
-              <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
+            <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
+              {thesisProject ? (
                 <Link
                   href={`/projects/${thesisProject.slug}`}
                   className="hover:text-accent-strong transition-colors"
                 >
-                  {thesisProject.title}
+                  {profile.thesis.title}
                 </Link>
-              </h2>
+              ) : (
+                profile.thesis.title
+              )}
+            </h2>
 
-              <p className="text-sm font-medium text-accent-strong">
-                {thesisProject.tagline}
-              </p>
+            <p className="text-xs font-mono font-medium text-accent-strong">
+              Supervisor: {profile.thesis.supervisor}
+            </p>
 
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {thesisProject.description}
-              </p>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {profile.thesis.summary}
+            </p>
 
+            <div className="flex flex-wrap gap-1.5">
+              {profile.thesis.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full bg-muted px-3 py-0.5 font-mono text-[0.68rem] text-foreground border border-border"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {thesisProject && (
               <div className="pt-2 flex flex-wrap gap-4 font-mono text-xs">
                 <Link
                   href={`/projects/${thesisProject.slug}`}
@@ -208,13 +252,13 @@ export default function ResearchPage() {
                   </a>
                 )}
               </div>
-            </div>
-          )}
+            )}
+          </div>
 
           {/* Research Focus Grid */}
           <div className="space-y-4">
             <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
-              Research & Theoretical Focus Areas
+              Research &amp; Theoretical Focus Areas
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {researchFocusAreas.map((area) => (

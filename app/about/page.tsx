@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/icons/BrandIcons";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  OrcidIcon,
+} from "@/components/icons/BrandIcons";
 import { Section } from "@/components/Section";
 import { achievements, profile } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Me & Future Direction",
   description:
-    "Learn about M. Aktaruzzaman Opu — software builder, computer science undergraduate (Rank 1st, CGPA 3.96/4.00), machine learning explorer, and aspiring university professor at RMSTU.",
+    "Learn about M. Aktaruzzaman Opu — software builder, B.Sc. (Engg.) in CSE (Rank 1st, CGPA 3.96/4.00), machine learning researcher, and aspiring university professor at RMSTU.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: `About ${profile.name} — Profile & Direction`,
     description:
-      "Software engineer, undergraduate researcher (Rank 1st, CGPA 3.96/4.00), and aspiring university professor.",
+      "Software engineer, B.Sc. (Engg.) in CSE (Rank 1st, CGPA 3.96/4.00), and aspiring university professor.",
     url: "https://maopu.com.bd/about",
   },
 };
@@ -26,7 +30,7 @@ export default function AboutPage() {
       {/* WHO I AM */}
       <Section
         title="About M. Aktaruzzaman Opu"
-        subtitle="Builder, software engineer, and computer science undergraduate with broad technical interests and academic aspirations."
+        subtitle="Builder, software engineer, and B.Sc. (Engg.) in CSE graduate with broad technical interests and academic aspirations."
       >
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Main Story Column */}
@@ -36,19 +40,46 @@ export default function AboutPage() {
                 Who I Am
               </h2>
               <p>
-                I am a Computer Science & Engineering undergraduate student at{" "}
+                I completed my{" "}
+                <strong className="text-foreground">
+                  B.Sc. (Engg.) in CSE
+                </strong>{" "}
+                at{" "}
                 <strong className="text-foreground">
                   Rangamati Science and Technology University (RMSTU)
                 </strong>
-                , maintaining the <strong className="text-accent-strong">1st Merit Standing (Rank 1)</strong> with a <strong className="text-accent-strong">3.96 / 4.00 CGPA</strong> and recipient of the <strong className="text-foreground">2025 UGC Merit Scholarship</strong>. I enjoy building software that solves practical problems while continuously deepening my understanding of underlying computer science principles.
+                , graduating with{" "}
+                <strong className="text-accent-strong">
+                  Rank 1st (out of cohort)
+                </strong>{" "}
+                and a{" "}
+                <strong className="text-accent-strong">3.96 / 4.00 CGPA</strong>
+                , and as a recipient of the{" "}
+                <strong className="text-foreground">
+                  2025 UGC Merit Scholarship
+                </strong>
+                . I enjoy building software that solves practical problems while
+                continuously deepening my understanding of underlying computer
+                science principles.
               </p>
               <p>
-                My practical foundation lies in full-stack web application engineering and client-side systems (Next.js, TypeScript, WebAssembly, Node.js, MongoDB). Over the last several years, I have constructed platforms and utility applications used directly by students and faculty, including{" "}
+                My practical foundation lies in full-stack web application
+                engineering and client-side systems (Next.js, TypeScript,
+                WebAssembly, Node.js, MongoDB). Over the last several years, I
+                have constructed platforms and utility applications used
+                directly by students and faculty, including{" "}
                 <Link
                   href="/projects/exam-ques-gen"
                   className="text-accent-strong hover:underline font-medium"
                 >
                   Exam Studio
+                </Link>
+                ,{" "}
+                <Link
+                  href="/projects/shimana"
+                  className="text-accent-strong hover:underline font-medium"
+                >
+                  Shimana (সীমানা)
                 </Link>
                 ,{" "}
                 <Link
@@ -87,10 +118,15 @@ export default function AboutPage() {
                 What I Want to Become (Academic Goal)
               </h2>
               <p className="font-serif text-lg text-accent-strong">
-                “My long-term goal is to become a university professor. I want to combine teaching, technical work, and research.”
+                “My long-term goal is to become a university professor. I want
+                to combine teaching, technical work, and research.”
               </p>
               <p>
-                I view software engineering not just as code execution, but as a discipline that requires clear mental models and rigorous mathematical intuition. Teaching complex topics—such as algorithms, operating systems, and computer vision—is something I find deeply rewarding.
+                I view software engineering not just as code execution, but as a
+                discipline that requires clear mental models and rigorous
+                mathematical intuition. Teaching complex topics—such as
+                algorithms, operating systems, and computer vision—is something
+                I find deeply rewarding.
               </p>
             </div>
 
@@ -100,27 +136,52 @@ export default function AboutPage() {
               </h2>
               <ul className="space-y-3 text-sm text-muted-foreground">
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-accent-strong font-bold">01.</span>
+                  <span className="font-mono text-accent-strong font-bold">
+                    01.
+                  </span>
                   <span>
-                    <strong className="text-foreground">Building Software:</strong> Transforming ideas into functional, deployed web applications with responsive design and fast APIs.
+                    <strong className="text-foreground">
+                      Building Software:
+                    </strong>{" "}
+                    Transforming ideas into functional, deployed web
+                    applications with responsive design and fast APIs.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-accent-strong font-bold">02.</span>
+                  <span className="font-mono text-accent-strong font-bold">
+                    02.
+                  </span>
                   <span>
-                    <strong className="text-foreground">Computer Vision & ML:</strong> Exploring vision transformers (DINOv2, SQAFormer), zero-shot anomaly detection, and image representations.
+                    <strong className="text-foreground">
+                      Computer Vision & ML:
+                    </strong>{" "}
+                    Exploring self-supervised learning, vision transformers
+                    (DINOv2, SQAFormer), CAE-IF, and zero-label anomaly
+                    detection.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-accent-strong font-bold">03.</span>
+                  <span className="font-mono text-accent-strong font-bold">
+                    03.
+                  </span>
                   <span>
-                    <strong className="text-foreground">Computer Science Foundations:</strong> Systems programming, process scheduling, operating systems, and network communication.
+                    <strong className="text-foreground">
+                      Computer Science Foundations:
+                    </strong>{" "}
+                    Distributed and database systems, process scheduling,
+                    operating systems, and network communication.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-accent-strong font-bold">04.</span>
+                  <span className="font-mono text-accent-strong font-bold">
+                    04.
+                  </span>
                   <span>
-                    <strong className="text-foreground">Teaching & Mentorship:</strong> Explaining technical concepts clearly through documentation, structured guides, and university leadership.
+                    <strong className="text-foreground">
+                      Teaching & Mentorship:
+                    </strong>{" "}
+                    Explaining technical concepts clearly through classroom
+                    instruction, structured guides, and university mentorship.
                   </span>
                 </li>
               </ul>
@@ -142,7 +203,8 @@ export default function AboutPage() {
               <div>
                 <span className="text-faint block">Merit Standing</span>
                 <span className="text-accent-strong font-sans font-bold">
-                  Rank 1st (CGPA: {profile.education.cgpa} / {profile.education.scale})
+                  {profile.education.meritStanding} (CGPA:{" "}
+                  {profile.education.cgpa} / {profile.education.scale})
                 </span>
               </div>
               <div>
@@ -152,12 +214,16 @@ export default function AboutPage() {
                 </span>
               </div>
               <div>
-                <span className="text-faint block">Status & Timeline</span>
-                <span className="text-foreground">{profile.education.period}</span>
+                <span className="text-faint block">Timeline</span>
+                <span className="text-foreground">
+                  {profile.education.period}
+                </span>
               </div>
               <div>
                 <span className="text-faint block">Location</span>
-                <span className="text-foreground">{profile.education.location}</span>
+                <span className="text-foreground">
+                  {profile.education.location}
+                </span>
               </div>
             </div>
 
@@ -194,9 +260,27 @@ export default function AboutPage() {
                     rel="noreferrer"
                     className="text-foreground hover:text-accent-strong hover:underline"
                   >
-                    in/maopu2001 ↗
+                    in/maopu ↗
                   </a>
                 </p>
+                {profile.socialLinks.orcid && (
+                  <p className="flex items-center gap-2 text-muted-foreground">
+                    <OrcidIcon className="size-3.5 text-accent-strong shrink-0" />
+                    <a
+                      href={profile.socialLinks.orcid}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-foreground hover:text-accent-strong hover:underline"
+                    >
+                      ORCID:{" "}
+                      {profile.socialLinks.orcid.replace(
+                        "https://orcid.org/",
+                        "",
+                      )}{" "}
+                      ↗
+                    </a>
+                  </p>
+                )}
               </div>
             </div>
           </div>

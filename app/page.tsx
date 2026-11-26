@@ -16,7 +16,7 @@ import {
 
 export const metadata: Metadata = {
   title: `${profile.name} — Computer Science & Software Builder`,
-  description: `${profile.name} — ${profile.headline}. Undergraduate researcher in Computer Vision and full-stack software engineer at RMSTU.`,
+  description: `${profile.name} — ${profile.headline}. B.Sc. (Engg.) in CSE from RMSTU, Computer Vision researcher, and full-stack software engineer.`,
   alternates: {
     canonical: "/",
   },
@@ -261,7 +261,7 @@ export default function Home() {
 
           <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-3xl">
             <p>
-              I am a CSE undergraduate student at Rangamati Science and
+              I hold a B.Sc. (Engg.) in CSE from Rangamati Science and
               Technology University (RMSTU). My practical engineering journey
               started in full-stack web application development and client-side
               systems, building tools like <strong>Exam Studio</strong>,{" "}

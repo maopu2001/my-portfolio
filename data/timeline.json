@@ -1,10 +1,10 @@
 [
   {
     "year": 2026,
-    "title": "Research Publication, WebAssembly Systems & ITEE",
-    "headline": "IEEE PECCII conference publication, ITEE FE Level-2 passer, thesis & client-side WASM",
-    "description": "Published peer-reviewed research on MCDM sustainable energy in IEEE PECCII 2026. Passed ITEE FE (Level-2) certification under IPA Japan. Engineered Exam Studio (in-browser WebAssembly XeLaTeX compiler) and Teach Easy.",
-    "focus": "IEEE Publication, ITEE FE Passer, WebAssembly, PyTorch, Next.js 16",
+    "title": "Research Publication, Thesis Completion, WASM Systems & ITEE",
+    "headline": "IEEE PECCII publication, ITEE FE Level-2 passer, SQAFormer thesis & client-side WASM",
+    "description": "Completed B.Sc. (Engg.) in CSE (CGPA 3.96, Rank 1st). Published peer-reviewed research on MCDM sustainable energy in IEEE PECCII 2026. Passed ITEE FE (Level-2) certification under IPA Japan. Completed undergraduate thesis introducing SQAFormer (0.9342 AUROC) and CAE-IF (0.8967 AUROC), and engineered Exam Studio and Shimana.",
+    "focus": "IEEE Publication, ITEE FE Passer, SQAFormer / DINOv2, WebAssembly, Next.js 16",
     "projects": [
       {
         "title": "IEEE PECCII 2026 Research Publication",
@@ -59,8 +59,8 @@
   {
     "year": 2025,
     "title": "Real-Time Systems, UGC Scholarship & Contests",
-    "headline": "UGC Merit Scholarship, ICPC 2025 finals, and conference systems",
-    "description": "Awarded the UGC Merit Scholarship 2025 for academic excellence (CGPA 3.96, Rank 1st). Competed in ICPC Asia Dhaka Regional Finals 2025 (BUBT), achieved Top 10 in NUMO 2025, 5th place at CoU CSE Fest, and developed the ICBC 2025 RMSTU Conference System.",
+    "headline": "UGC Merit Scholarship, ICPC 2025 finals, IUPCs, and conference systems",
+    "description": "Awarded the UGC Merit Scholarship 2025 for academic excellence (CGPA 3.96, Rank 1st). Competed in ICPC Asia Dhaka Regional Finals 2025 (BUBT) and IIUC CSE Fest IUPC, achieved Top 10 in NUMO 2025, 5th place at CoU CSE Fest, and developed the ICBC 2025 RMSTU Conference System.",
     "focus": "WebSockets, PWA, Docker, UGC Merit Scholarship, ICPC, ICBC Conference",
     "projects": [
       {
@@ -70,6 +70,10 @@
       {
         "title": "ICPC Asia Dhaka Regional Finalist 2025 (BUBT)",
         "category": "ACM-ICPC Contest"
+      },
+      {
+        "title": "IIUC CSE Fest 2025 IUPC (Divisional)",
+        "category": "Inter-University Contest"
       },
       {
         "title": "ICBC 2025 Conference Management System",
@@ -102,16 +106,20 @@
     "year": 2024,
     "title": "Full-Stack Development, Teaching & ICPC Finals",
     "headline": "University web platforms, ICPC Asia Dhaka regional contest, and college teaching",
-    "description": "Built full-stack web platforms using Next.js and MongoDB. Competed as a Regional Contestant in ICPC Asia Dhaka Regional Finals 2024 (DIU) and appointed as Higher Mathematics Instructor at Rangamati Govt. Women's College.",
+    "description": "Built full-stack web platforms using Next.js and MongoDB. Competed as a Regional Contestant in ICPC Asia Dhaka Regional Finals 2024 (DIU), competed in CUET IUPC 2024, and appointed as Higher Mathematics Instructor (Part-Time) at Rangamati Govt. Mohila College.",
     "focus": "Next.js, MongoDB, JWT Auth, ICPC, Higher Mathematics Teaching",
     "projects": [
       {
-        "title": "Higher Mathematics Instructor (Rangamati Govt. Women's College)",
+        "title": "Higher Mathematics Instructor (Rangamati Govt. Mohila College)",
         "category": "Teaching Experience"
       },
       {
         "title": "ICPC Asia Dhaka Regional Finalist 2024 (DIU)",
         "category": "ACM-ICPC Contest"
+      },
+      {
+        "title": "CUET IUPC 2024",
+        "category": "Inter-University Contest"
       },
       {
         "title": "Question Vault RMSTU",

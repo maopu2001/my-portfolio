@@ -4,6 +4,7 @@ import { FadeIn } from "@/components/animations/FadeIn";
 import {
   GithubIcon,
   LinkedinIcon,
+  OrcidIcon,
   FacebookIcon,
 } from "@/components/icons/BrandIcons";
 import { profile } from "@/lib/content";
@@ -104,6 +105,17 @@ export function Footer() {
                 <LinkedinIcon className="size-3.5" />
                 <span>LinkedIn</span>
               </a>
+              {profile.socialLinks.orcid && (
+                <a
+                  href={profile.socialLinks.orcid}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-accent-strong transition-colors"
+                >
+                  <OrcidIcon className="size-3.5" />
+                  <span>ORCID</span>
+                </a>
+              )}
               {profile.socialLinks.facebook && (
                 <a
                   href={profile.socialLinks.facebook}

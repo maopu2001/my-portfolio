@@ -3,7 +3,11 @@ import { existsSync } from "fs";
 import path from "path";
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/icons/BrandIcons";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  OrcidIcon,
+} from "@/components/icons/BrandIcons";
 import { getCdnUrl } from "@/lib/cdn";
 import { Section } from "@/components/Section";
 import {
@@ -17,7 +21,7 @@ import {
 export const metadata: Metadata = {
   title: "Curriculum Vitae (CV)",
   description:
-    "Curriculum Vitae and summary resume of M. Aktaruzzaman Opu — Computer Science undergraduate (Rank 1st, CGPA 3.96/4.00), software engineer, and research explorer.",
+    "Curriculum Vitae and summary resume of M. Aktaruzzaman Opu — B.Sc. (Engg.) in CSE (Rank 1st, CGPA 3.96/4.00), software engineer, and computer vision researcher.",
   alternates: {
     canonical: "/cv",
   },
@@ -99,9 +103,26 @@ export default function CVPage() {
                   rel="noreferrer"
                   className="hover:text-foreground hover:underline"
                 >
-                  linkedin.com/in/m-aktaruzzaman-opu
+                  linkedin.com/in/maopu
                 </a>
               </p>
+              {profile.socialLinks.orcid && (
+                <p className="flex sm:justify-end items-center gap-1.5">
+                  <OrcidIcon className="size-3 text-foreground" />
+                  <a
+                    href={profile.socialLinks.orcid}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-foreground hover:underline"
+                  >
+                    ORCID:{" "}
+                    {profile.socialLinks.orcid.replace(
+                      "https://orcid.org/",
+                      "",
+                    )}
+                  </a>
+                </p>
+              )}
             </div>
           </div>
 
@@ -175,6 +196,57 @@ export default function CVPage() {
             </div>
           </section>
 
+          {/* RESEARCH & UNDERGRADUATE THESIS */}
+          <section className="space-y-4">
+            <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
+              Undergraduate Thesis &amp; Research Interests
+            </h2>
+            <div className="rounded-xl border border-border bg-card p-5 space-y-3">
+              <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
+                <h3 className="font-sans font-bold text-foreground text-base">
+                  {profile.thesis.projectSlug ? (
+                    <Link
+                      href={`/projects/${profile.thesis.projectSlug}`}
+                      className="hover:text-accent-strong transition-colors"
+                    >
+                      {profile.thesis.title}
+                    </Link>
+                  ) : (
+                    profile.thesis.title
+                  )}
+                </h3>
+                <span className="font-mono text-xs text-faint shrink-0">
+                  {profile.thesis.period}
+                </span>
+              </div>
+              <p className="text-xs text-accent-strong font-mono font-medium">
+                Supervisor: {profile.thesis.supervisor}
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {profile.thesis.summary}
+              </p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {profile.thesis.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-[0.68rem] text-foreground border border-border"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-dashed border-border p-4 font-mono text-xs">
+              <span className="text-foreground font-semibold">
+                Research Interests:
+              </span>
+              <p className="text-muted-foreground mt-1">
+                {profile.researchInterests.join(" • ")}
+              </p>
+            </div>
+          </section>
+
           {/* PEER-REVIEWED PUBLICATIONS */}
           <section className="space-y-4">
             <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
@@ -194,8 +266,16 @@ export default function CVPage() {
                       {pub.publisher} {pub.year}
                     </span>
                   </div>
-                  <p className="font-mono text-xs text-accent-strong">
-                    Authors: {pub.authors.join(", ")}
+                  <p className="font-mono text-xs text-accent-strong leading-relaxed">
+                    Authors:{" "}
+                    {pub.authors
+                      .map((author) =>
+                        pub.correspondingAuthor &&
+                        author === pub.correspondingAuthor
+                          ? `${author}*`
+                          : author,
+                      )
+                      .join(", ")}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     Published in: <em>{pub.venue}</em>, {pub.location},{" "}
@@ -232,7 +312,7 @@ export default function CVPage() {
           {/* TEACHING EXPERIENCE */}
           <section className="space-y-4">
             <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
-              Teaching Experience & Academic Mentorship
+              Teaching Experience &amp; Curriculum Interests
             </h2>
             <div className="space-y-4">
               {profile.teachingExperience.map((exp, idx) => (
@@ -269,7 +349,7 @@ export default function CVPage() {
 
               <div className="rounded-xl border border-dashed border-border p-4 font-mono text-xs">
                 <span className="text-foreground font-semibold">
-                  Teaching & Curriculum Interests:
+                  Teaching Interests:
                 </span>
                 <p className="text-muted-foreground mt-1">
                   {profile.teachingInterests.join(" • ")}
@@ -278,39 +358,10 @@ export default function CVPage() {
             </div>
           </section>
 
-          {/* RESEARCH & UNDERGRADUATE THESIS */}
+          {/* AWARDS, SCHOLARSHIPS, CERTIFICATIONS & CONTESTS */}
           <section className="space-y-4">
             <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
-              Undergraduate Research Thesis
-            </h2>
-            <div className="rounded-xl border border-border bg-card p-5 space-y-2">
-              <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
-                <h3 className="font-sans font-bold text-foreground text-base">
-                  Zero-Label Cell Microscopy: Anomaly Detection Using Vision
-                  Transformers and DINOv2
-                </h3>
-                <span className="font-mono text-xs text-faint shrink-0">
-                  Nov 2025 — Aug 2026
-                </span>
-              </div>
-              <p className="text-xs text-accent-strong font-mono font-medium">
-                Supervisor: Assistant Professor Md. Mynoddin, Dept. of CSE,
-                RMSTU
-              </p>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Benchmarked vision transformer models (CAE-IF, SQAFormer, DINOv2
-                ViT embeddings) on 5,239 unlabelled phase-contrast cell
-                microscopy frames from the LIVECell corpus. Identified score
-                sign inversion in standard pixel MSE loss metrics during
-                phase-contrast defocus corruptions.
-              </p>
-            </div>
-          </section>
-
-          {/* AWARDS, SCHOLARSHIPS & CERTIFICATIONS */}
-          <section className="space-y-4">
-            <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
-              Awards, Scholarships & Certifications
+              Awards, Certifications &amp; Competitive Programming
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {achievements.map((item, idx) => (
@@ -343,7 +394,7 @@ export default function CVPage() {
           {/* KEY ENGINEERING PROJECTS */}
           <section className="space-y-4">
             <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
-              Key Engineering Projects & Systems
+              Key Engineering Projects &amp; Systems
             </h2>
             <div className="space-y-4">
               {featuredWork.map((proj) => (
@@ -378,10 +429,10 @@ export default function CVPage() {
             </div>
           </section>
 
-          {/* TECHNICAL SKILLS */}
+          {/* TECHNICAL SKILLS & LANGUAGES */}
           <section className="space-y-4">
             <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
-              Technical Proficiencies
+              Technical Proficiencies &amp; Languages
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {skillGroups.map((group) => (
@@ -397,13 +448,23 @@ export default function CVPage() {
                   </p>
                 </div>
               ))}
+              <div className="rounded-xl border border-border bg-card p-4 space-y-1">
+                <h3 className="font-mono text-xs font-bold text-accent-strong uppercase tracking-wider">
+                  Languages
+                </h3>
+                <p className="text-xs text-foreground leading-relaxed">
+                  {profile.languages
+                    .map((lang) => `${lang.name}: ${lang.proficiency}`)
+                    .join(" • ")}
+                </p>
+              </div>
             </div>
           </section>
 
           {/* ACADEMIC REFERENCES */}
           <section className="space-y-4">
             <h2 className="font-serif text-xl font-bold text-foreground border-b border-border pb-2">
-              Academic Supervisor & References
+              Academic References
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {profile.references.map((ref, idx) => (
