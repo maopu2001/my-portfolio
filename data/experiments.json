@@ -1,15 +1,27 @@
 [
   {
-    "slug": "docker-nextjs-15",
-    "title": "Multi-Stage Docker Setup for Next.js 15",
-    "summary": "I wrote a multi-stage Dockerfile for Next.js 15 to generate small production container images using standalone output.",
-    "rationale": "Standard Node container images are often over 1GB because they include full build dependencies. I wanted a small container for production deployments.",
-    "technology": ["Docker", "Next.js 15", "Node.js", "Alpine Linux"],
-    "outcome": "Reduced final image size from 1.2GB down to 140MB using Node-Alpine base images and standalone build output.",
-    "learned": "Using multi-stage builds and standalone output keeps production container sizes minimal.",
-    "github": "https://github.com/maopu2001/Docker-Setup-for-a-NextJS-15",
+    "slug": "os-lab-simulations",
+    "title": "Operating Systems Scheduling Simulations",
+    "summary": "I wrote implementations of CPU scheduling algorithms (FCFS, SJF, Priority, Round Robin) and IPC mechanisms.",
+    "rationale": "Coursework exercise to analyze CPU scheduler metrics, process turnaround times, and queue management.",
+    "technology": ["JavaScript", "C++", "Linux"],
+    "outcome": "Generated timing execution charts to compare scheduling algorithm behavior under different process loads.",
+    "learned": "Different scheduling algorithms present direct trade-offs between turnaround time and process fairness.",
+    "github": "https://github.com/maopu2001/OS-Lab",
     "year": 2025,
-    "category": "DevOps & Infrastructure"
+    "category": "Systems & Theory"
+  },
+  {
+    "slug": "competitive-programming-archive",
+    "title": "Algorithm Problem Archive (Codeforces, LightOJ, Beecrowd)",
+    "summary": "I solved over 100 competitive programming problems in C++ covering graph algorithms, dynamic programming, and data structures.",
+    "rationale": "To practice core algorithms and problem-solving techniques during early undergraduate studies.",
+    "technology": ["C++", "Data Structures", "Algorithms", "STL"],
+    "outcome": "Implemented solutions for shortest paths, segment trees, disjoint set union, and modular arithmetic.",
+    "learned": "Regular problem-solving improves time complexity analysis and code correctness.",
+    "github": "https://github.com/maopu2001/Codeforces",
+    "year": 2022,
+    "category": "CS Foundations"
   },
   {
     "slug": "personal-ai-agent-exploration",
@@ -24,16 +36,16 @@
     "category": "AI & Automation"
   },
   {
-    "slug": "os-lab-simulations",
-    "title": "Operating Systems Scheduling Simulations",
-    "summary": "I wrote implementations of CPU scheduling algorithms (FCFS, SJF, Priority, Round Robin) and IPC mechanisms.",
-    "rationale": "Coursework exercise to analyze CPU scheduler metrics, process turnaround times, and queue management.",
-    "technology": ["JavaScript", "C++", "Linux"],
-    "outcome": "Generated timing execution charts to compare scheduling algorithm behavior under different process loads.",
-    "learned": "Different scheduling algorithms present direct trade-offs between turnaround time and process fairness.",
-    "github": "https://github.com/maopu2001/OS-Lab",
+    "slug": "docker-nextjs-15",
+    "title": "Multi-Stage Docker Setup for Next.js 15",
+    "summary": "I wrote a multi-stage Dockerfile for Next.js 15 to generate small production container images using standalone output.",
+    "rationale": "Standard Node container images are often over 1GB because they include full build dependencies. I wanted a small container for production deployments.",
+    "technology": ["Docker", "Next.js 15", "Node.js", "Alpine Linux"],
+    "outcome": "Reduced final image size from 1.2GB down to 140MB using Node-Alpine base images and standalone build output.",
+    "learned": "Using multi-stage builds and standalone output keeps production container sizes minimal.",
+    "github": "https://github.com/maopu2001/Docker-Setup-for-a-NextJS-15",
     "year": 2025,
-    "category": "Systems & Theory"
+    "category": "DevOps & Infrastructure"
   },
   {
     "slug": "personal-isp-iptv-server",
@@ -46,17 +58,5 @@
     "github": "https://github.com/maopu2001/IPTV_for_Home",
     "year": 2024,
     "category": "Networking & Media"
-  },
-  {
-    "slug": "competitive-programming-archive",
-    "title": "Algorithm Problem Archive (Codeforces, LightOJ, Beecrowd)",
-    "summary": "I solved over 100 competitive programming problems in C++ covering graph algorithms, dynamic programming, and data structures.",
-    "rationale": "To practice core algorithms and problem-solving techniques during early undergraduate studies.",
-    "technology": ["C++", "Data Structures", "Algorithms", "STL"],
-    "outcome": "Implemented solutions for shortest paths, segment trees, disjoint set union, and modular arithmetic.",
-    "learned": "Regular problem-solving improves time complexity analysis and code correctness.",
-    "github": "https://github.com/maopu2001/Codeforces",
-    "year": 2022,
-    "category": "CS Foundations"
   }
 ]

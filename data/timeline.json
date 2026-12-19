@@ -1,9 +1,9 @@
 [
   {
     "year": 2026,
-    "title": "Research Publication, Thesis Completion, WASM Systems & ITEE",
-    "headline": "IEEE PECCII publication, ITEE FE Level-2 passer, SQAFormer thesis & client-side WASM",
-    "description": "Completed B.Sc. (Engg.) in CSE (CGPA 3.96, Rank 1st). Published peer-reviewed research on MCDM sustainable energy in IEEE PECCII 2026. Passed ITEE FE (Level-2) certification under IPA Japan. Completed undergraduate thesis introducing SQAFormer (0.9342 AUROC) and CAE-IF (0.8967 AUROC), and engineered Exam Studio and Shimana.",
+    "title": "B.Sc. Graduation (Rank 1st), IEEE Publication, Thesis & ITEE",
+    "headline": "IEEE PECCII publication, ITEE FE Level-2 passer, SQAFormer thesis & educational side projects",
+    "description": "Completed B.Sc. (Engg.) in CSE (CGPA 3.96, Rank 1st). Published peer-reviewed research on MCDM sustainable energy in IEEE PECCII 2026. Passed ITEE FE (Level-2) certification under IPA Japan. Completed undergraduate thesis introducing SQAFormer (0.9342 AUROC) and CAE-IF (0.8967 AUROC), and built Exam Studio and Shimana as applied side projects.",
     "focus": "IEEE Publication, ITEE FE Passer, SQAFormer / DINOv2, WebAssembly, Next.js 16",
     "projects": [
       {
@@ -38,6 +38,11 @@
         "title": "Shimana (সীমানা)",
         "slug": "shimana",
         "category": "Interactive Map Game"
+      },
+      {
+        "title": "Spele",
+        "slug": "spele",
+        "category": "Interactive Word Game"
       },
       {
         "title": "VoltCalc",
@@ -104,13 +109,13 @@
   },
   {
     "year": 2024,
-    "title": "Full-Stack Development, Teaching & ICPC Finals",
-    "headline": "University web platforms, ICPC Asia Dhaka regional contest, and college teaching",
-    "description": "Built full-stack web platforms using Next.js and MongoDB. Competed as a Regional Contestant in ICPC Asia Dhaka Regional Finals 2024 (DIU), competed in CUET IUPC 2024, and appointed as Higher Mathematics Instructor (Part-Time) at Rangamati Govt. Mohila College.",
-    "focus": "Next.js, MongoDB, JWT Auth, ICPC, Higher Mathematics Teaching",
+    "title": "College Teaching, ICPC Finals & Web Side Projects",
+    "headline": "Higher Mathematics teaching at Rangamati Govt. Mohila College, ICPC regional finals & campus side projects",
+    "description": "Appointed as Guest Lecturer in Higher Mathematics at Rangamati Govt. Mohila College. Competed as a Regional Contestant in ICPC Asia Dhaka Regional Finals 2024 (DIU) and CUET IUPC 2024, while building full-stack university web side projects using Next.js and MongoDB.",
+    "focus": "Higher Mathematics Teaching, ICPC, Next.js, MongoDB, JWT Auth",
     "projects": [
       {
-        "title": "Higher Mathematics Instructor (Rangamati Govt. Mohila College)",
+        "title": "Guest Lecturer in Higher Mathematics (Rangamati Govt. Mohila College)",
         "category": "Teaching Experience"
       },
       {
@@ -140,10 +145,10 @@
   },
   {
     "year": 2023,
-    "title": "Web Development Practice & Olympiads",
-    "headline": "Learning web fundamentals and competing in Mathematics Olympiad",
-    "description": "Learned modern web technologies including JavaScript, React, and backend APIs. Achieved Top 10 Finalist standing in the 14th National Undergraduate Mathematics Olympiad (NUMO 2023) Chattogram Regional Round.",
-    "focus": "JavaScript, React, REST APIs, Mathematics Olympiad",
+    "title": "Mathematics Olympiads & Web Side-Project Practice",
+    "headline": "Mathematics Olympiad regional finalist and learning web fundamentals",
+    "description": "Achieved Top 10 Finalist standing in the 14th National Undergraduate Mathematics Olympiad (NUMO 2023) Chattogram Regional Round, while exploring modern web technologies including JavaScript, React, and backend APIs in side practice.",
+    "focus": "Mathematics Olympiad, JavaScript, React, REST APIs",
     "projects": [
       {
         "title": "NUMO 2023 Top 10 Regional Finalist",

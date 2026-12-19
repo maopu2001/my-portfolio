@@ -9,8 +9,8 @@ import { profile } from "@/lib/content";
 
 // Complete desktop navigation items (Home is represented by brand logo)
 const DESKTOP_NAV_ITEMS = [
-  { label: "Projects", href: "/projects" },
   { label: "Research", href: "/research" },
+  { label: "Projects", href: "/projects" },
   { label: "Journey", href: "/journey" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -18,8 +18,8 @@ const DESKTOP_NAV_ITEMS = [
 
 const MOBILE_NAV_ITEMS = [
   { label: "Home", href: "/", icon: Home },
-  { label: "Projects", href: "/projects", icon: FolderGit2 },
   { label: "Research", href: "/research", icon: BookOpen },
+  { label: "Projects", href: "/projects", icon: FolderGit2 },
   { label: "About", href: "/about", icon: User },
   { label: "Contact", href: "/contact", icon: Mail },
 ];
@@ -128,7 +128,7 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* 3. MOBILE BOTTOM NAVIGATION (5 Core Tabs: Home, Projects, Research, About, Contact) */}
+      {/* 3. MOBILE BOTTOM NAVIGATION (5 Core Tabs: Home, Research, Projects, About, Contact) */}
       <nav
         className="fixed inset-x-0 bottom-2.5 z-50 mx-auto max-w-md px-3 lg:hidden"
         aria-label="Mobile Navigation"

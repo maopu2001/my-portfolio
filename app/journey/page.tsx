@@ -4,16 +4,16 @@ import { Section } from "@/components/Section";
 import { timeline } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Journey — Things I Built Over the Years",
+  title: "Academic & Engineering Journey",
   description:
-    "Chronological engineering history of M. Aktaruzzaman Opu from 2022 to 2026, documenting foundational programming, full-stack software development, and computer vision research.",
+    "Chronological academic and technical history of M. Aktaruzzaman Opu from 2022 to 2026, documenting competitive programming, college teaching, IEEE research, computer vision thesis, and side projects.",
   alternates: {
     canonical: "/journey",
   },
   openGraph: {
-    title: "Engineering Journey & Milestones | M. Aktaruzzaman Opu",
+    title: "Academic & Engineering Journey | M. Aktaruzzaman Opu",
     description:
-      "Chronological timeline from competitive programming and campus web platforms to vision transformer thesis research.",
+      "Chronological timeline from competitive programming and teaching to IEEE research, vision transformer thesis, and side projects.",
     url: "https://maopu.com.bd/journey",
   },
 };
@@ -22,8 +22,8 @@ export default function JourneyPage() {
   return (
     <>
       <Section
-        title="Engineering & Learning Journey"
-        subtitle="A chronological timeline recording how my technical interests developed—from core algorithms and competitive programming to full-stack web applications and computer vision thesis research."
+        title="Academic & Engineering Journey"
+        subtitle="A chronological record of academic milestones, teaching experience, competitive programming, research, and side projects (2022–2026)."
       >
         <div className="relative ml-4 space-y-12 border-l border-border pb-4 pl-8">
           {timeline.map((item) => (

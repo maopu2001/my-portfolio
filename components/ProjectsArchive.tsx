@@ -48,6 +48,7 @@ type ProjectsArchiveProps = {
 const CATEGORIES: { label: string; value: string }[] = [
   { label: "All Categories", value: "all" },
   { label: "Web Apps", value: "web" },
+  { label: "Games", value: "games" },
   { label: "Systems & Software", value: "software" },
   { label: "AI & ML", value: "ai" },
   { label: "Computer Vision", value: "computer-vision" },
@@ -321,7 +322,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
           <Search className="pointer-events-none absolute left-4 size-4 text-muted-foreground" />
           <input
             type="text"
-            placeholder="Search projects (e.g. Next.js, PyTorch, WASM, DINOv2)..."
+            placeholder="Search projects & research systems (e.g. PyTorch, DINOv2, Next.js, WASM)..."
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
             aria-label="Search projects by title, description or technology"
@@ -425,7 +426,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                   id="featured-projects-heading"
                   className="font-serif text-xl font-bold text-foreground sm:text-2xl"
                 >
-                  Featured Projects
+                  Featured Research &amp; Side Projects
                 </h2>
                 <span className="font-mono text-xs font-semibold text-accent-strong">
                   {featuredOnPage.length} highlighted
@@ -449,7 +450,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                   id="other-projects-heading"
                   className="font-serif text-xl font-bold text-foreground sm:text-2xl"
                 >
-                  Other Projects
+                  Additional Side Projects
                 </h2>
                 <span className="font-mono text-xs text-muted-foreground">
                   {otherOnPage.length} on this page

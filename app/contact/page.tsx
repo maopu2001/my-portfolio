@@ -12,13 +12,13 @@ import { profile } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact information for ${profile.name}. Open to engineering projects, research discussions, and academic opportunities.`,
+  description: `Contact information for ${profile.name}. Open to university Lecturer / academic positions, computer vision research collaborations, and technical discussions.`,
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: `Contact | ${profile.name}`,
-    description: `Contact ${profile.name} — open to engineering collaboration and computer vision research discussions.`,
+    description: `Contact ${profile.name} for university Lecturer / academic opportunities, research collaborations, and technical discussions.`,
     url: "https://maopu.com.bd/contact",
   },
 };
@@ -74,7 +74,7 @@ export default function ContactPage() {
     <>
       <Section
         title="Send a Message"
-        subtitle="Have an inquiry, project proposal, or academic collaboration in mind? Drop a message below."
+        subtitle="Open to university Lecturer positions, academic opportunities, and research collaborations. Send a message below."
       >
         <ContactForm />
       </Section>
@@ -121,14 +121,16 @@ export default function ContactPage() {
         </div>
       </Section>
 
-      <Section title="Academic & Engineering Collaboration">
+      <Section title="Academic & Research Collaboration">
         <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
           <p className="text-sm leading-relaxed text-muted-foreground">
-            My primary objective is long-term growth toward university teaching
-            and computer science research. If you are a researcher, educator, or
-            software engineer working on meaningful open-source systems,
-            computer vision models, or educational technology, feel free to
-            reach out directly via email.
+            My primary focus is university teaching—pursuing a CSE Lecturer
+            position now toward a long-term career as a university
+            professor—and computer vision/machine learning research. Web and
+            software development remain side projects I use to sharpen practical
+            engineering skills. If you are a department chair, educator,
+            researcher, or fellow builder, feel free to reach out directly via
+            email.
           </p>
         </div>
       </Section>

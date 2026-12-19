@@ -62,12 +62,12 @@ const formSchema = z
 type FormValues = z.infer<typeof formSchema>;
 
 const subjects = [
+  "University Lecturer / Academic Position",
+  "Higher Studies / Scholarship Opportunity",
+  "Research Collaboration",
+  "Teaching / Curriculum Discussion",
+  "Side Project / Technical Inquiry",
   "General Inquiry",
-  "Career / Job Opportunity",
-  "Academic / Higher Studies Opportunity",
-  "Research Opportunity / Collaboration",
-  "Freelance / Software Development",
-  "Technical Discussion / Mentorship",
   "Other",
 ] as const;
 
@@ -437,7 +437,7 @@ export function ContactForm() {
           id="message"
           className="text-sm"
           rows={5}
-          placeholder="Tell me about your project, idea, or questions..."
+          placeholder="Share details about the academic/Lecturer position, research collaboration, or question..."
           value={formData.message}
           onChange={(e) => handleChange("message", e.target.value)}
           aria-invalid={hasAttemptedSubmit ? !!errors.message : false}

@@ -1,14 +1,14 @@
-# M. Aktaruzzaman Opu — Portfolio & Technical Profile
+# M. Aktaruzzaman Opu — Academic & Technical Profile
 
-> Software Engineer, B.Sc. (Engg.) in CSE (Rank 1st out of cohort, CGPA 3.96/4.00, UGC Merit Scholar 2025, ITEE FE Level-2 Passer), and Computer Vision Researcher at Rangamati Science and Technology University (RMSTU), Bangladesh.
+> Aspiring University Lecturer & Computer Science Researcher — B.Sc. (Engg.) in CSE (Rank 1st out of cohort, CGPA 3.96/4.00, UGC Merit Scholar 2025, ITEE FE Level-2 Passer) from Rangamati Science and Technology University (RMSTU), Bangladesh.
 
 ## Core Navigation & URLs
 - Canonical Website: https://maopu.com.bd
-- Projects Inventory: https://maopu.com.bd/projects
 - Research & Academic Publications: https://maopu.com.bd/research
+- Side Projects & Research Systems: https://maopu.com.bd/projects
 - Technical Experiments: https://maopu.com.bd/experiments
-- 4-Year Engineering Journey: https://maopu.com.bd/journey
-- About & Academic Direction: https://maopu.com.bd/about
+- Academic & Engineering Journey: https://maopu.com.bd/journey
+- About & Academic Vision: https://maopu.com.bd/about
 - Contact Information: https://maopu.com.bd/contact
 - Full Curriculum Vitae (CV): https://maopu.com.bd/cv
 
@@ -28,14 +28,21 @@
 - Undergraduate Thesis: "Beyond Pixel Reconstruction: Benchmarking CAE-IF, SQAFormer, and DINOv2 Models for Zero-Label Microscopy Anomaly Detection" — tested 7 models on 5,239 LIVECell frames across 5 optical degradations; resolved pixel-MSE blur sign inversion (AUROC = 0.0151) using CAE-IF (AUROC = 0.8967) and introduced SQAFormer (frozen DINOv2 multi-scale coreset, 0.9342 average AUROC, DeLong p < 0.001).
 - Publications: IEEE PECCII 2026 conference publication on sustainable energy infrastructure evaluation in Rangamati using MCDM frameworks (Ishtiaq Uddin, M. Aktaruzzaman Opu*, et al., pp. 1–6, DOI: 10.1109/PECCII70991.2026.11661914).
 - Certification: ITEE FE Exam Full Passer (Level-2) under IPA Japan (Apr 2026).
-- Long-term Vision: University professor combining teaching, technical work, and machine learning research.
+- Career Vision: Pursuing a university Lecturer position in CSE now toward a long-term career as a university professor combining classroom teaching, mentorship, and machine learning research.
 
-## Core Technical Projects
-- Exam Studio: Next-generation in-browser XeLaTeX question generation system with WebAssembly compilation and live typography preview (React, TypeScript, WebAssembly).
-- Shimana (সীমানা): Interactive map-guessing game and geographic atlas for 64 Bangladesh districts and 195 world countries with dynamic proximity feedback, bilingual interface, local IndexedDB persistence, and offline PWA capability (Next.js 16, React 19, TypeScript, Tailwind CSS v4, Zustand, PWA, IndexedDB).
+## Teaching Experience & Course Readiness
+- Guest Lecturer in Higher Mathematics, Rangamati Govt. Mohila College (Nov 2024 – Mar 2025): Taught Calculus, Coordinate Geometry, Matrices, and Trigonometry; prepared assessments and problem sheets.
+- Undergraduate CSE Courses Ready to Teach: Programming Fundamentals (C/C++), Object-Oriented Programming (Java), Data Structures & Algorithms, Database Management Systems, Software Engineering, Machine Learning.
+
+## Research Systems & Side Projects
+> Note: Web and application development work is undertaken as independent side projects to sharpen practical engineering skills and create useful tools for students and educators.
+
 - ICBC 2025 Conference Management System: Official conference portal for RMSTU managing paper submissions, double-blind review workflows, author notifications, and secure database transactions (Next.js, React, Node.js, MongoDB, REST APIs).
-- Teach Easy: Educational and e-commerce platform with role-based access control and scalable MongoDB architecture.
+- Teach Easy: Applied full-stack educational and e-commerce platform with role-based access control and scalable MongoDB architecture.
+- Shimana (সীমানা): Interactive map-guessing game and geographic atlas for 64 Bangladesh districts and 195 world countries with dynamic proximity feedback, bilingual interface, local IndexedDB persistence, and offline PWA capability (Next.js 16, React 19, TypeScript, Tailwind CSS v4, Zustand, PWA, IndexedDB).
+- Spele: Client-side Wordle-style word puzzle app with 3–7 letter modes, custom/unlimited guess limits, salted shareable link tokens, and QR code sharing/scanning (Next.js 16, React 19, JavaScript, Tailwind CSS v4, @ui-sdk/react, qrcode.react, jsQR).
 - CGPA Buddy: University grading policy forecaster and academic goal calculation manager.
-- VoltCalc: Bangladesh electricity bill calculator and household appliance energy auditor with official BERC LT-A tariff slabs, reverse prepaid meter estimation, and duty-cycle modeling (Next.js 16, React 19, TypeScript, Tailwind CSS v4, Recharts).
 - Question Vault RMSTU: Open-access repository indexing previous semester exam questions for university departments.
 - RMSTU Transport System: Fleet vehicle tracking, bus route management, and schedule notification portal.
+- Exam Studio: Client-side Bengali XeLaTeX question generation system with WebAssembly compilation and 2x1 booklet imposition (Next.js 16, React 19, TypeScript, WebAssembly).
+- VoltCalc: Bangladesh electricity bill calculator and household appliance energy auditor with official BERC LT-A tariff slabs, reverse prepaid meter estimation, and duty-cycle modeling (Next.js 16, React 19, TypeScript, Tailwind CSS v4, Recharts).

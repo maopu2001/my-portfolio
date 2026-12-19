@@ -51,7 +51,7 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ fontSize: "28px", color: "#6b7280" }}>
-          Computer Vision · Machine Learning · Web Engineering — RMSTU, Bangladesh
+          Rank 1st (CGPA 3.96) · IEEE Author · Aspiring CSE Lecturer — Bangladesh
         </div>
       </div>
     ),

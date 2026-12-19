@@ -53,7 +53,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://maopu.com.bd"),
   title: {
-    default: `${profile.name} — Computer Science & Software`,
+    default: `${profile.name} — Computer Science, Research & Teaching`,
     template: `%s | ${profile.name}`,
   },
   description: `${profile.name} — ${profile.headline}. ${profile.intro}`,
@@ -61,11 +61,11 @@ export const metadata: Metadata = {
     "M. Aktaruzzaman Opu",
     "Aktaruzzaman Opu",
     "Computer Science",
-    "Software Engineer",
-    "Web Developer",
-    "Next.js",
-    "React",
-    "TypeScript",
+    "Computer Science Lecturer",
+    "University Teaching",
+    "Academic Portfolio",
+    "Undergraduate Thesis",
+    "IEEE Researcher",
     "Computer Vision",
     "Vision Transformers",
     "DINOv2",
@@ -97,7 +97,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `${profile.name} — Computer Science & Software`,
+    title: `${profile.name} — Computer Science, Research & Teaching`,
     description: profile.intro,
     url: "https://maopu.com.bd",
     siteName: profile.name,
@@ -106,7 +106,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — Computer Science & Software`,
+    title: `${profile.name} — Computer Science, Research & Teaching`,
     description: profile.intro,
     creator: "@maopu2001",
   },

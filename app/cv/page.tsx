@@ -21,14 +21,14 @@ import {
 export const metadata: Metadata = {
   title: "Curriculum Vitae (CV)",
   description:
-    "Curriculum Vitae and summary resume of M. Aktaruzzaman Opu — B.Sc. (Engg.) in CSE (Rank 1st, CGPA 3.96/4.00), software engineer, and computer vision researcher.",
+    "Curriculum Vitae of M. Aktaruzzaman Opu — B.Sc. (Engg.) in CSE (Rank 1st, CGPA 3.96/4.00), IEEE publication, teaching experience, computer vision researcher, and aspiring university Lecturer.",
   alternates: {
     canonical: "/cv",
   },
   openGraph: {
     title: `Curriculum Vitae (CV) | ${profile.name}`,
     description:
-      "Academic summary (Rank 1st, CGPA 3.96/4.00), IEEE publications, software projects, and technical skills.",
+      "Academic CV (Rank 1st, CGPA 3.96/4.00), IEEE publication, teaching experience, Computer Vision thesis, and technical systems.",
     url: "https://maopu.com.bd/cv",
   },
 };
@@ -52,7 +52,7 @@ export default function CVPage() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 font-mono text-xs font-semibold text-primary-foreground shadow-md shadow-accent/20 transition-colors hover:bg-primary-hover"
             >
-              Download PDF CV ↗
+              Curriculum Vitae ↗
             </a>
           ) : undefined
         }
@@ -394,7 +394,7 @@ export default function CVPage() {
           {/* KEY ENGINEERING PROJECTS */}
           <section className="space-y-4">
             <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-              Key Engineering Projects &amp; Systems
+              Research Systems &amp; Selected Side Projects
             </h2>
             <div className="space-y-4">
               {featuredWork.map((proj) => (

@@ -18,10 +18,10 @@ export function Footer() {
       <div className="px-6 py-16 text-center sm:py-20">
         <FadeIn direction="up" duration={0.45}>
           <p className="mb-3 font-mono text-[0.68rem] font-semibold tracking-widest text-accent-strong uppercase sm:text-xs">
-            Interested in
+            Academic &amp; Research Inquiries
           </p>
           <h2 className="font-serif text-3xl leading-[0.95] font-bold tracking-tight text-foreground uppercase sm:text-5xl lg:text-6xl">
-            Working Together?
+            Get in Touch
           </h2>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
@@ -135,7 +135,7 @@ export function Footer() {
 
         <div className="mx-auto mt-8 max-w-4xl border-t border-border pt-6 text-center text-xs text-faint">
           <p>
-            © {CURRENT_YEAR} {profile.name}. Personal Engineering
+            © {CURRENT_YEAR} {profile.name}. Academic &amp; Technical
             Portfolio.
           </p>
         </div>

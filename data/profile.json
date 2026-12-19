@@ -1,11 +1,11 @@
 {
   "name": "M. Aktaruzzaman Opu",
   "shortName": "M. A. Opu",
-  "headline": "Computer Science · Software · Web Development",
-  "intro": "I enjoy building software, exploring computer science, and turning ideas into useful applications.",
-  "subIntro": "Interested in computer vision and machine learning. Long-term, I want to build a career in university teaching and academia.",
-  "statement": "I like understanding technical problems and building things that actually work.",
-  "longTermGoal": "My long-term goal is to become a university professor. I want to combine teaching, technical work, and research.",
+  "headline": "Computer Science · University Teaching · Research",
+  "intro": "B.Sc. (Engg.) in CSE graduate (Rank 1st, CGPA 3.96/4.00) pursuing a university Lecturer position, with a long-term goal of becoming a university professor.",
+  "subIntro": "Peer-reviewed IEEE author and Computer Vision researcher (DINOv2, SQAFormer, CAE-IF). Beyond academia, I build web and software side projects to sharpen practical engineering skills.",
+  "statement": "Great teaching starts with foundational clarity—bridging theory, mathematical intuition, and practical engineering.",
+  "longTermGoal": "Pursuing a university Lecturer position now toward a long-term career as a university professor—uniting classroom teaching, research, and hands-on CS mentorship.",
   "socialLinks": {
     "github": "https://github.com/maopu2001",
     "linkedin": "https://www.linkedin.com/in/maopu",
@@ -72,7 +72,7 @@
   ],
   "teachingExperience": [
     {
-      "role": "Higher Mathematics Instructor (Part-Time)",
+      "role": "Guest Lecturer in Higher Mathematics",
       "institution": "Rangamati Govt. Mohila College",
       "location": "Rangamati, Bangladesh",
       "period": "November 2024 — March 2025",
@@ -117,8 +117,8 @@
   ],
   "navigationItems": [
     { "label": "Home", "href": "/" },
-    { "label": "Projects", "href": "/projects" },
     { "label": "Research", "href": "/research" },
+    { "label": "Projects", "href": "/projects" },
     { "label": "Experiments", "href": "/experiments" },
     { "label": "Journey", "href": "/journey" },
     { "label": "About", "href": "/about" },
@@ -126,8 +126,8 @@
   ],
   "mobileNavigationItems": [
     { "label": "Home", "href": "/", "shortLabel": "Home" },
-    { "label": "Projects", "href": "/projects", "shortLabel": "Projects" },
     { "label": "Research", "href": "/research", "shortLabel": "Research" },
+    { "label": "Projects", "href": "/projects", "shortLabel": "Projects" },
     { "label": "About", "href": "/about", "shortLabel": "About" },
     { "label": "Contact", "href": "/contact", "shortLabel": "Contact" }
   ],

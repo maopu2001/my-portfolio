@@ -5,16 +5,16 @@ import { Section } from "@/components/Section";
 import { projects } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Projects & Engineering Archive",
+  title: "Side Projects & Research Systems",
   description:
-    "Curated collection of software engineering projects, web applications, computer vision research, and developer tools built by M. Aktaruzzaman Opu.",
+    "Research systems alongside independent web and software side projects built by M. Aktaruzzaman Opu to sharpen practical engineering skills and create tools for students and educators.",
   alternates: {
     canonical: "/projects",
   },
   openGraph: {
-    title: "Projects & Engineering Archive | M. Aktaruzzaman Opu",
+    title: "Side Projects & Research Systems | M. Aktaruzzaman Opu",
     description:
-      "Curated collection of software engineering projects, web applications, computer vision research, and developer tools.",
+      "Thesis engineering and self-directed web and software side projects built to sharpen practical skills.",
     url: "https://maopu.com.bd/projects",
   },
 };
@@ -23,8 +23,8 @@ export default function ProjectsPage() {
   return (
     <>
       <Section
-        title="Project Inventory & Archive"
-        subtitle="A record of software systems, web applications, and technical tools built over the years. Filter by domain or search by technology."
+        title="Side Projects & Research Systems"
+        subtitle="My primary focus is university teaching and research; alongside academia, I build web and software applications as side projects to hone practical engineering skills and support students and educators."
       >
         <Suspense fallback={<div className="min-h-96" />}>
           <ProjectsArchive initialProjects={projects} />

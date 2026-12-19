@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const ProjectCategorySchema = z.enum([
   "web",
+  "games",
   "software",
   "ai",
   "computer-vision",

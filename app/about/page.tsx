@@ -10,16 +10,16 @@ import { Section } from "@/components/Section";
 import { achievements, profile } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "About Me & Future Direction",
+  title: "About Me & Academic Vision",
   description:
-    "Learn about M. Aktaruzzaman Opu — software builder, B.Sc. (Engg.) in CSE (Rank 1st, CGPA 3.96/4.00), machine learning researcher, and aspiring university professor at RMSTU.",
+    "M. Aktaruzzaman Opu — B.Sc. (Engg.) in CSE graduate (Rank 1st, CGPA 3.96/4.00) from RMSTU, IEEE PECCII 2026 author, Computer Vision researcher, and aspiring university Lecturer & professor.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: `About ${profile.name} — Profile & Direction`,
+    title: `About ${profile.name} — Academic Profile & Vision`,
     description:
-      "Software engineer, B.Sc. (Engg.) in CSE (Rank 1st, CGPA 3.96/4.00), and aspiring university professor.",
+      "B.Sc. (Engg.) in CSE (Rank 1st, CGPA 3.96/4.00), Computer Vision researcher, and aspiring university Lecturer & professor.",
     url: "https://maopu.com.bd/about",
   },
 };
@@ -30,7 +30,7 @@ export default function AboutPage() {
       {/* WHO I AM */}
       <Section
         title="About M. Aktaruzzaman Opu"
-        subtitle="Builder, software engineer, and B.Sc. (Engg.) in CSE graduate with broad technical interests and academic aspirations."
+        subtitle="B.Sc. (Engg.) in CSE graduate (Rank 1st), Computer Vision researcher, and aspiring university Lecturer building practical tools through side projects."
       >
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Main Story Column */}
@@ -54,32 +54,29 @@ export default function AboutPage() {
                 </strong>{" "}
                 and a{" "}
                 <strong className="text-accent-strong">3.96 / 4.00 CGPA</strong>
-                , and as a recipient of the{" "}
+                , as a recipient of the{" "}
                 <strong className="text-foreground">
                   2025 UGC Merit Scholarship
                 </strong>
-                . I enjoy building software that solves practical problems while
-                continuously deepening my understanding of underlying computer
-                science principles.
+                , and as an{" "}
+                <strong className="text-foreground">
+                  ITEE FE (Level-2) Full Passer
+                </strong>
+                . Alongside my undergraduate thesis on zero-label microscopy
+                anomaly detection and peer-reviewed IEEE research, I have prior
+                classroom experience as a guest lecturer in Higher Mathematics.
               </p>
               <p>
-                My practical foundation lies in full-stack web application
-                engineering and client-side systems (Next.js, TypeScript,
-                WebAssembly, Node.js, MongoDB). Over the last several years, I
-                have constructed platforms and utility applications used
-                directly by students and faculty, including{" "}
+                Outside of academia and research, I build web applications,
+                platforms, and interactive games as applied{" "}
+                <strong className="text-foreground">side projects</strong> to
+                keep my practical engineering skills sharp and solve real
+                problems for students, educators, and communities—including{" "}
                 <Link
-                  href="/projects/exam-ques-gen"
+                  href="/projects/icbc-conference-management-system"
                   className="font-medium text-accent-strong hover:underline"
                 >
-                  Exam Studio
-                </Link>
-                ,{" "}
-                <Link
-                  href="/projects/shimana"
-                  className="font-medium text-accent-strong hover:underline"
-                >
-                  Shimana (সীমানা)
+                  ICBC 2025 Conference Portal
                 </Link>
                 ,{" "}
                 <Link
@@ -90,24 +87,31 @@ export default function AboutPage() {
                 </Link>
                 ,{" "}
                 <Link
+                  href="/projects/shimana"
+                  className="font-medium text-accent-strong hover:underline"
+                >
+                  Shimana (সীমানা)
+                </Link>
+                ,{" "}
+                <Link
+                  href="/projects/spele"
+                  className="font-medium text-accent-strong hover:underline"
+                >
+                  Spele
+                </Link>
+                ,{" "}
+                <Link
                   href="/projects/cgpa-buddy"
                   className="font-medium text-accent-strong hover:underline"
                 >
                   CGPA Buddy
                 </Link>
-                ,{" "}
+                , and{" "}
                 <Link
                   href="/projects/question-vault-rmstu"
                   className="font-medium text-accent-strong hover:underline"
                 >
                   Question Vault RMSTU
-                </Link>
-                , and the{" "}
-                <Link
-                  href="/projects/rmstu-bus-management-system"
-                  className="font-medium text-accent-strong hover:underline"
-                >
-                  RMSTU Transport System
                 </Link>
                 .
               </p>
@@ -115,24 +119,64 @@ export default function AboutPage() {
 
             <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
               <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-                What I Want to Become (Academic Goal)
+                Academic Career &amp; Teaching Vision
               </h2>
               <p className="font-serif text-lg text-accent-strong">
-                “My long-term goal is to become a university professor. I want
-                to combine teaching, technical work, and research.”
+                “{profile.longTermGoal}”
               </p>
               <p>
-                I view software engineering not just as code execution, but as a
-                discipline that requires clear mental models and rigorous
-                mathematical intuition. Teaching complex topics—such as
-                algorithms, operating systems, and computer vision—is something
-                I find deeply rewarding.
+                My immediate goal is to serve as a{" "}
+                <strong className="text-foreground">
+                  University Lecturer in Computer Science &amp; Engineering
+                </strong>
+                , helping students build clear mental models and strong
+                mathematical intuition across core CS subjects. Teaching topics
+                such as algorithms, programming, databases, operating systems,
+                and machine learning is where I want to anchor my career.
               </p>
+
+              {profile.teachingExperience.map((exp, idx) => (
+                <div
+                  key={idx}
+                  className="space-y-1.5 rounded-xl border border-border bg-muted/40 p-4 text-xs"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="font-sans text-sm font-bold text-foreground">
+                      {exp.role}
+                    </span>
+                    <span className="font-mono text-faint">{exp.period}</span>
+                  </div>
+                  <p className="font-medium text-accent-strong">
+                    {exp.institution}, {exp.location}
+                  </p>
+                  <ul className="list-inside list-disc space-y-1 pt-1 text-muted-foreground">
+                    {exp.responsibilities.map((resp, i) => (
+                      <li key={i}>{resp}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+
+              <div className="pt-1">
+                <p className="mb-2 font-mono text-xs font-semibold text-foreground">
+                  Core Undergraduate Courses Ready to Teach:
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {profile.teachingInterests.map((course) => (
+                    <span
+                      key={course}
+                      className="rounded-full border border-border bg-muted px-3 py-1 font-mono text-[0.7rem] text-foreground"
+                    >
+                      {course}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
               <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-                What I Enjoy & Technical Interests
+                Academic &amp; Technical Focus
               </h2>
               <ul className="space-y-3 text-sm text-muted-foreground">
                 <li className="flex items-start gap-2.5">
@@ -141,10 +185,11 @@ export default function AboutPage() {
                   </span>
                   <span>
                     <strong className="text-foreground">
-                      Building Software:
+                      University Teaching &amp; Mentorship:
                     </strong>{" "}
-                    Transforming ideas into functional, deployed web
-                    applications with responsive design and fast APIs.
+                    Explaining foundational CS and mathematical concepts clearly
+                    through classroom instruction, structured problem sheets,
+                    and student mentorship.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -153,11 +198,11 @@ export default function AboutPage() {
                   </span>
                   <span>
                     <strong className="text-foreground">
-                      Computer Vision & ML:
+                      Computer Vision &amp; ML Research:
                     </strong>{" "}
                     Exploring self-supervised learning, vision transformers
-                    (DINOv2, SQAFormer), CAE-IF, and zero-label anomaly
-                    detection.
+                    (DINOv2, SQAFormer), CAE-IF, zero-label anomaly detection,
+                    and multi-criteria decision systems.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -168,8 +213,8 @@ export default function AboutPage() {
                     <strong className="text-foreground">
                       Computer Science Foundations:
                     </strong>{" "}
-                    Distributed and database systems, process scheduling,
-                    operating systems, and network communication.
+                    Algorithms and data structures, distributed and database
+                    systems, operating systems, and network communication.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -178,10 +223,11 @@ export default function AboutPage() {
                   </span>
                   <span>
                     <strong className="text-foreground">
-                      Teaching & Mentorship:
+                      Side Projects &amp; Applied Systems:
                     </strong>{" "}
-                    Explaining technical concepts clearly through classroom
-                    instruction, structured guides, and university mentorship.
+                    Building web and software applications as side projects to
+                    hone practical engineering skills and create helpful tools
+                    for students and educators.
                   </span>
                 </li>
               </ul>

@@ -27,8 +27,10 @@ export function Hero() {
             <span className="font-semibold text-accent-strong">
               B.Sc. (Engg.) in CSE
             </span>
-            <span className="text-faint">|</span>
-            <span className="truncate">Software &amp; Vision</span>
+            <span className="text-faint hidden md:inline">|</span>
+            <span className="hidden md:inline truncate">
+              Aspiring University Lecturer
+            </span>
           </div>
         </StaggerItem>
 
@@ -46,14 +48,14 @@ export function Hero() {
 
         {/* Headline */}
         <StaggerItem>
-          <p className="max-w-3xl font-sans text-lg leading-snug font-semibold text-foreground sm:text-2xl lg:text-3xl">
+          <p className="font-sans text-lg leading-snug font-semibold text-foreground sm:text-2xl lg:text-3xl">
             {profile.headline}
           </p>
         </StaggerItem>
 
         {/* Intros */}
         <StaggerItem>
-          <div className="max-w-2xl space-y-2 text-sm leading-relaxed text-muted-foreground sm:space-y-3 sm:text-lg">
+          <div className="space-y-2 text-sm leading-relaxed text-muted-foreground sm:space-y-3 sm:text-lg">
             <p>{profile.intro}</p>
             <p className="font-mono text-xs text-faint sm:text-sm">
               {profile.subIntro}
@@ -65,22 +67,16 @@ export function Hero() {
         <StaggerItem>
           <div className="flex flex-wrap items-center gap-2.5 pt-2 sm:gap-3 sm:pt-4">
             <Link
-              href="/projects"
+              href="/research"
               className="inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground shadow-md shadow-accent/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover active:translate-y-0 sm:px-6 sm:py-3 sm:text-sm"
             >
-              Explore Projects →
-            </Link>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-5 py-2.5 text-xs font-medium text-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent-strong sm:px-6 sm:py-3 sm:text-sm"
-            >
-              About Me
+              Research &amp; Thesis →
             </Link>
             <Link
               href="/cv"
-              className="inline-flex items-center gap-1 rounded-full border border-border px-3.5 py-2 font-mono text-[0.72rem] text-muted-foreground transition-colors hover:border-accent hover:text-foreground active:scale-95 sm:px-4 sm:py-2.5 sm:text-xs"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-5 py-2.5 text-xs font-medium text-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent-strong sm:px-6 sm:py-3 sm:text-sm"
             >
-              CV ↗
+              Curriculum Vitae ↗
             </Link>
           </div>
         </StaggerItem>

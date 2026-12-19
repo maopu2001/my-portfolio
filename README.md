@@ -1,6 +1,6 @@
 # ✦ M. Aktaruzzaman Opu — Portfolio
 
-> Personal engineering portfolio, research archive, and software showcase of **M. Aktaruzzaman Opu** — Computer Science undergraduate (Rank 1st, CGPA 3.96/4.00, UGC Merit Scholar 2025) and software builder at Rangamati Science and Technology University (RMSTU).
+> Academic and technical portfolio, research archive, and side-project showcase of **M. Aktaruzzaman Opu** — B.Sc. (Engg.) in CSE graduate (Rank 1st, CGPA 3.96/4.00, UGC Merit Scholar 2025), Computer Vision researcher, and aspiring university Lecturer from Rangamati Science and Technology University (RMSTU).
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.2-black?style=flat&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2-61DAFB?style=flat&logo=react)](https://react.dev/)

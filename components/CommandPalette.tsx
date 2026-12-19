@@ -72,12 +72,12 @@ export function CommandPalette() {
   const items: SearchItem[] = useMemo(() => {
     const pageItems: SearchItem[] = [
       { id: "p-home", title: "Home", subtitle: "Overview & summary", category: "Pages", href: "/", icon: Compass },
-      { id: "p-projects", title: "Projects", subtitle: "Software archive & web systems", category: "Pages", href: "/projects", icon: FolderGit2 },
       { id: "p-research", title: "Research & Publications", subtitle: "Computer vision & IEEE papers", category: "Pages", href: "/research", icon: BookOpen },
+      { id: "p-projects", title: "Projects", subtitle: "Side projects, academic tools & systems", category: "Pages", href: "/projects", icon: FolderGit2 },
       { id: "p-experiments", title: "Experiments & Learning", subtitle: "Explorations & prototypes", category: "Pages", href: "/experiments", icon: Sparkles },
-      { id: "p-journey", title: "Journey & Timeline", subtitle: "Chronological engineering progress", category: "Pages", href: "/journey", icon: Compass },
+      { id: "p-journey", title: "Journey & Timeline", subtitle: "Academic milestones & technical growth", category: "Pages", href: "/journey", icon: Compass },
       { id: "p-about", title: "About Me", subtitle: "Background, education & vision", category: "Pages", href: "/about", icon: FileText },
-      { id: "p-cv", title: "Curriculum Vitae", subtitle: "Academic & software CV", category: "Pages", href: "/cv", icon: FileText },
+      { id: "p-cv", title: "Curriculum Vitae", subtitle: "Academic CV, teaching & credentials", category: "Pages", href: "/cv", icon: FileText },
       { id: "p-contact", title: "Contact", subtitle: "Get in touch & direct email", category: "Pages", href: "/contact", icon: Mail },
     ];
 

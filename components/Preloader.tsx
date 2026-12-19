@@ -10,7 +10,7 @@ import { profile } from "@/lib/content";
    skipped on reloads and for prefers-reduced-motion users. */
 
 const BRAND = (profile.shortName || profile.name).split("");
-const SUBTITLE = "SOFTWARE · VISION · WEB";
+const SUBTITLE = "COMPUTER SCIENCE · RESEARCH · TEACHING";
 
 // GSAP-equivalent easing curves
 const POWER3_OUT = [0.215, 0.61, 0.355, 1] as const;

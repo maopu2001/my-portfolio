@@ -25,7 +25,7 @@ export function Section({
     >
       <FadeIn direction="up" duration={0.4}>
         <div className="mb-6 flex flex-col justify-between gap-2 border-b border-border pb-3 sm:mb-8 sm:flex-row sm:items-end sm:pb-4">
-          <div>
+          <div className="">
             <h2 className="font-serif text-xl font-bold tracking-tight text-foreground sm:text-3xl">
               {title}
             </h2>

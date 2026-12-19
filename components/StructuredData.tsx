@@ -15,7 +15,7 @@ export function RootStructuredData() {
     ],
     url: "https://maopu.com.bd",
     image: "https://maopu.com.bd/opengraph-image",
-    jobTitle: "Software Engineer & Computer Science Researcher",
+    jobTitle: "Aspiring University Lecturer & Computer Science Researcher",
     description: profile.intro,
     alumniOf: {
       "@type": "CollegeOrUniversity",
@@ -30,7 +30,7 @@ export function RootStructuredData() {
     ].filter(Boolean),
     knowsAbout: [
       "Computer Science",
-      "Software Engineering",
+      "University Teaching",
       "Computer Vision",
       "Self-Supervised Learning",
       "Vision Transformers",
@@ -38,10 +38,14 @@ export function RootStructuredData() {
       "DINOv2",
       "Multi-Criteria Decision Making",
       "Machine Learning",
+      "Data Structures and Algorithms",
+      "Database Management Systems",
+      "Operating Systems",
+      "Object-Oriented Programming",
+      "Software Engineering",
       "Next.js",
       "React",
       "TypeScript",
-      "Web Development",
     ],
     award: [
       "ITEE FE Exam Full Passer (Level-2) - IPA Japan",
