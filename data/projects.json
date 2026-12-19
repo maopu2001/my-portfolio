@@ -1,172 +1,17 @@
 [
   {
-    "slug": "shimana",
-    "title": "Shimana (সীমানা)",
-    "tagline": "Interactive geographic map-guessing game and atlas with dynamic proximity feedback and offline PWA capability.",
-    "description": "I built Shimana (সীমানা) as a side project to transform geography education into an engaging game, enabling players to master 64 Bangladesh districts and 195 world countries through distance, compass bearing, and neighbor clues.",
-    "longDescription": "Shimana (সীমানা) is an interactive geographic map-guessing game and exploratory atlas inspired by daily puzzle games. It features dual arenas covering all 64 districts of Bangladesh and 195 nations globally. Powered by custom spherical geodesy calculations (Haversine formula and forward bearing math) and vector TopoJSON rendering via react-simple-maps, d3-geo, and d3-zoom, the game provides real-time proximity feedback (distance in kilometers, 8-point compass bearing arrows, and heat-map color tiers). It includes a synchronized Daily Mystery challenge with deterministic PRNG hashing, an unlimited Detective practice mode, three difficulty levels, a comprehensive interactive map explorer with click-to-pan dossiers, full bilingual English/Bengali localization, and an offline-first PWA architecture.",
-    "category": "games",
-    "categoryLabel": "Interactive Map Game",
-    "year": 2026,
-    "status": "Active Production",
-    "featured": true,
-    "displayOrder": 4,
-    "technologies": [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "Zustand",
-      "react-simple-maps",
-      "d3-geo",
-      "d3-zoom",
-      "TopoJSON",
-      "PWA Service Worker",
-      "Radix UI",
-      "Lucide React",
-      "IndexedDB"
-    ],
-    "github": "https://github.com/maopu2001/map-learning-game",
-    "demo": "https://shimana.maopu.com.bd",
-    "image": "/images/shimana.webp",
-    "problem": "Learning regional and global geography through rote memorization often fails to build spatial intuition, while existing geography games lack localized regional depth for Bangladesh or offline support.",
-    "features": [
-      "Two distinct geographic arenas: 64 Bangladesh districts (with 8 divisions and cultural trivia) and 195 world countries",
-      "Spherical geodesy calculation engine computing Haversine distance, great-circle initial bearing, and 8-point compass navigation",
-      "Three difficulty scaling tiers: Easy (8 guesses with division/continent hints), Normal (6 guesses), and Hard (5 guesses)",
-      "Seeded daily challenge mode with deterministic PRNG synchronization alongside unlimited Detective practice mode",
-      "Interactive vector map explorer powered by react-simple-maps, d3-geo, and d3-zoom with click-to-pan neighboring territory dossiers",
-      "Bilingual interface with complete English and Bengali (বাংলা) localization across all district dossiers, country profiles, and clues",
-      "Offline-first PWA with custom service worker manifest and dedicated /offline fallback route",
-      "Client-side persistent game state, explorer progress, and streak tracking using Zustand and local IndexedDB persistence"
-    ],
-    "architecture": "Built with Next.js 16 App Router and React 19. Vector maps render TopoJSON geometries via react-simple-maps, d3-geo projections, and d3-zoom behaviors. Spatial distance and compass azimuths run client-side through spherical trigonometry (Haversine formula and forward bearing math). Daily targets are deterministically synchronized using a string-hashing pseudo-random number generator, while game state, statistics, and guess history persist via Zustand.",
-    "challenges": [
-      "Optimizing interactive vector rendering of complex multi-polygon TopoJSON district and country boundaries on mobile browsers without frame drops during pinch-to-zoom.",
-      "Calculating accurate spatial bearings and distance metrics across the International Date Line and between fragmented island nations with maritime neighbor relations.",
-      "Designing an offline PWA caching architecture capable of storing high-resolution TopoJSON boundary files for instant map loads without network access."
-    ],
-    "lessons": [
-      "Combining vector topology (TopoJSON) with mathematical distance/bearing feedback creates an engaging spatial learning experience with zero server compute.",
-      "Seeded hash functions enable synchronized daily multiplayer puzzles purely on the client side without requiring backend database coordination."
-    ],
-    "relatedProjects": [
-      "spele",
-      "exam-ques-gen",
-      "voltcalc",
-      "pwa-offline-news-app"
-    ]
-  },
-  {
-    "slug": "spele",
-    "title": "Spele",
-    "tagline": "Client-side Wordle-style puzzle app with 3–7 letter modes, custom guess limits, and shareable link/QR challenges.",
-    "description": "I built Spele as a side project to offer instant 3–7 letter word puzzles and custom shareable challenges—with configurable guess limits, QR code sharing/scanning, and zero backend database or API calls.",
-    "longDescription": "Spele is a fast, 100% client-side Wordle-style puzzle application built with Next.js 16 and React 19. Players can start instant 3 to 7 letter puzzles from a bundled 24,734-word English dictionary with 4–8 guess presets, any custom finite limit, or unlimited tries. Users can also set any custom 3–7 letter target word and share the challenge via a compact salted token URL (/game/<token>) or downloadable QR code, join by pasting a URL/token or scanning a QR code with the camera or image upload, and share emoji result grids. Built with accessible @ui-sdk primitives and persisted light/dark theming.",
-    "category": "games",
-    "categoryLabel": "Interactive Word Game",
-    "year": 2026,
-    "status": "Active Production",
-    "featured": true,
-    "displayOrder": 5,
-    "technologies": [
-      "Next.js 16",
-      "React 19",
-      "JavaScript",
-      "Tailwind CSS v4",
-      "@ui-sdk/react",
-      "qrcode.react",
-      "jsQR",
-      "@ui-sdk/core",
-      "Sonner",
-      "Lucide React",
-      "Vitest"
-    ],
-    "github": "https://github.com/maopu2001/Wordle_fullStack",
-    "demo": "https://spele.maopu.com.bd/",
-    "image": "/images/spele.webp",
-    "problem": "Classic word puzzle clones restrict players to fixed 5-letter daily games, 6 tries, or backend-hosted databases for sharing custom challenges—adding unnecessary hosting complexity and limiting flexibility.",
-    "features": [
-      "Instant 3 to 7 letter random puzzles drawn from a bundled 24,734-word English dictionary (public/words.txt)",
-      "Configurable guess counts: 4–8 presets, any custom finite integer (>= 1), or unlimited tries",
-      "Custom word challenges supporting any 3–7 letter English word (including words outside the dictionary, won on exact match)",
-      "Compact salted share tokens (c_...) encoding target word and varint guess limit with XOR masking, checksum validation, and base64url encoding",
-      "Share and join via copyable /game/<token> links, native Web Share API, downloadable QR PNGs (qrcode.react), and camera or image-upload QR scanning (jsQR)",
-      "Full physical and on-screen keyboard controls (arrow navigation, Space placeholder spots, Delete/Backspace) plus emoji result grid sharing",
-      "Persistent light and dark mode (localStorage with system fallback and flash-free inline initialization)",
-      "Accessible, agent-ready controls and dialogs built with @ui-sdk/react and @ui-sdk/core and tested with Vitest"
-    ],
-    "architecture": "Built with Next.js 16 App Router and React 19 with zero backend database or API calls. All puzzle logic lives in lib/clientWordle.js: /words.txt is fetched once and indexed in memory into a Set (O(1) validation) and a Map grouped by word length (random selection). Share tokens (c_...) encode the version byte, 2-byte random salt, word length, XOR-masked letters, unsigned varint guess limit (0 for unlimited), and an 8-bit checksum in base64url; /game/[gameId] decodes and validates tokens server-side and redirects tampered or invalid IDs to /. Guesses are scored with a two-pass G/Y/N algorithm to handle duplicate letters accurately.",
-    "challenges": [
-      "Designing compact, URL-safe, tamper-evident share tokens supporting variable word lengths (3–7) and unbounded/unlimited guess counts without a database.",
-      "Implementing duplicate-letter-accurate two-pass guess evaluation while allowing custom non-dictionary words to win on an exact match.",
-      "Ensuring keyboard accessibility, blank placeholder editing, and camera/image QR decoding remain smooth across desktop and mobile browsers."
-    ],
-    "lessons": [
-      "Salted obfuscation with checksums prevents casual URL spoilers and catches tampering without server state—though it is intentionally documented as non-cryptographic obfuscation rather than secret encryption.",
-      "Bundling and indexing static assets client-side enables instant zero-latency puzzle validation and eliminates hosting/database overhead."
-    ],
-    "relatedProjects": [
-      "shimana",
-      "error-detection-calculator",
-      "cgpa-buddy"
-    ]
-  },
-  {
-    "slug": "icbc-conference-management-system",
-    "title": "ICBC 2025 Conference Management System",
-    "tagline": "Centralized submission, reviewer workflow, and conference portal for ICBC 2025 RMSTU.",
-    "description": "I worked as Full-Stack Developer, DBA, and Security Analyst in a team project to build the official conference management system for ICBC 2025 at RMSTU.",
-    "longDescription": "Developed for the International Conference on Blockchain and Computing (ICBC 2025) hosted by RMSTU. Handled research paper submission pipelines, double-blind review workflows, reviewer evaluation assignments, automated author notifications, secure credential management, and reliable database transactions.",
-    "category": "university",
-    "categoryLabel": "Academic Conference Portal",
-    "year": 2025,
-    "status": "Completed",
-    "featured": true,
-    "displayOrder": 2,
-    "technologies": [
-      "Next.js",
-      "React.js",
-      "Node.js",
-      "MongoDB",
-      "Tailwind CSS",
-      "REST APIs"
-    ],
-    "demo": "https://icbc.rmstu-conf.ac.bd",
-    "image": "/images/icbc-conference-management-system.webp",
-    "problem": "Academic conferences need an organized portal to manage research paper submissions, author anonymization for double-blind reviews, and reliable database transactions without data loss.",
-    "features": [
-      "Research paper submission workflow with document attachments",
-      "Double-blind review workflow with reviewer assignment and evaluation dashboard",
-      "Automated author notification pipeline and submission status tracking",
-      "Reliable MongoDB database transactions and REST APIs for paper statuses",
-      "HTTPS endpoint security and secure credential handling",
-      "Conference announcements, guidelines, and schedule display"
-    ],
-    "challenges": [
-      "Managing concurrent paper submissions and multi-stage review assignments without transaction collisions.",
-      "Securing submission endpoints and referee feedback."
-    ],
-    "lessons": [
-      "Academic conference workflows benefit greatly from explicit state machine modeling for paper acceptance cycles."
-    ],
-    "relatedProjects": [
-      "rmstu-notice-hub-reimagined",
-      "question-vault-rmstu"
-    ]
-  },
-  {
     "slug": "zero-label-microscopy-thesis",
     "title": "Zero-Label Microscopy Anomaly Detection",
     "tagline": "Beyond Pixel Reconstruction: Benchmarking CAE-IF, SQAFormer & DINOv2 for cell anomaly detection.",
     "description": "My undergraduate thesis tests seven zero-label anomaly detection models on 5,239 unlabelled phase-contrast cell microscopy frames from the LIVECell corpus across five optical degradations, fixing pixel-MSE blur sign inversion with CAE-IF and introducing SQAFormer (0.9342 average AUROC).",
-    "longDescription": "Automated quality control in live-cell microscopy often relies on pixel-reconstruction autoencoders. In this thesis, I tested seven zero-label anomaly detection models on 5,239 LIVECell microscopy frames across five optical degradations. Found that the pixel-MSE autoencoder suffers from sign inversion on blur (AUROC = 0.0151) and fixed this issue using CAE-IF (AUROC = 0.8967). Built SQAFormer, a frozen DINOv2 multi-scale coreset framework that reaches 0.9342 average AUROC (DeLong p < 0.001) while producing interpretable spatial anomaly heatmaps.",
     "category": "computer-vision",
     "categoryLabel": "Computer Vision / AI Research",
     "year": 2026,
     "status": "Undergraduate Thesis",
     "featured": true,
     "displayOrder": 1,
+    "image": "/images/zero-label-microscopy-thesis.webp",
+    "github": "https://github.com/maopu2001/zero-label-microscopy-thesis",
     "technologies": [
       "PyTorch 2.2",
       "Python 3.12",
@@ -176,8 +21,6 @@
       "OpenCV",
       "LIVECell Dataset"
     ],
-    "github": "https://github.com/maopu2001/zero-label-microscopy-thesis",
-    "image": "/images/zero-label-microscopy-thesis.webp",
     "problem": "Pixel-reconstruction autoencoders fail on microscopy anomaly detection when corrupted images yield lower reconstruction error than sharp, high-contrast healthy cell membranes.",
     "features": [
       "Benchmarking 7 zero-label anomaly detection models across 5,239 LIVECell frames and 5 optical degradations",
@@ -195,22 +38,162 @@
       "Pixel MSE reconstruction error is an unreliable metric for biological visual anomaly detection.",
       "Self-supervised vision foundation models capture structure far better than task-specific trained autoencoders."
     ],
+    "relatedProjects": ["cgpa-buddy"]
+  },
+  {
+    "slug": "icbc-conference-management-system",
+    "title": "ICBC 2025 Conference Management System",
+    "tagline": "Centralized submission, reviewer workflow, and conference portal for ICBC 2025 RMSTU.",
+    "description": "I worked as Full-Stack Developer, DBA, and Security Analyst in a team project to build the official conference management system for ICBC 2025 at RMSTU.",
+    "category": "university",
+    "categoryLabel": "Academic Conference Portal",
+    "year": 2025,
+    "status": "Completed",
+    "featured": true,
+    "displayOrder": 2,
+    "image": "/images/icbc-conference-management-system.webp",
+    "demo": "https://icbc.rmstu-conf.ac.bd",
+    "technologies": [
+      "Next.js",
+      "React.js",
+      "Node.js",
+      "MongoDB",
+      "Tailwind CSS",
+      "REST APIs"
+    ],
+    "problem": "Academic conferences need an organized portal to manage research paper submissions, author anonymization for double-blind reviews, and reliable database transactions without data loss.",
+    "features": [
+      "Research paper submission workflow with document attachments",
+      "Double-blind review workflow with reviewer assignment and evaluation dashboard",
+      "Automated author notification pipeline and submission status tracking",
+      "Reliable MongoDB database transactions and REST APIs for paper statuses",
+      "HTTPS endpoint security and secure credential handling",
+      "Conference announcements, guidelines, and schedule display"
+    ],
+    "challenges": [
+      "Managing concurrent paper submissions and multi-stage review assignments without transaction collisions.",
+      "Securing submission endpoints and referee feedback."
+    ],
+    "lessons": [
+      "Academic conference workflows benefit greatly from explicit state machine modeling for paper acceptance cycles."
+    ],
+    "relatedProjects": ["rmstu-notice-hub-reimagined", "question-vault-rmstu"]
+  },
+  {
+    "slug": "shimana",
+    "title": "Shimana (সীমানা)",
+    "tagline": "Offline-first geographic guessing game and atlas with proximity feedback.",
+    "description": "Map-guessing game and atlas covering 64 Bangladesh districts and 195 world countries via distance, bearing, and neighbor clues.",
+    "category": "games",
+    "categoryLabel": "Interactive Map Game",
+    "year": 2026,
+    "status": "Active Production",
+    "featured": true,
+    "displayOrder": 3,
+    "image": "/images/shimana.webp",
+    "demo": "https://shimana.maopu.com.bd",
+    "github": "https://github.com/maopu2001/map-learning-game",
+    "technologies": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Zustand",
+      "react-simple-maps",
+      "d3-geo",
+      "d3-zoom",
+      "TopoJSON",
+      "PWA Service Worker",
+      "Radix UI",
+      "Lucide React",
+      "IndexedDB"
+    ],
+    "problem": "Rote geography drills fail to build spatial intuition, and existing games lack Bangladesh district depth or offline support.",
+    "features": [
+      "Dual arenas: 64 Bangladesh districts (8 divisions) and 195 countries",
+      "Spherical geodesy: Haversine distance, forward bearing, 8-point compass",
+      "Daily mystery (deterministic PRNG) plus unlimited Detective mode",
+      "Three difficulty tiers (8 / 6 / 5 guesses) with regional hints",
+      "Interactive TopoJSON map explorer (d3-geo, d3-zoom) with dossiers",
+      "Full English/Bengali (বাংলা) UI and offline PWA via IndexedDB"
+    ],
+    "architecture": "Next.js 16 + React 19 client app rendering TopoJSON via react-simple-maps, d3-geo, and d3-zoom. Haversine math and deterministic daily hashing run locally; state persists with Zustand and IndexedDB.",
+    "challenges": [
+      "Smooth mobile pinch-zoom across dense multi-polygon TopoJSON boundaries.",
+      "Accurate bearings across the International Date Line and island nations.",
+      "Caching high-resolution boundaries offline in the service worker."
+    ],
+    "lessons": [
+      "Client-side geodesy and TopoJSON deliver spatial learning with zero backend cost.",
+      "Seeded hashing synchronizes daily puzzles without a database."
+    ],
     "relatedProjects": [
-      "cgpa-buddy"
+      "spele",
+      "exam-ques-gen",
+      "voltcalc",
+      "pwa-offline-news-app"
     ]
+  },
+  {
+    "slug": "spele",
+    "title": "Spele",
+    "tagline": "Client-side 3–7 letter word puzzle with custom limits and QR/link sharing.",
+    "description": "Zero-backend Wordle-style puzzle with 3–7 letter modes, custom or unlimited guesses, and QR/token challenge sharing.",
+    "category": "games",
+    "categoryLabel": "Interactive Word Game",
+    "year": 2026,
+    "status": "Active Production",
+    "featured": true,
+    "displayOrder": 4,
+    "image": "/images/spele.webp",
+    "demo": "https://spele.maopu.com.bd/",
+    "github": "https://github.com/maopu2001/Wordle_fullStack",
+    "technologies": [
+      "Next.js 16",
+      "React 19",
+      "JavaScript",
+      "Tailwind CSS v4",
+      "@ui-sdk/react",
+      "qrcode.react",
+      "jsQR",
+      "@ui-sdk/core",
+      "Sonner",
+      "Lucide React",
+      "Vitest"
+    ],
+    "problem": "Standard word-puzzle clones lock players to 5 letters, 6 tries, or server-hosted databases for custom challenges.",
+    "features": [
+      "3–7 letter puzzles from a bundled 24,734-word dictionary",
+      "4–8 guess presets, custom finite limits, or unlimited tries",
+      "Custom target words (including non-dictionary exact matches)",
+      "Salted XOR/checksum share tokens (c_...) encoding word and guess limit",
+      "Share/join via /game/<token>, Web Share, QR PNGs, or camera/image scan (jsQR)",
+      "Keyboard navigation, emoji result grids, dark mode, @ui-sdk dialogs"
+    ],
+    "architecture": "Zero-database Next.js 16 app. lib/clientWordle.js indexes /words.txt into a Set and length-grouped Map, scores guesses with a two-pass G/Y/N check, and encodes salted XOR + base64url tokens validated server-side.",
+    "challenges": [
+      "Compact, tamper-evident share tokens for variable lengths and unlimited tries.",
+      "Duplicate-letter scoring that still accepts non-dictionary custom targets."
+    ],
+    "lessons": [
+      "Salted obfuscation with checksums blocks casual spoilers without server state.",
+      "Static dictionary indexing removes latency and database hosting."
+    ],
+    "relatedProjects": ["shimana", "error-detection-calculator", "cgpa-buddy"]
   },
   {
     "slug": "teach-easy",
     "title": "Teach Easy",
     "tagline": "E-commerce and educational management platform.",
     "description": "Applied full-stack engineering project where I designed role-based access control, relational MongoDB schemas, query optimizations, and authentication pipelines for an educational and e-commerce platform.",
-    "longDescription": "Teach Easy is a production educational and e-commerce platform. As System Architect and Full-Stack Developer, I designed the relational MongoDB schemas, query optimizations, role-based access control (RBAC), and authentication pipelines, while conducting security audits and vulnerability protection.",
     "category": "web",
     "categoryLabel": "Applied Web Platform",
     "year": 2026,
     "status": "Completed",
-    "featured": true,
-    "displayOrder": 3,
+    "featured": false,
+    "displayOrder": 5,
+    "image": "/images/teach-easy.webp",
+    "demo": "https://teacheasy.com.bd",
     "technologies": [
       "Next.js",
       "React.js",
@@ -219,8 +202,6 @@
       "Tailwind CSS",
       "Role-Based Access Control (RBAC)"
     ],
-    "demo": "https://teacheasy.com.bd",
-    "image": "/images/teach-easy.webp",
     "problem": "Educational platforms require scalable data schemas, distinct permission tiers for instructors and students, and robust transactional security against injection attacks.",
     "features": [
       "Scalable database schemas and query indexing in MongoDB",
@@ -241,14 +222,16 @@
     "slug": "cgpa-buddy",
     "title": "CGPA Buddy",
     "tagline": "GPA/CGPA calculator tailored for university department credit structures.",
-    "description": "I built CGPA Buddy as a side project to make semester-wise CGPA calculation easier for RMSTU students, eliminating manual course entry with pre-configured department course structures.",
-    "longDescription": "I built CGPA Buddy to solve a practical issue for students at RMSTU: calculating semester GPA accurately when course credits and grading rules differ across departments. Instead of forcing users to re-type course names and credit weights every semester, it provides department presets alongside a custom structure builder and quick cumulative calculator.",
+    "description": "Semester-wise CGPA calculator for RMSTU students with pre-configured department course structures, eliminating manual course entry.",
     "category": "web",
     "categoryLabel": "Web Application / Utility",
     "year": 2026,
     "status": "Active Production",
-    "featured": true,
+    "featured": false,
     "displayOrder": 6,
+    "image": "/images/cgpa-buddy.webp",
+    "demo": "https://cgpa-buddy.maopu.com.bd",
+    "github": "https://github.com/maopu2001/cgpa_buddy",
     "technologies": [
       "Next.js 16",
       "React 19",
@@ -258,9 +241,6 @@
       "@react-pdf/renderer",
       "Zod"
     ],
-    "github": "https://github.com/maopu2001/cgpa_buddy",
-    "demo": "https://cgpa-buddy.maopu.com.bd",
-    "image": "/images/cgpa-buddy.webp",
     "problem": "Students at RMSTU had no single tool configured for department-specific credit structures and theory/lab splits, requiring repetitive manual entry on generic calculator websites.",
     "features": [
       "RMSTU department presets with pre-filled semester course lists and credit weights",
@@ -291,14 +271,16 @@
     "slug": "question-vault-rmstu",
     "title": "Question Vault RMSTU",
     "tagline": "Digital archive for searching and organizing university exam question papers.",
-    "description": "I developed Question Vault as a side project to centralize historical mid-term and final exam question papers for RMSTU students, categorized by faculty, department, and course.",
-    "longDescription": "Question Vault replaces informal chat groups and lost physical question copies with a structured digital archive. It organizes exam papers across faculties, departments, degrees, and courses, featuring search, paper bundling, and role-based access for student uploads and admin approvals.",
+    "description": "Centralized archive of RMSTU mid-term and final exam question papers, indexed by faculty, department, and course.",
     "category": "university",
     "categoryLabel": "University Archive / Web App",
     "year": 2024,
     "status": "Production",
-    "featured": true,
+    "featured": false,
     "displayOrder": 7,
+    "image": "/images/question-vault-rmstu.webp",
+    "demo": "https://question-vault-rmstu.vercel.app/",
+    "github": "https://github.com/maopu2001/Question-Vault-Rmstu",
     "technologies": [
       "Next.js",
       "MongoDB",
@@ -307,9 +289,6 @@
       "ImageBB API",
       "Nodemailer"
     ],
-    "github": "https://github.com/maopu2001/Question-Vault-Rmstu",
-    "demo": "https://question-vault-rmstu.vercel.app/",
-    "image": "/images/question-vault-rmstu.webp",
     "problem": "Students lacked a centralized repository for past examination papers, making exam revision dependent on scattered physical notes or senior students.",
     "features": [
       "Role-based authorization (Super Admin, Admin, Student)",
@@ -339,13 +318,15 @@
     "title": "RMSTU Transport Management System",
     "tagline": "Real-time bus tracking, route schedules, and trip requisitions.",
     "description": "I built this transport management system to provide real-time bus location tracking, driver trip logs, and administrative vehicle management for RMSTU campus transit.",
-    "longDescription": "Designed for students, drivers, and transport officers at RMSTU. Drivers stream live GPS coordinates during active trips, students view live bus positions on a map, and admins handle vehicle schedules and special trip requisitions.",
     "category": "software",
     "categoryLabel": "Full-Stack Web Application",
     "year": 2025,
     "status": "Completed",
     "featured": false,
     "displayOrder": 8,
+    "image": "/images/rmstu-bus-management-system.webp",
+    "demo": "https://rmstu-tms.vercel.app/",
+    "github": "https://github.com/maopu2001/rmstu-transport-management-system",
     "technologies": [
       "Next.js",
       "MongoDB",
@@ -354,9 +335,6 @@
       "Tailwind CSS",
       "Leaflet"
     ],
-    "github": "https://github.com/maopu2001/rmstu-transport-management-system",
-    "demo": "https://rmstu-tms.vercel.app/",
-    "image": "/images/rmstu-bus-management-system.webp",
     "problem": "Students frequently missed campus buses along hilly mountain routes in Rangamati due to unpredictable delays and zero schedule visibility.",
     "features": [
       "Live GPS tracking broadcasted from driver mobile browsers",
@@ -375,23 +353,22 @@
       "Real-time tracking systems require polling fallbacks for weak network conditions.",
       "Database queries must enforce authorization checks independently of UI views."
     ],
-    "relatedProjects": [
-      "question-vault-rmstu",
-      "pwa-offline-news-app"
-    ]
+    "relatedProjects": ["question-vault-rmstu", "pwa-offline-news-app"]
   },
   {
     "slug": "exam-ques-gen",
     "title": "Exam Studio",
-    "tagline": "Automated Bengali XeLaTeX examination studio in pure client-side WebAssembly.",
-    "description": "I built Exam Studio as an educational side project to enable educators and academic institutions to generate official Bangladeshi NCTB-standard examination papers with Bengali typography, mathematical equations, dynamic option grids, and 2x1 booklet imposition directly in the browser.",
-    "longDescription": "Exam Studio is a high-performance, client-side examination typesetting studio that compiles Bengali LaTeX documents without requiring local TeX Live installations or remote servers. It executes XeLaTeX directly in the browser via WebAssembly (texlyre-busytex), handling complex Bengali font shaping (Kalpurush.ttf via fontspec and polyglossia), multi-column layouts, automated NCTB-standard formatting (Creative Questions, dynamic 1x4/2x2/4x1 MCQ grids, Short Questions, solutions), and automated 2x1 landscape booklet imposition via pdf-lib.",
+    "tagline": "Client-side Bengali XeLaTeX exam typesetting studio in WebAssembly.",
+    "description": "Browser-based studio generating NCTB-standard Bengali exam papers, math equations, MCQ grids, and 2×1 booklets via WASM XeLaTeX.",
     "category": "software",
     "categoryLabel": "Educational Tool / WASM Studio",
     "year": 2026,
     "status": "Active Production",
     "featured": false,
     "displayOrder": 9,
+    "image": "/images/exam-ques-gen.webp",
+    "demo": "https://examstudio.maopu.com.bd/",
+    "github": "https://github.com/maopu2001/exam-ques-gen",
     "technologies": [
       "Next.js 16",
       "React 19",
@@ -405,48 +382,41 @@
       "IndexedDB",
       "Zod"
     ],
-    "github": "https://github.com/maopu2001/exam-ques-gen",
-    "demo": "https://examstudio.maopu.com.bd/",
-    "image": "/images/exam-ques-gen.webp",
-    "problem": "NCTB-standard exam papers with complex Bengali typography, formulas, and 2×1 booklet imposition often require bulky TeX Live installations or costly, privacy-sensitive backend compilation.",
+    "problem": "NCTB-standard Bengali exam papers with formulas and 2×1 booklet imposition typically need heavy TeX Live installs or paid server compilation.",
     "features": [
-      "100% client-side XeLaTeX compilation in WebAssembly using texlyre-busytex with zero server latency or hosting costs",
-      "Bengali OpenType font shaping with Kalpurush.ttf via fontspec and polyglossia packages",
-      "Automated NCTB-standard paper formatting for Creative Questions (CQ), Short Questions (SQ), and 2-column MCQs with dynamic option grid layouts",
-      "Automated 2x1 landscape booklet imposition ({pLast, pFirst, pSecond, pThird}) and document merging via pdf-lib",
-      "Dual Web Worker architecture offloading asset downloading and multi-pass WASM compilation from the UI thread",
-      "30-day instant persistent caching in IndexedDB with background verification and pre-warming",
-      "Monaco JSON editor with Zod schema validation, Bengali math symbol quick-input bar, and mobile clipboard integration",
-      "High-DPR HTML5 PDF canvas viewer with dynamic fit-to-width and IntersectionObserver scroll tracking"
+      "In-browser XeLaTeX compilation via texlyre-busytex (zero server cost)",
+      "Bengali font shaping with Kalpurush.ttf (fontspec, polyglossia)",
+      "Automated CQ, SQ, and 2-column MCQ grids (1×4, 2×2, 4×1)",
+      "2×1 landscape booklet imposition and PDF merging via pdf-lib",
+      "Dual Web Workers with 30-day IndexedDB compiler caching",
+      "Monaco JSON editor (Zod-validated) and DPR-aware PDF canvas viewer"
     ],
-    "architecture": "Dual Web Worker pipeline: Worker 1 handles streamed asset downloading and IndexedDB unpacking; Worker 2 executes multi-pass WebAssembly XeLaTeX compilation. Generated A5 CQ/SQ pages are reordered into 2x1 printable A4 booklet signatures via in-memory pdf-lib manipulation, merged with MCQ sections, and rendered through a native HTML5 DPR canvas viewer.",
+    "architecture": "Two Web Workers separate streamed asset caching (IndexedDB) from multi-pass WASM XeLaTeX compilation. pdf-lib reorders A5 pages into 2×1 A4 booklet signatures before canvas rendering.",
     "challenges": [
-      "Compiling complex Bengali font shaping (fontspec/polyglossia) inside memory-constrained browser WebAssembly runtimes without crashing mobile tabs.",
-      "Designing automated 2x1 booklet imposition algorithms that correctly calculate page signatures and offsets for double-sided folding.",
-      "Managing a 78MB compiler bundle efficiently using IndexedDB chunked caching and persistent storage locks."
+      "Running Bengali font shaping inside memory-capped mobile WASM tabs.",
+      "Computing double-sided 2×1 booklet page signatures accurately.",
+      "Chunked caching of a 78 MB compiler bundle in IndexedDB."
     ],
     "lessons": [
-      "Heavy computational workloads like LaTeX typesetting can run entirely on client machines with WebAssembly and Web Workers, eliminating server scaling costs.",
-      "Decoupling font shaping and asset management into dedicated worker threads keeps the editor UI responsive at 60 FPS."
+      "WASM + Web Workers move heavy typesetting fully client-side.",
+      "Offloading asset and compile work keeps the editor responsive at 60 FPS."
     ],
-    "relatedProjects": [
-      "question-vault-rmstu",
-      "cgpa-buddy",
-      "shimana"
-    ]
+    "relatedProjects": ["question-vault-rmstu", "cgpa-buddy", "shimana"]
   },
   {
     "slug": "voltcalc",
     "title": "VoltCalc",
-    "tagline": "Bangladesh electricity bill calculator and household load auditor under BERC LT-A tariff.",
-    "description": "I built VoltCalc to calculate, simulate, and analyze residential electricity bills under official BERC LT-A stepped tariffs, including reverse prepaid estimation and appliance duty-cycle auditing.",
-    "longDescription": "VoltCalc is a high-precision, client-side web application designed for Bangladeshi consumers across DPDC, DESCO, BPDB, NESCO, WZPDCL, and BREB meters. It implements official Bangladesh Energy Regulatory Commission (BERC) LT-A domestic stepped tariff slabs (including Life Line 0–50 kWh, stepped rates up to >600 kWh, ৳42/kW demand charges, 0.5% timely payment rebates, and 5.0% statutory VAT). Features forward bill calculation, reverse prepaid meter simulation (Taka to units), and an appliance-level household load auditor with compressor duty-cycle modeling, phantom load tracking, diversity-factored sanctioned load estimation, and what-if scenario forecasting.",
+    "tagline": "Bangladesh BERC LT-A electricity bill calculator and load auditor.",
+    "description": "Client-side calculator implementing BERC LT-A stepped tariffs, reverse prepaid recharge estimation, and appliance duty-cycle auditing.",
     "category": "web",
     "categoryLabel": "Web Application / Utility",
     "year": 2026,
     "status": "Active Production",
     "featured": false,
     "displayOrder": 10,
+    "image": "/images/voltcalc.webp",
+    "demo": "https://voltcalc.maopu.com.bd",
+    "github": "https://github.com/maopu2001/electricity-bill-calculator",
     "technologies": [
       "Next.js 16",
       "React 19",
@@ -457,27 +427,21 @@
       "Lucide React",
       "useSyncExternalStore"
     ],
-    "github": "https://github.com/maopu2001/electricity-bill-calculator",
-    "demo": "https://voltcalc.maopu.com.bd",
-    "image": "/images/voltcalc.webp",
-    "problem": "Bangladeshi consumers struggle to predict stepped-tier electricity bills, decode complex statutory adjustments (demand charge, 0.5% rebate, 5% VAT), reverse-engineer prepaid meter recharges, or audit household appliance power consumption.",
+    "problem": "Predicting stepped-tier electricity bills, statutory charges, prepaid recharges, and appliance consumption under BERC LT-A rules is error-prone.",
     "features": [
-      "Official BERC LT-A domestic tariff matrix with Life Line (0–50 units) and progressive tiers up to >600 units",
-      "Statutory charge calculations: ৳42.00/kW demand charge, 0.5% rebate, and 5.0% post-rebate VAT",
-      "Reverse prepaid calculator inverting VAT, rebate, and fixed charges to compute exact kWh units from Taka recharge",
-      "Household appliance load auditor with Bangladeshi wattage defaults, compressor duty cycles, and vampire standby tracking",
-      "Sanctioned demand load estimator applying ~65% diversity factor on connected peak load",
-      "Interactive what-if simulator testing runtime adjustments and visualizing instant monthly kWh/Taka savings",
-      "100% client-side zero-latency architecture with persistent state synchronization using useSyncExternalStore and localStorage"
+      "BERC LT-A stepped slabs (0–50 Life Line through >600 kWh) across BD utilities",
+      "৳42/kW demand charge, 0.5% rebate, and 5% post-rebate VAT",
+      "Reverse prepaid mode converting Taka recharge back to exact kWh",
+      "Appliance load auditor with duty cycles, standby load, and ~65% diversity factor",
+      "What-if runtime simulator with instant monthly kWh/Taka deltas"
     ],
-    "architecture": "Built with Next.js 16 App Router and React 19. Forward and reverse tariff calculation algorithms run entirely client-side with zero external latency. State management synchronizes form inputs, custom appliance configurations, and pre-built household templates across tabs using useSyncExternalStore and localStorage.",
+    "architecture": "Zero-backend Next.js 16 app. Pure TypeScript engines run forward, inverted-slab, and load math locally; inputs persist via useSyncExternalStore and localStorage.",
     "challenges": [
-      "Designing exact inverted math engine to reverse-engineer progressive stepped tariff slabs from gross recharge amounts including VAT and rebate deductions.",
-      "Accurately modeling non-linear appliance duty cycles (compressor/thermostat cycling) and standby vampire power."
+      "Inverting progressive stepped slabs from gross recharge including VAT and rebate.",
+      "Modeling non-linear compressor duty cycles and standby loads."
     ],
     "lessons": [
-      "Client-side pure mathematical models provide instant feedback with zero server costs and total user data privacy.",
-      "Decoupling calculation engines from UI components enables seamless forward, reverse, and appliance load synchronization."
+      "Decoupled math engines sync forward, reverse, and auditor views cleanly."
     ],
     "relatedProjects": [
       "cgpa-buddy",
@@ -491,13 +455,15 @@
     "title": "RMSTU Notice Hub Reimagined",
     "tagline": "Server-rendered portal for official university announcements.",
     "description": "I built RMSTU Notice Hub to provide a fast, searchable portal for university announcements with category filters and inline PDF viewing.",
-    "longDescription": "Official university notices were previously posted across scattered web pages as raw PDF links. I built Notice Hub using TanStack Start to scrape, structure, and render announcements into a clean, searchable interface.",
     "category": "web",
     "categoryLabel": "Web Application / Portal",
     "year": 2026,
     "status": "Completed",
     "featured": false,
     "displayOrder": 11,
+    "image": "/images/rmstu-notice-hub-reimagined.webp",
+    "demo": "https://rmstu-notice-hub.maopu.com.bd/",
+    "github": "https://github.com/maopu2001/rmstu_notice_hub_reimagined",
     "technologies": [
       "React 19",
       "TanStack Start",
@@ -507,9 +473,6 @@
       "Tailwind CSS v4",
       "react-pdf"
     ],
-    "github": "https://github.com/maopu2001/rmstu_notice_hub_reimagined",
-    "demo": "https://rmstu-notice-hub.maopu.com.bd/",
-    "image": "/images/rmstu-notice-hub-reimagined.webp",
     "problem": "University notice pages loaded slowly on mobile networks, lacked search capabilities, and required opening external PDF downloads for simple updates.",
     "features": [
       "Server-side scraping and HTML parsing using Cheerio",
@@ -526,23 +489,22 @@
     "lessons": [
       "Server-side scraping and caching significantly improve access to unstructured public data."
     ],
-    "relatedProjects": [
-      "cgpa-buddy",
-      "cse-department-tour-2026"
-    ]
+    "relatedProjects": ["cgpa-buddy", "cse-department-tour-2026"]
   },
   {
     "slug": "cse-department-tour-2026",
     "title": "RMSTU CSE Department Tour 2026",
     "tagline": "Bilingual web portal for tour registration and payment details.",
     "description": "I built this web application for the Sundarban tour organized by the CSE Department at RMSTU, featuring bilingual content, schedules, and payment info.",
-    "longDescription": "Coordinating the department tour required sharing schedules, guidelines, and bKash/Bank payment details. I built a dedicated bilingual web app so students and faculty could access all information and register easily.",
     "category": "university",
     "categoryLabel": "University Portal / Event App",
     "year": 2026,
     "status": "Completed",
     "featured": false,
     "displayOrder": 12,
+    "image": "/images/cse-department-tour-2026.webp",
+    "demo": "https://sundarban-tour-2026.vercel.app/",
+    "github": "https://github.com/maopu2001/CSE_Department_Tour_2026",
     "technologies": [
       "Next.js 16",
       "TypeScript",
@@ -551,9 +513,6 @@
       "Lucide React",
       "next-themes"
     ],
-    "github": "https://github.com/maopu2001/CSE_Department_Tour_2026",
-    "demo": "https://sundarban-tour-2026.vercel.app/",
-    "image": "/images/cse-department-tour-2026.webp",
     "problem": "Tour information was lost in messaging groups, leading to repetitive questions regarding budget breakdowns, bank numbers, and registration links.",
     "features": [
       "Bilingual English and Bengali content toggle",
@@ -569,22 +528,22 @@
     "lessons": [
       "A simple dedicated event page eliminates repetitive coordination questions in student groups."
     ],
-    "relatedProjects": [
-      "rmstu-notice-hub-reimagined"
-    ]
+    "relatedProjects": ["rmstu-notice-hub-reimagined"]
   },
   {
     "slug": "pwa-offline-news-app",
     "title": "Offline-First News PWA",
     "tagline": "Progressive web application with service-worker article caching.",
     "description": "I built an offline-first news reader PWA for Web Engineering Lab (CSE-3106) to allow reading articles without an active internet connection.",
-    "longDescription": "Built using custom service workers and IndexedDB. Articles fetched online are cached locally so users can continue reading during network disconnections.",
     "category": "web",
     "categoryLabel": "Offline PWA / Web Application",
     "year": 2025,
     "status": "Completed",
     "featured": false,
     "displayOrder": 13,
+    "image": "/images/pwa-offline-news-app.webp",
+    "demo": "https://pwa-offline-news.vercel.app",
+    "github": "https://github.com/maopu2001/pwa-offline-news-app",
     "technologies": [
       "Next.js 15",
       "TypeScript",
@@ -592,9 +551,6 @@
       "IndexedDB",
       "Tailwind CSS"
     ],
-    "github": "https://github.com/maopu2001/pwa-offline-news-app",
-    "demo": "https://pwa-offline-news.vercel.app",
-    "image": "/images/pwa-offline-news-app.webp",
     "problem": "Mobile web readers stop functioning completely in areas with weak cellular coverage.",
     "features": [
       "Automatic background caching of fetched news stories",
@@ -607,9 +563,7 @@
     "lessons": [
       "Offline applications require clear visual indicators so users know content is cached."
     ],
-    "relatedProjects": [
-      "shimana"
-    ]
+    "relatedProjects": ["shimana"]
   },
   {
     "slug": "students-attendance-tracker",
@@ -622,24 +576,16 @@
     "status": "Completed",
     "featured": false,
     "displayOrder": 14,
-    "technologies": [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS"
-    ],
     "github": "https://github.com/maopu2001/StudentsAttendanceTracker",
+    "technologies": ["Next.js", "TypeScript", "Tailwind CSS"],
     "problem": "Calculating exam eligibility percentages manually from paper attendance sheets is slow and error-prone.",
     "features": [
       "Grid-based student attendance register",
       "Automatic attendance percentage calculation",
       "Exportable summary data"
     ],
-    "challenges": [
-      "Optimizing data grid inputs for rapid keyboard entry."
-    ],
-    "lessons": [
-      "Keyboard shortcuts significantly improve data entry tools."
-    ]
+    "challenges": ["Optimizing data grid inputs for rapid keyboard entry."],
+    "lessons": ["Keyboard shortcuts significantly improve data entry tools."]
   },
   {
     "slug": "error-detection-calculator",
@@ -652,14 +598,10 @@
     "status": "Completed",
     "featured": false,
     "displayOrder": 15,
-    "technologies": [
-      "React",
-      "TypeScript",
-      "Tailwind CSS"
-    ],
-    "github": "https://github.com/maopu2001/error-detection-calculator",
-    "demo": "https://error-detection-calculator.vercel.app",
     "image": "/images/error-detection-calculator.webp",
+    "demo": "https://error-detection-calculator.vercel.app",
+    "github": "https://github.com/maopu2001/error-detection-calculator",
+    "technologies": ["React", "TypeScript", "Tailwind CSS"],
     "problem": "Understanding binary polynomial division in CRC and parity bit calculations is easier when intermediate steps are visible.",
     "features": [
       "Single and 2D block parity calculator",
@@ -684,22 +626,16 @@
     "status": "Completed",
     "featured": false,
     "displayOrder": 16,
-    "technologies": [
-      "JavaScript",
-      "Web Storage API",
-      "Tailwind CSS"
-    ],
-    "github": "https://github.com/maopu2001/priceBondChecker",
     "demo": "https://price-bond-checker.vercel.app",
+    "github": "https://github.com/maopu2001/priceBondChecker",
+    "technologies": ["JavaScript", "Web Storage API", "Tailwind CSS"],
     "problem": "Checking multi-page prize bond result lists manually line-by-line takes considerable time.",
     "features": [
       "Batch entry of bond series and numbers",
       "Automatic matching against official draw results",
       "Local browser storage persistence"
     ],
-    "challenges": [
-      "Parsing unstructured draw result documents."
-    ],
+    "challenges": ["Parsing unstructured draw result documents."],
     "lessons": [
       "Building simple tools for personal tasks develops solid web fundamentals."
     ]
@@ -715,6 +651,9 @@
     "status": "Completed",
     "featured": false,
     "displayOrder": 17,
+    "image": "/images/library-management-system.webp",
+    "demo": "https://rmstulibrary.vercel.app",
+    "github": "https://github.com/maopu2001/LibraryManagementSystem",
     "technologies": [
       "Node.js",
       "Express",
@@ -723,20 +662,13 @@
       "JWT",
       "HTML/CSS"
     ],
-    "github": "https://github.com/maopu2001/LibraryManagementSystem",
-    "demo": "https://rmstulibrary.vercel.app",
-    "image": "/images/library-management-system.webp",
     "problem": "Paper-based book loan registers resulted in misplaced records and unclear stock availability.",
     "features": [
       "Book and category CRUD management",
       "Student authentication and loan requests",
       "Admin stock control and return date tracking"
     ],
-    "challenges": [
-      "Structuring relational data using Mongoose schemas."
-    ],
-    "lessons": [
-      "Building custom REST backends clarifies HTTP request cycles."
-    ]
+    "challenges": ["Structuring relational data using Mongoose schemas."],
+    "lessons": ["Building custom REST backends clarifies HTTP request cycles."]
   }
 ]

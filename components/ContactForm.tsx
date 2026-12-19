@@ -247,10 +247,10 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6 md:p-8"
+      className="space-y-3.5 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 md:p-6"
     >
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-2">
+      <div className="grid gap-3.5 sm:grid-cols-2">
+        <div className="space-y-1.5">
           <Label
             htmlFor="fullName"
             className="font-mono text-xs font-medium text-foreground"
@@ -280,7 +280,7 @@ export function ContactForm() {
           )}
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <Label
             htmlFor="email"
             className="font-mono text-xs font-medium text-foreground"
@@ -307,8 +307,8 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-2">
+      <div className="grid gap-3.5 sm:grid-cols-2">
+        <div className="space-y-1.5">
           <Label
             htmlFor="phoneNumber"
             className="font-mono text-xs text-muted-foreground"
@@ -333,7 +333,7 @@ export function ContactForm() {
           )}
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <Label
             htmlFor="organization"
             className="font-mono text-xs text-muted-foreground"
@@ -353,7 +353,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <Label
           htmlFor="subject"
           className="font-mono text-xs font-medium text-foreground"
@@ -393,7 +393,7 @@ export function ContactForm() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="space-y-2 overflow-hidden"
+            className="space-y-1.5 overflow-hidden"
           >
             <Label
               htmlFor="customSubject"
@@ -426,7 +426,7 @@ export function ContactForm() {
         )}
       </AnimatePresence>
 
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <Label
           htmlFor="message"
           className="font-mono text-xs font-medium text-foreground"
@@ -436,7 +436,7 @@ export function ContactForm() {
         <Textarea
           id="message"
           className="text-sm"
-          rows={5}
+          rows={3}
           placeholder="Share details about the academic/Lecturer position, research collaboration, or question..."
           value={formData.message}
           onChange={(e) => handleChange("message", e.target.value)}

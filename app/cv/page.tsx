@@ -364,7 +364,14 @@ export default function CVPage() {
               Awards, Certifications &amp; Competitive Programming
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
-              {achievements.map((item, idx) => (
+              {achievements
+                .filter(
+                  (item) =>
+                    !item.title
+                      .toLowerCase()
+                      .includes("undergraduate research thesis"),
+                )
+                .map((item, idx) => (
                 <div
                   key={idx}
                   className="space-y-1.5 rounded-xl border border-border bg-card p-4 shadow-sm"
@@ -394,7 +401,7 @@ export default function CVPage() {
           {/* KEY ENGINEERING PROJECTS */}
           <section className="space-y-4">
             <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-              Research Systems &amp; Selected Side Projects
+              Research Systems &amp; Selected Projects
             </h2>
             <div className="space-y-4">
               {featuredWork.map((proj) => (
@@ -419,7 +426,10 @@ export default function CVPage() {
                     </span>
                   </div>
                   <p className="font-mono text-xs text-accent-strong">
-                    Tech: {proj.technologies.join(", ")}
+                    Tech: {proj.technologies.slice(0, 6).join(", ")}
+                    {proj.technologies.length > 6
+                      ? ` +${proj.technologies.length - 6}`
+                      : ""}
                   </p>
                   <p className="text-xs leading-relaxed text-muted-foreground">
                     {proj.description}

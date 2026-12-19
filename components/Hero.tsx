@@ -27,10 +27,6 @@ export function Hero() {
             <span className="font-semibold text-accent-strong">
               B.Sc. (Engg.) in CSE
             </span>
-            <span className="text-faint hidden md:inline">|</span>
-            <span className="hidden md:inline truncate">
-              Aspiring University Lecturer
-            </span>
           </div>
         </StaggerItem>
 

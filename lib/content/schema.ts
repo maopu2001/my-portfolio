@@ -16,7 +16,6 @@ export const ProjectSchema = z.object({
   title: z.string().min(1),
   tagline: z.string().min(1),
   description: z.string().min(1),
-  longDescription: z.string().optional(),
   category: ProjectCategorySchema,
   categoryLabel: z.string().min(1),
   year: z.number().int(),

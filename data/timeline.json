@@ -2,8 +2,8 @@
   {
     "year": 2026,
     "title": "B.Sc. Graduation (Rank 1st), IEEE Publication, Thesis & ITEE",
-    "headline": "IEEE PECCII publication, ITEE FE Level-2 passer, SQAFormer thesis & educational side projects",
-    "description": "Completed B.Sc. (Engg.) in CSE (CGPA 3.96, Rank 1st). Published peer-reviewed research on MCDM sustainable energy in IEEE PECCII 2026. Passed ITEE FE (Level-2) certification under IPA Japan. Completed undergraduate thesis introducing SQAFormer (0.9342 AUROC) and CAE-IF (0.8967 AUROC), and built Exam Studio and Shimana as applied side projects.",
+    "headline": "IEEE PECCII publication, ITEE FE Level-2 passer, SQAFormer thesis & educational tools",
+    "description": "Graduated B.Sc. (Engg.) in CSE (Rank 1st, CGPA 3.96). Published in IEEE PECCII 2026, passed ITEE FE (Level-2), completed the SQAFormer/CAE-IF thesis, and shipped Exam Studio and Shimana.",
     "focus": "IEEE Publication, ITEE FE Passer, SQAFormer / DINOv2, WebAssembly, Next.js 16",
     "projects": [
       {
@@ -65,7 +65,7 @@
     "year": 2025,
     "title": "Real-Time Systems, UGC Scholarship & Contests",
     "headline": "UGC Merit Scholarship, ICPC 2025 finals, IUPCs, and conference systems",
-    "description": "Awarded the UGC Merit Scholarship 2025 for academic excellence (CGPA 3.96, Rank 1st). Competed in ICPC Asia Dhaka Regional Finals 2025 (BUBT) and IIUC CSE Fest IUPC, achieved Top 10 in NUMO 2025, 5th place at CoU CSE Fest, and developed the ICBC 2025 RMSTU Conference System.",
+    "description": "Awarded the UGC Merit Scholarship 2025. Competed in ICPC Asia Dhaka Regional Finals (BUBT) and IIUC IUPC; placed Top 10 in NUMO 2025, 5th at CoU CSE Fest, and built the ICBC 2025 conference portal.",
     "focus": "WebSockets, PWA, Docker, UGC Merit Scholarship, ICPC, ICBC Conference",
     "projects": [
       {
@@ -109,9 +109,9 @@
   },
   {
     "year": 2024,
-    "title": "College Teaching, ICPC Finals & Web Side Projects",
-    "headline": "Higher Mathematics teaching at Rangamati Govt. Mohila College, ICPC regional finals & campus side projects",
-    "description": "Appointed as Guest Lecturer in Higher Mathematics at Rangamati Govt. Mohila College. Competed as a Regional Contestant in ICPC Asia Dhaka Regional Finals 2024 (DIU) and CUET IUPC 2024, while building full-stack university web side projects using Next.js and MongoDB.",
+    "title": "College Teaching, ICPC Finals & Campus Apps",
+    "headline": "Higher Mathematics lecturer at Rangamati Govt. Mohila College, ICPC regional finals & campus tools",
+    "description": "Guest Lecturer in Higher Mathematics at Rangamati Govt. Mohila College. Competed in ICPC Asia Dhaka Finals (DIU) and CUET IUPC, and shipped Next.js/MongoDB campus tools.",
     "focus": "Higher Mathematics Teaching, ICPC, Next.js, MongoDB, JWT Auth",
     "projects": [
       {
@@ -145,9 +145,9 @@
   },
   {
     "year": 2023,
-    "title": "Mathematics Olympiads & Web Side-Project Practice",
-    "headline": "Mathematics Olympiad regional finalist and learning web fundamentals",
-    "description": "Achieved Top 10 Finalist standing in the 14th National Undergraduate Mathematics Olympiad (NUMO 2023) Chattogram Regional Round, while exploring modern web technologies including JavaScript, React, and backend APIs in side practice.",
+    "title": "Mathematics Olympiads & Web Foundations",
+    "headline": "Mathematics Olympiad regional finalist and web fundamentals",
+    "description": "Top 10 Finalist in the 14th NUMO 2023 Chattogram Regional Round while learning JavaScript, React, and REST APIs.",
     "focus": "Mathematics Olympiad, JavaScript, React, REST APIs",
     "projects": [
       {
@@ -165,7 +165,7 @@
     "year": 2022,
     "title": "Computer Science Foundations & Problem Solving",
     "headline": "Building core algorithmic skills and C++ practice",
-    "description": "Started CS undergraduate studies at RMSTU. Solved problem sets on Codeforces, LightOJ, and Beecrowd to build strong algorithm and data structure fundamentals in C++.",
+    "description": "Began CSE studies at RMSTU and practiced algorithms and data structures in C++ across Codeforces, LightOJ, and Beecrowd.",
     "focus": "C++, Data Structures, Algorithms, Problem Solving",
     "projects": [
       {

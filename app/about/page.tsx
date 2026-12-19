@@ -30,7 +30,7 @@ export default function AboutPage() {
       {/* WHO I AM */}
       <Section
         title="About M. Aktaruzzaman Opu"
-        subtitle="B.Sc. (Engg.) in CSE graduate (Rank 1st), Computer Vision researcher, and aspiring university Lecturer building practical tools through side projects."
+        subtitle="CSE graduate (Rank 1st), Computer Vision researcher, and aspiring university Lecturer."
       >
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Main Story Column */}
@@ -48,72 +48,30 @@ export default function AboutPage() {
                 <strong className="text-foreground">
                   Rangamati Science and Technology University (RMSTU)
                 </strong>
-                , graduating with{" "}
-                <strong className="text-accent-strong">
-                  Rank 1st (out of cohort)
-                </strong>{" "}
-                and a{" "}
+                , graduating{" "}
+                <strong className="text-accent-strong">Rank 1st</strong> with a{" "}
                 <strong className="text-accent-strong">3.96 / 4.00 CGPA</strong>
-                , as a recipient of the{" "}
+                . I am a{" "}
                 <strong className="text-foreground">
-                  2025 UGC Merit Scholarship
-                </strong>
-                , and as an{" "}
+                  2025 UGC Merit Scholar
+                </strong>{" "}
+                and{" "}
                 <strong className="text-foreground">
                   ITEE FE (Level-2) Full Passer
                 </strong>
-                . Alongside my undergraduate thesis on zero-label microscopy
-                anomaly detection and peer-reviewed IEEE research, I have prior
-                classroom experience as a guest lecturer in Higher Mathematics.
+                , with peer-reviewed IEEE research, a Computer Vision thesis,
+                and classroom experience teaching Higher Mathematics.
               </p>
               <p>
-                Outside of academia and research, I build web applications,
-                platforms, and interactive games as applied{" "}
-                <strong className="text-foreground">side projects</strong> to
-                keep my practical engineering skills sharp and solve real
-                problems for students, educators, and communities—including{" "}
+                Beyond academia and research, I build practical software and web
+                tools for students, educators, and everyday problems. Explore
+                the full list on the{" "}
                 <Link
-                  href="/projects/icbc-conference-management-system"
+                  href="/projects"
                   className="font-medium text-accent-strong hover:underline"
                 >
-                  ICBC 2025 Conference Portal
+                  Projects page →
                 </Link>
-                ,{" "}
-                <Link
-                  href="/projects/teach-easy"
-                  className="font-medium text-accent-strong hover:underline"
-                >
-                  Teach Easy
-                </Link>
-                ,{" "}
-                <Link
-                  href="/projects/shimana"
-                  className="font-medium text-accent-strong hover:underline"
-                >
-                  Shimana (সীমানা)
-                </Link>
-                ,{" "}
-                <Link
-                  href="/projects/spele"
-                  className="font-medium text-accent-strong hover:underline"
-                >
-                  Spele
-                </Link>
-                ,{" "}
-                <Link
-                  href="/projects/cgpa-buddy"
-                  className="font-medium text-accent-strong hover:underline"
-                >
-                  CGPA Buddy
-                </Link>
-                , and{" "}
-                <Link
-                  href="/projects/question-vault-rmstu"
-                  className="font-medium text-accent-strong hover:underline"
-                >
-                  Question Vault RMSTU
-                </Link>
-                .
               </p>
             </div>
 
@@ -121,18 +79,11 @@ export default function AboutPage() {
               <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
                 Academic Career &amp; Teaching Vision
               </h2>
-              <p className="font-serif text-lg text-accent-strong">
-                “{profile.longTermGoal}”
-              </p>
-              <p>
-                My immediate goal is to serve as a{" "}
-                <strong className="text-foreground">
-                  University Lecturer in Computer Science &amp; Engineering
-                </strong>
-                , helping students build clear mental models and strong
-                mathematical intuition across core CS subjects. Teaching topics
-                such as algorithms, programming, databases, operating systems,
-                and machine learning is where I want to anchor my career.
+              <blockquote className="border-l-2 border-accent pl-4 font-serif text-lg text-foreground">
+                “{profile.statement}”
+              </blockquote>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {profile.longTermGoal}
               </p>
 
               {profile.teachingExperience.map((exp, idx) => (
@@ -159,7 +110,7 @@ export default function AboutPage() {
 
               <div className="pt-1">
                 <p className="mb-2 font-mono text-xs font-semibold text-foreground">
-                  Core Undergraduate Courses Ready to Teach:
+                  Core Undergraduate Courses Interested to Teach:
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {profile.teachingInterests.map((course) => (
@@ -172,65 +123,6 @@ export default function AboutPage() {
                   ))}
                 </div>
               </div>
-            </div>
-
-            <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
-              <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-                Academic &amp; Technical Focus
-              </h2>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2.5">
-                  <span className="font-mono font-bold text-accent-strong">
-                    01.
-                  </span>
-                  <span>
-                    <strong className="text-foreground">
-                      University Teaching &amp; Mentorship:
-                    </strong>{" "}
-                    Explaining foundational CS and mathematical concepts clearly
-                    through classroom instruction, structured problem sheets,
-                    and student mentorship.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="font-mono font-bold text-accent-strong">
-                    02.
-                  </span>
-                  <span>
-                    <strong className="text-foreground">
-                      Computer Vision &amp; ML Research:
-                    </strong>{" "}
-                    Exploring self-supervised learning, vision transformers
-                    (DINOv2, SQAFormer), CAE-IF, zero-label anomaly detection,
-                    and multi-criteria decision systems.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="font-mono font-bold text-accent-strong">
-                    03.
-                  </span>
-                  <span>
-                    <strong className="text-foreground">
-                      Computer Science Foundations:
-                    </strong>{" "}
-                    Algorithms and data structures, distributed and database
-                    systems, operating systems, and network communication.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="font-mono font-bold text-accent-strong">
-                    04.
-                  </span>
-                  <span>
-                    <strong className="text-foreground">
-                      Side Projects &amp; Applied Systems:
-                    </strong>{" "}
-                    Building web and software applications as side projects to
-                    hone practical engineering skills and create helpful tools
-                    for students and educators.
-                  </span>
-                </li>
-              </ul>
             </div>
           </div>
 

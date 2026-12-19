@@ -46,19 +46,12 @@ export default function JourneyPage() {
                   {item.title}
                 </h2>
 
-                <p className="font-serif text-sm text-accent-strong">
-                  “{item.headline}”
-                </p>
-
                 <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
 
                 {/* Associated Projects */}
                 <div className="pt-2">
-                  <h3 className="mb-2 font-mono text-xs font-semibold tracking-wider text-accent-strong uppercase">
-                    Key Work & Projects
-                  </h3>
                   <div className="flex flex-wrap gap-2">
                     {item.projects.map((p) => (
                       <div
@@ -76,9 +69,6 @@ export default function JourneyPage() {
                         ) : (
                           <span>{p.title}</span>
                         )}
-                        <span className="text-[0.68rem] text-faint">
-                          ({p.category})
-                        </span>
                       </div>
                     ))}
                   </div>

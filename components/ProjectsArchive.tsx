@@ -117,11 +117,7 @@ function ProjectArchiveCard({ project }: { project: Project }) {
             </Link>
           </h3>
 
-          <p className="mt-0.5 text-xs font-medium text-accent-strong sm:mt-1">
-            {project.tagline}
-          </p>
-
-          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
             {project.description}
           </p>
         </div>
@@ -129,7 +125,7 @@ function ProjectArchiveCard({ project }: { project: Project }) {
         <div>
           {/* Tech stack */}
           <div className="mt-2 flex flex-wrap gap-1 sm:mt-3 sm:gap-1.5">
-            {project.technologies.map((tech) => (
+            {project.technologies.slice(0, 5).map((tech) => (
               <span
                 key={tech}
                 className="rounded-full border border-border bg-muted px-2.5 py-0.5 font-mono text-[0.65rem] text-foreground sm:text-[0.7rem]"
@@ -137,6 +133,11 @@ function ProjectArchiveCard({ project }: { project: Project }) {
                 {tech}
               </span>
             ))}
+            {project.technologies.length > 5 && (
+              <span className="rounded-full border border-border bg-muted/60 px-2.5 py-0.5 font-mono text-[0.65rem] text-faint sm:text-[0.7rem]">
+                +{project.technologies.length - 5}
+              </span>
+            )}
           </div>
 
           {/* Actions */}
@@ -426,7 +427,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                   id="featured-projects-heading"
                   className="font-serif text-xl font-bold text-foreground sm:text-2xl"
                 >
-                  Featured Research &amp; Side Projects
+                  Featured Projects
                 </h2>
                 <span className="font-mono text-xs font-semibold text-accent-strong">
                   {featuredOnPage.length} highlighted
@@ -450,7 +451,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                   id="other-projects-heading"
                   className="font-serif text-xl font-bold text-foreground sm:text-2xl"
                 >
-                  Additional Side Projects
+                  More Projects
                 </h2>
                 <span className="font-mono text-xs text-muted-foreground">
                   {otherOnPage.length} on this page

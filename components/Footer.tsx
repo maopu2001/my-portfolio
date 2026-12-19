@@ -21,7 +21,7 @@ export function Footer() {
             Academic &amp; Research Inquiries
           </p>
           <h2 className="font-serif text-3xl leading-[0.95] font-bold tracking-tight text-foreground uppercase sm:text-5xl lg:text-6xl">
-            Get in Touch
+            Let&apos;s Connect
           </h2>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link

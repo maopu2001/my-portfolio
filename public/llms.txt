@@ -32,7 +32,7 @@
 
 ## Teaching Experience & Course Readiness
 - Guest Lecturer in Higher Mathematics, Rangamati Govt. Mohila College (Nov 2024 – Mar 2025): Taught Calculus, Coordinate Geometry, Matrices, and Trigonometry; prepared assessments and problem sheets.
-- Undergraduate CSE Courses Ready to Teach: Programming Fundamentals (C/C++), Object-Oriented Programming (Java), Data Structures & Algorithms, Database Management Systems, Software Engineering, Machine Learning.
+- Undergraduate CSE Courses Interested to Teach: Programming Fundamentals (C/C++), Object-Oriented Programming (Java), Data Structures & Algorithms, Database Management Systems, Software Engineering, Machine Learning.
 
 ## Research Systems & Side Projects
 > Note: Web and application development work is undertaken as independent side projects to sharpen practical engineering skills and create useful tools for students and educators.

@@ -55,19 +55,15 @@ export function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
               <Link href={`/projects/${project.slug}`}>{project.title}</Link>
             </h3>
 
-            <p className="mt-0.5 text-xs font-medium text-accent-strong sm:mt-1 sm:text-sm">
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:mt-2 sm:text-sm">
               {project.tagline}
-            </p>
-
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:mt-3 sm:text-sm">
-              {project.problem}
             </p>
           </div>
 
           <div>
             {/* Tech Stack Pills */}
             <div className="my-2 flex flex-wrap gap-1 sm:my-3 sm:gap-1.5">
-              {project.technologies.slice(0, 6).map((tech) => (
+              {project.technologies.slice(0, 5).map((tech) => (
                 <span
                   key={tech}
                   className="rounded-full border border-border bg-muted px-2.5 py-0.5 font-mono text-[0.65rem] text-foreground sm:px-3 sm:py-1 sm:text-[0.7rem]"
@@ -75,6 +71,11 @@ export function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
                   {tech}
                 </span>
               ))}
+              {project.technologies.length > 5 && (
+                <span className="rounded-full border border-border bg-muted/60 px-2.5 py-0.5 font-mono text-[0.65rem] text-faint sm:px-3 sm:py-1 sm:text-[0.7rem]">
+                  +{project.technologies.length - 5}
+                </span>
+              )}
             </div>
 
             {/* Links */}

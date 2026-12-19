@@ -2,8 +2,8 @@
   "name": "M. Aktaruzzaman Opu",
   "shortName": "M. A. Opu",
   "headline": "Computer Science · University Teaching · Research",
-  "intro": "B.Sc. (Engg.) in CSE graduate (Rank 1st, CGPA 3.96/4.00) pursuing a university Lecturer position, with a long-term goal of becoming a university professor.",
-  "subIntro": "Peer-reviewed IEEE author and Computer Vision researcher (DINOv2, SQAFormer, CAE-IF). Beyond academia, I build web and software side projects to sharpen practical engineering skills.",
+  "intro": "B.Sc. (Engg.) in CSE graduate (Rank 1st, CGPA 3.96/4.00) from RMSTU, pursuing a university Lecturer role and long-term academic career.",
+  "subIntro": "IEEE PECCII 2026 author and Computer Vision researcher (DINOv2, SQAFormer, CAE-IF).",
   "statement": "Great teaching starts with foundational clarity—bridging theory, mathematical intuition, and practical engineering.",
   "longTermGoal": "Pursuing a university Lecturer position now toward a long-term career as a university professor—uniting classroom teaching, research, and hands-on CS mentorship.",
   "socialLinks": {
@@ -53,7 +53,7 @@
     "title": "Beyond Pixel Reconstruction: Benchmarking CAE-IF, SQAFormer, and DINOv2 Models for Zero-Label Microscopy Anomaly Detection",
     "period": "Nov 2025 — Aug 2026",
     "supervisor": "Md. Mynoddin, Assistant Professor, Dept. of CSE, RMSTU",
-    "summary": "Tested seven zero-label anomaly detection models on 5,239 LIVECell microscopy frames across five optical degradations. Found that the pixel-MSE autoencoder suffers from sign inversion on blur (AUROC = 0.0151) and fixed this issue using CAE-IF (AUROC = 0.8967). Built SQAFormer, a frozen DINOv2 multi-scale coreset framework that reaches 0.9342 average AUROC (DeLong p < 0.001) while producing interpretable spatial anomaly heatmaps.",
+    "summary": "Benchmarked 7 zero-label anomaly detection models on 5,239 LIVECell frames across 5 optical degradations. Fixed pixel-MSE blur sign inversion (AUROC 0.0151 → 0.8967 with CAE-IF) and built SQAFormer, a frozen DINOv2 multi-scale coreset reaching 0.9342 average AUROC (DeLong p < 0.001) with spatial anomaly heatmaps.",
     "tags": [
       "Self-Supervised Learning",
       "DINOv2",
@@ -107,12 +107,12 @@
     },
     {
       "name": "Dr. Touhidul Alam",
-      "designation": "Associate Professor & Dean",
+      "designation": "Associate Professor, Dean & Dept. Chairman",
       "department": "Faculty of Science, Engineering & Technology",
       "institution": "Rangamati Science and Technology University (RMSTU)",
       "location": "Rangamati-4500, Bangladesh",
       "email": "touhid@rmstu.ac.bd",
-      "role": "Faculty Dean"
+      "role": "Faculty Dean and Department Chairman"
     }
   ],
   "navigationItems": [

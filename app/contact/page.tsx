@@ -120,20 +120,6 @@ export default function ContactPage() {
           })}
         </div>
       </Section>
-
-      <Section title="Academic & Research Collaboration">
-        <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            My primary focus is university teaching—pursuing a CSE Lecturer
-            position now toward a long-term career as a university
-            professor—and computer vision/machine learning research. Web and
-            software development remain side projects I use to sharpen practical
-            engineering skills. If you are a department chair, educator,
-            researcher, or fellow builder, feel free to reach out directly via
-            email.
-          </p>
-        </div>
-      </Section>
     </>
   );
 }
