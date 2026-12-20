@@ -36,9 +36,15 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans: var(--font-poppins), var(--font-noto-serif-bengali), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: var(--font-space-grotesk), var(--font-noto-serif-bengali), system-ui, -apple-system, BlinkMacSystemFont, serif;
-  --font-heading: var(--font-space-grotesk), var(--font-noto-serif-bengali), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans:
+    var(--font-poppins), var(--font-noto-serif-bengali), system-ui,
+    -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif:
+    var(--font-space-grotesk), var(--font-noto-serif-bengali), system-ui,
+    -apple-system, BlinkMacSystemFont, serif;
+  --font-heading:
+    var(--font-space-grotesk), var(--font-noto-serif-bengali), system-ui,
+    -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-mono);
 
   --radius-lg: var(--radius);
@@ -456,8 +462,42 @@ html.preloader-boot .preloader-static {
   margin: 0;
   font-family: var(--font-poppins), system-ui, sans-serif;
   font-weight: 400;
-  font-size: clamp(0.75rem, 2vw, 1rem);
+  font-size: clamp(0.65rem, 2vw, 1rem);
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.7);
+}
+
+/* Subtle silhouette outline glow for transparent cutout portraits */
+@utility portrait-cutout-glow {
+  filter:
+    drop-shadow(0 0 1px color-mix(in srgb, var(--accent-strong) 45%, transparent))
+    drop-shadow(0 0 10px color-mix(in srgb, var(--primary) 22%, transparent));
+}
+
+.dark .portrait-cutout-glow {
+  filter:
+    drop-shadow(0 0 1.5px color-mix(in srgb, var(--accent-strong) 65%, transparent))
+    drop-shadow(0 0 14px color-mix(in srgb, var(--primary) 34%, transparent));
+}
+
+/* Borderless floating hero portrait: soft edge dissolve + ambient silhouette glow */
+@utility portrait-hero-glow {
+  filter:
+    drop-shadow(0 0 1.25px color-mix(in srgb, var(--accent-strong) 45%, transparent))
+    drop-shadow(0 0 16px color-mix(in srgb, var(--primary) 26%, transparent));
+}
+
+.dark .portrait-hero-glow {
+  filter:
+    drop-shadow(0 0 1.5px color-mix(in srgb, var(--accent-strong) 70%, transparent))
+    drop-shadow(0 0 22px color-mix(in srgb, var(--primary) 42%, transparent));
+}
+
+@utility portrait-cutout-fade {
+  mask-image: radial-gradient(
+    62% 62% at 50% 38%,
+    #000 62%,
+    transparent 98%
+  );
 }

@@ -1,11 +1,16 @@
 {
   "name": "M. Aktaruzzaman Opu",
   "shortName": "M. A. Opu",
-  "headline": "Computer Science · University Teaching · Research",
+  "headline": "Computer Science · Research · Teaching",
   "intro": "B.Sc. (Engg.) in CSE graduate (Rank 1st, CGPA 3.96/4.00) from RMSTU, pursuing a university Lecturer role and long-term academic career.",
   "subIntro": "IEEE PECCII 2026 author and Computer Vision researcher (DINOv2, SQAFormer, CAE-IF).",
   "statement": "Great teaching starts with foundational clarity—bridging theory, mathematical intuition, and practical engineering.",
   "longTermGoal": "Pursuing a university Lecturer position now toward a long-term career as a university professor—uniting classroom teaching, research, and hands-on CS mentorship.",
+  "portrait": {
+    "headshot": "/images/portrait-headshot.webp",
+    "primary": "/images/portrait.webp",
+    "alt": "Portrait of M. Aktaruzzaman Opu"
+  },
   "socialLinks": {
     "github": "https://github.com/maopu2001",
     "linkedin": "https://www.linkedin.com/in/maopu",

@@ -190,6 +190,12 @@ const SocialLinksSchema = z.object({
   phone: z.string().optional(),
 });
 
+const PortraitSchema = z.object({
+  headshot: z.string().min(1).optional(),
+  primary: z.string().min(1).optional(),
+  alt: z.string().min(1).optional(),
+});
+
 export const ProfileSchema = z.object({
   name: z.string().min(1),
   shortName: z.string().min(1),
@@ -198,6 +204,7 @@ export const ProfileSchema = z.object({
   subIntro: z.string().min(1),
   statement: z.string().min(1),
   longTermGoal: z.string().min(1),
+  portrait: PortraitSchema.optional(),
   socialLinks: SocialLinksSchema,
   education: EducationSchema,
   thesis: ThesisSchema,

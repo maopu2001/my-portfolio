@@ -45,9 +45,8 @@ export function Preloader() {
   }, [phase]);
 
   useEffect(() => {
-    const nav = performance.getEntriesByType(
-      "navigation"
-    )[0] as PerformanceNavigationTiming | undefined;
+    const nav = performance.getEntriesByType("navigation")[0] as
+      PerformanceNavigationTiming | undefined;
     const isReload = nav?.type === "reload";
     const seen = sessionStorage.getItem("preloaderSeen");
 
@@ -68,7 +67,7 @@ export function Preloader() {
         sessionStorage.setItem("preloaderSeen", "1");
         notifyPreloaderDone();
         setPhase("done");
-      }, 4300)
+      }, 4300),
     );
     timers.current = t;
 
@@ -102,7 +101,12 @@ export function Preloader() {
               initial="hidden"
               animate={leaving ? "out" : "visible"}
               variants={{
-                hidden: { opacity: 0, y: 40, scale: 0.85, filter: "blur(12px)" },
+                hidden: {
+                  opacity: 0,
+                  y: 40,
+                  scale: 0.85,
+                  filter: "blur(12px)",
+                },
                 visible: {
                   opacity: 1,
                   y: 0,
@@ -139,7 +143,11 @@ export function Preloader() {
             hidden: { scaleX: 0 },
             visible: {
               scaleX: 1,
-              transition: { duration: 0.6, ease: [...POWER2_IN_OUT], delay: 1.34 },
+              transition: {
+                duration: 0.6,
+                ease: [...POWER2_IN_OUT],
+                delay: 1.34,
+              },
             },
             out: {
               opacity: 0,
@@ -157,7 +165,11 @@ export function Preloader() {
             visible: {
               opacity: 1,
               y: 0,
-              transition: { duration: 0.5, ease: [...POWER2_IN_OUT], delay: 1.74 },
+              transition: {
+                duration: 0.5,
+                ease: [...POWER2_IN_OUT],
+                delay: 1.74,
+              },
             },
             out: {
               opacity: 0,

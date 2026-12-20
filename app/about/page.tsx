@@ -6,6 +6,7 @@ import {
   LinkedinIcon,
   OrcidIcon,
 } from "@/components/icons/BrandIcons";
+import { Portrait } from "@/components/Portrait";
 import { Section } from "@/components/Section";
 import { achievements, profile } from "@/lib/content";
 
@@ -32,9 +33,16 @@ export default function AboutPage() {
         title="About M. Aktaruzzaman Opu"
         subtitle="CSE graduate (Rank 1st), Computer Vision researcher, and aspiring university Lecturer."
       >
-        <div className="grid gap-8 lg:grid-cols-12">
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-6">
+          {/* Primary Portrait */}
+          <Portrait
+            variant="primary"
+            priority
+            className="mx-auto w-full max-w-xs lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:max-w-none"
+          />
+
           {/* Main Story Column */}
-          <div className="space-y-6 text-base leading-relaxed text-muted-foreground lg:col-span-8">
+          <div className="space-y-6 text-base leading-relaxed text-muted-foreground lg:col-span-8 lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
               <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
                 Who I Am
@@ -127,7 +135,7 @@ export default function AboutPage() {
           </div>
 
           {/* Quick Info Sidebar */}
-          <div className="space-y-6 lg:col-span-4">
+          <div className="space-y-6 lg:col-span-4 lg:col-start-9 lg:row-start-2">
             <div className="space-y-3 rounded-2xl border border-border bg-card p-6 font-mono text-xs shadow-sm">
               <h3 className="border-b border-border pb-2 font-serif text-sm font-bold text-foreground">
                 Education & Location
