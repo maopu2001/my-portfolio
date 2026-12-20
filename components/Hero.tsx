@@ -13,7 +13,7 @@ export function Hero() {
   const revealed = usePreloaderDone();
 
   return (
-    <section className="@container mb-[11.66cqi] min-[375px]:mb-10 sm:mb-16">
+    <section className="@container">
       {/* key forces a remount on reveal so the stagger replays after the preloader */}
       <StaggerContainer
         key={revealed ? "live" : "hold"}

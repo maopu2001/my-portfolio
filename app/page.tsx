@@ -38,12 +38,12 @@ export default function Home() {
       <Hero />
 
       {/* HIGHLIGHTS MARQUEE */}
-      <div className="my-8 overflow-hidden rounded-full border border-border bg-card/80 p-3 shadow-sm backdrop-blur-md">
+      <div className="my-8 overflow-hidden rounded-full border border-border bg-card/80 p-1.5 sm:p-3 shadow-sm backdrop-blur-md">
         <Marquee speed={100} className="rounded-full">
           {academicMarqueeItems.map((item) => (
             <span
               key={item}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-4 py-1.5 font-mono text-xs text-foreground"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-2 sm:px-4 py-1 sm:py-1.5 font-mono text-[0.6rem] sm:text-xs text-foreground"
             >
               <span className="size-1.5 rounded-full bg-primary" />
               <span>{item}</span>
@@ -87,8 +87,12 @@ export default function Home() {
                 </p>
               </div>
               <ul className="list-inside list-disc space-y-1.5 text-xs leading-relaxed text-muted-foreground">
-                <li>1st position in 7 semesters; 4.00 GPA in 3 consecutive terms</li>
-                <li>UGC Merit Scholarship 2025 &amp; ITEE FE (Level-2) Passer</li>
+                <li>
+                  1st position in 7 semesters; 4.00 GPA in 3 consecutive terms
+                </li>
+                <li>
+                  UGC Merit Scholarship 2025 &amp; ITEE FE (Level-2) Passer
+                </li>
                 <li>2× ICPC Dhaka Regionalist &amp; 2× NUMO Top 10 Finalist</li>
               </ul>
             </div>
