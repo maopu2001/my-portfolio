@@ -24,12 +24,12 @@ export function FeaturedProjectCard({
     <FadeIn
       direction={isEven ? "right" : "left"}
       distance={56}
-      viewport={{ once: true, margin: "0px 0px -100px 0px" }}
+      viewport={{ once: false, amount: "some", margin: "-80px 0px -80px 0px" }}
     >
       <SpotlightCard className="group rounded-2xl border border-border bg-card p-4 transition-[translate,border-color,box-shadow] duration-(--duration-hover) ease-out hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/5 sm:p-8">
-        <article className="grid items-start gap-4 sm:gap-8 lg:grid-cols-12">
+        <article className="flex flex-col gap-4 sm:gap-8 lg:h-60 lg:flex-row lg:items-stretch">
           {/* Project Thumbnail */}
-          <div className="relative aspect-video size-full overflow-hidden rounded-xl border border-border bg-muted lg:col-span-5">
+          <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-border bg-muted lg:h-full lg:w-auto">
             {project.image ? (
               <Image
                 src={getCdnUrl(project.image)}
@@ -47,7 +47,7 @@ export function FeaturedProjectCard({
           </div>
 
           {/* Project Details */}
-          <div className="flex h-full flex-col justify-between gap-3 sm:gap-4 lg:col-span-7">
+          <div className="flex min-w-0 flex-1 flex-col justify-between gap-3 sm:gap-4">
           <div>
             <div className="mb-1 flex items-center justify-between font-mono text-[0.7rem] text-faint sm:mb-2 sm:text-xs">
               <span>{project.year}</span>

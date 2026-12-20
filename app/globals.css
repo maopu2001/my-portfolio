@@ -365,9 +365,11 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
+    overflow-x: clip;
     @apply font-sans antialiased selection:bg-primary/25 selection:text-primary;
   }
   html {
+    overflow-x: clip;
     @apply font-sans;
   }
 }

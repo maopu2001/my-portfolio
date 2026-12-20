@@ -103,7 +103,7 @@ export default function ContactPage() {
                     href={item.href}
                     target={item.href.startsWith("mailto:") ? undefined : "_blank"}
                     rel="noreferrer"
-                    className="kinetic-trigger block cursor-pointer space-y-3 p-6"
+                    className="kinetic-trigger block cursor-pointer space-y-1.5 p-4"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">

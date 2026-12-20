@@ -236,7 +236,7 @@ export default function Home() {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between font-mono text-xs">
                     <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 font-semibold text-accent-strong">
-                      Undergraduate Thesis
+                      Undergrad Thesis
                     </span>
                     <span className="text-faint">{profile.thesis.period}</span>
                   </div>

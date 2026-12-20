@@ -106,7 +106,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — Computer Science, Teaching & Research`,
+    title: `${profile.name} — Computer Science, Research & Teaching`,
     description: profile.intro,
     creator: "@maopu2001",
   },
@@ -168,7 +168,7 @@ export default function RootLayout({
             <main
               id="main-content"
               tabIndex={-1}
-              className="mx-auto w-full max-w-5xl flex-1 px-4 pt-20 focus:outline-none sm:px-6 lg:pt-24"
+              className="mx-auto w-full sm:max-w-5xl flex-1 px-4 pt-20 focus:outline-none sm:px-6 lg:pt-24"
             >
               {children}
             </main>

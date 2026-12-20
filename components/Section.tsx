@@ -56,7 +56,7 @@ export function Section({
               direction="left"
               distance={14}
               delay={0.12}
-              className="shrink-0 pt-1 sm:pt-0"
+              className="shrink-0 self-start pt-1 sm:self-auto sm:pt-0"
             >
               {action}
             </FadeIn>

@@ -89,23 +89,23 @@ function ProjectArchiveCard({
   const isEven = index % 2 === 0;
   const card = (
     <SpotlightCard className="group rounded-2xl border border-border bg-card p-4 transition-[scale,border-color,box-shadow] duration-(--duration-hover) ease-out hover:border-accent/50 hover:shadow-md hover:shadow-accent/5 active:scale-[0.99] sm:p-6">
-      <article className="flex flex-col gap-4 sm:gap-6 lg:flex-row lg:items-start">
+      <article className="flex flex-col gap-4 sm:gap-6 lg:h-48 lg:flex-row lg:items-stretch">
         {/* Thumbnail */}
         {project.image && (
-          <div className="relative aspect-7/5 w-full shrink-0 overflow-hidden rounded-xl border border-border bg-muted lg:h-full lg:w-64">
+          <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-border bg-muted lg:h-full lg:w-auto">
             <Image
               src={getCdnUrl(project.image)}
               alt={project.title}
               fill
               unoptimized
-              sizes="(max-width: 1024px) 100vw, 256px"
+              sizes="(max-width: 1024px) 100vw, 480px"
               className="object-cover transition-transform duration-(--duration-reveal) ease-out group-hover:scale-[1.03]"
             />
           </div>
         )}
 
         {/* Body */}
-        <div className="flex flex-1 flex-col justify-between gap-3">
+        <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
           <div>
             <div className="mb-1 flex items-center justify-between font-mono text-[0.7rem] text-muted-foreground sm:text-xs">
               <span className="font-semibold text-accent-strong">
@@ -196,7 +196,7 @@ function ProjectArchiveCard({
     <FadeIn
       direction={isEven ? "right" : "left"}
       distance={56}
-      viewport={{ once: true, margin: "0px 0px -100px 0px" }}
+      viewport={{ once: false, amount: "some", margin: "-80px 0px -80px 0px" }}
     >
       {card}
     </FadeIn>

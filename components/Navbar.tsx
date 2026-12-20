@@ -3,12 +3,18 @@
 import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { Home, FolderGit2, BookOpen, User, Mail, Search } from "lucide-react";
 import { openCommandPalette } from "@/components/CommandPalette";
 import { ThemeCustomizer } from "@/components/ThemeCustomizer";
 import { profile } from "@/lib/content";
 import { Portrait } from "./Portrait";
+import { cn } from "cn";
 
 // Complete desktop navigation items (Home is represented by brand logo)
 const DESKTOP_NAV_ITEMS = [
@@ -72,7 +78,10 @@ export function Navbar() {
       if (!el) return;
 
       const left = el.offsetLeft;
-      const right = Math.max(0, nav.offsetWidth - (el.offsetLeft + el.offsetWidth));
+      const right = Math.max(
+        0,
+        nav.offsetWidth - (el.offsetLeft + el.offsetWidth),
+      );
 
       overlay.dataset.noSlide = shouldSlide ? "false" : "true";
       overlay.style.clipPath = `inset(0 ${right}px 0 ${left}px round 9999px)`;
@@ -80,7 +89,11 @@ export function Navbar() {
     };
 
     const prev = prevActiveRef.current;
-    const shouldSlide = prev !== null && prev !== -1 && activeIndex !== -1 && prev !== activeIndex;
+    const shouldSlide =
+      prev !== null &&
+      prev !== -1 &&
+      activeIndex !== -1 &&
+      prev !== activeIndex;
     updateClip(shouldSlide);
     prevActiveRef.current = activeIndex;
 
@@ -109,7 +122,13 @@ export function Navbar() {
             aria-label={`${profile.name} Home`}
           >
             <Portrait variant="header" priority className="size-8" />
-            <span className="font-mono text-sm font-semibold tracking-tight transition-colors duration-(--duration-hover) ease-out group-hover:text-accent-strong xl:text-base">
+            <span
+              className={cn(
+                "font-mono text-sm font-semibold tracking-tight transition-colors duration-(--duration-hover) ease-out group-hover:text-accent-strong xl:text-base",
+                isLinkActive(pathname, "/") &&
+                  "text-accent-strong brightness-80 dark:brightness-120 hover:brightness-100 dark:hover:brightness-100",
+              )}
+            >
               {profile.name}
             </span>
           </Link>
