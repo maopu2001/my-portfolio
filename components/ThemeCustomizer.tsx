@@ -1,8 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Palette, Check } from "lucide-react";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { DURATION_MS, EASE_IN_OUT_CSS, EASE_OUT_CSS } from "@/lib/motion";
 import {
   DEFAULT_PALETTE,
   PALETTES,
@@ -30,40 +36,10 @@ type ViewTransitionDocument = Document & {
 
 export function ThemeCustomizer({ className }: { className?: string }) {
   const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const { setTheme, resolvedTheme } = useTheme();
   const [currentPalette, setCurrentPalette] = usePalette();
   const mounted = useMounted();
-
-  // Close on escape key and outside click
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
-      ) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("mousedown", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isOpen]);
 
   if (!mounted) {
     return (
@@ -126,8 +102,8 @@ export function ThemeCustomizer({ className }: { className?: string }) {
             ],
           },
           {
-            duration: 450,
-            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            duration: DURATION_MS.theme,
+            easing: EASE_IN_OUT_CSS,
             pseudoElement: "::view-transition-new(root)",
             fill: "forwards",
           },
@@ -141,8 +117,8 @@ export function ThemeCustomizer({ className }: { className?: string }) {
             ],
           },
           {
-            duration: 450,
-            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            duration: DURATION_MS.theme,
+            easing: EASE_IN_OUT_CSS,
             pseudoElement: "::view-transition-old(root)",
             fill: "forwards",
           },
@@ -152,8 +128,8 @@ export function ThemeCustomizer({ className }: { className?: string }) {
         activeAnim = document.documentElement.animate(
           { opacity: [0.3, 1] },
           {
-            duration: 250,
-            easing: "ease-out",
+            duration: DURATION_MS.modal,
+            easing: EASE_OUT_CSS,
             pseudoElement: "::view-transition-new(root)",
           },
         );
@@ -180,37 +156,34 @@ export function ThemeCustomizer({ className }: { className?: string }) {
     PALETTES.find((p) => p.id === currentPalette) ?? PALETTES[0];
 
   return (
-    <div ref={containerRef} className={cn("relative inline-block", className)}>
-      {/* Trigger Button */}
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        className="group relative flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-all duration-200 hover:border-accent hover:text-accent-strong focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-95"
-        aria-label="Customize theme & palette"
-        aria-expanded={isOpen}
-        aria-haspopup="true"
-        title="Theme settings"
-      >
-        {isDark ? (
-          <Moon className="size-4 text-accent-strong transition-transform duration-300 group-hover:-rotate-12" />
-        ) : (
-          <Sun className="size-4 text-accent-strong transition-transform duration-300 group-hover:rotate-45" />
-        )}
-        {/* Palette dot indicator */}
-        <span
-          className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full shadow-xs ring-1 ring-background"
-          style={{ backgroundColor: activePaletteMeta.primaryColor }}
-          aria-hidden="true"
-        />
-      </button>
+    <div className={cn("relative inline-block", className)}>
+      <Popover open={isOpen} onOpenChange={setIsOpen}>
+        {/* Trigger Button */}
+        <PopoverTrigger
+          ref={triggerRef}
+          className="group relative flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-[scale,border-color,color] duration-(--duration-hover) ease-out hover:border-accent hover:text-accent-strong focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-[0.97]"
+          aria-label="Customize theme & palette"
+          title="Theme settings"
+        >
+          {isDark ? (
+            <Moon className="size-4 text-accent-strong transition-transform duration-(--duration-hover) ease-out group-hover:-rotate-12" />
+          ) : (
+            <Sun className="size-4 text-accent-strong transition-transform duration-(--duration-hover) ease-out group-hover:rotate-12" />
+          )}
+          {/* Palette dot indicator */}
+          <span
+            className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full shadow-xs ring-1 ring-background"
+            style={{ backgroundColor: activePaletteMeta.primaryColor }}
+            aria-hidden="true"
+          />
+        </PopoverTrigger>
 
-      {/* Popover Panel */}
-      {isOpen && (
-        <div
-          role="dialog"
+        {/* Popover Panel */}
+        <PopoverContent
+          align="end"
+          sideOffset={8}
           aria-label="Theme settings"
-          className="absolute top-full right-0 z-50 mt-2 w-72 animate-in rounded-2xl border border-border bg-card p-4 shadow-xl backdrop-blur-xl duration-150 zoom-in-95 fade-in"
+          className="w-72 gap-0 rounded-2xl border border-border bg-card p-4 shadow-xl ring-0 backdrop-blur-xl"
         >
           {/* Header */}
           <div className="mb-3 flex items-center justify-between border-b border-border pb-3">
@@ -232,7 +205,7 @@ export function ThemeCustomizer({ className }: { className?: string }) {
                 type="button"
                 onClick={() => handleModeChange("light")}
                 className={cn(
-                  "flex cursor-pointer items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition-all duration-150 active:scale-95",
+                  "flex cursor-pointer items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition-[scale,background-color,color,box-shadow] duration-(--duration-press) ease-out active:scale-[0.97]",
                   !isDark
                     ? "bg-card font-semibold text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground",
@@ -246,7 +219,7 @@ export function ThemeCustomizer({ className }: { className?: string }) {
                 type="button"
                 onClick={() => handleModeChange("dark")}
                 className={cn(
-                  "flex cursor-pointer items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition-all duration-150 active:scale-95",
+                  "flex cursor-pointer items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition-[scale,background-color,color,box-shadow] duration-(--duration-press) ease-out active:scale-[0.97]",
                   isDark
                     ? "bg-card font-semibold text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground",
@@ -273,7 +246,7 @@ export function ThemeCustomizer({ className }: { className?: string }) {
                     type="button"
                     onClick={() => handlePaletteChange(palette.id)}
                     className={cn(
-                      "group flex w-full cursor-pointer items-center justify-between rounded-xl border p-2.5 text-left transition-all duration-150 active:scale-[0.99]",
+                      "group flex w-full cursor-pointer items-center justify-between rounded-xl border p-2.5 text-left transition-[scale,border-color,background-color,box-shadow] duration-(--duration-press) ease-out active:scale-[0.99]",
                       isSelected
                         ? "border-accent bg-accent/10 shadow-xs"
                         : "border-border hover:border-accent/40 hover:bg-muted/40",
@@ -325,8 +298,8 @@ export function ThemeCustomizer({ className }: { className?: string }) {
               })}
             </div>
           </div>
-        </div>
-      )}
+        </PopoverContent>
+      </Popover>
     </div>
   );
 }

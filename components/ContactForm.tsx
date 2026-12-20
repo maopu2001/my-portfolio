@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import * as z from "zod";
-import { motion, AnimatePresence } from "framer-motion";
-import { Loader2, CheckCircle2 } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { Loader2 } from "lucide-react";
+import { MaskReveal } from "@/components/animations/MaskReveal";
+import { BEAT, DURATION, EASE_EDITORIAL, EASE_OUT, revealTransform } from "@/lib/motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -82,6 +84,7 @@ const initialValues: FormValues = {
 };
 
 export function ContactForm() {
+  const shouldReduceMotion = useReducedMotion();
   const [formData, setFormData] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<
     Partial<Record<keyof FormValues, string>>
@@ -180,75 +183,135 @@ export function ContactForm() {
     setSubmittedData(null);
   };
 
-  if (submittedData) {
-    return (
-      <div className="space-y-3 rounded-2xl border border-border bg-card p-6 text-center shadow-sm sm:p-8">
-        <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-green-500/30 text-green-600">
-          <CheckCircle2 className="size-8" />
-        </div>
-        <div className="space-y-1 sm:space-y-2">
-          <h3 className="font-serif text-xl font-bold text-foreground sm:text-2xl">
-            Thank you, {submittedData.fullName}!
-          </h3>
-          <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
-            Your message regarding{" "}
-            <span className="font-semibold text-foreground">
-              {submittedData.subject === "Other"
-                ? submittedData.customSubject
-                : submittedData.subject}
-            </span>{" "}
-            has been received.
-          </p>
-        </div>
-
-        <div className="mx-auto max-w-md space-y-1.5 rounded-xl border border-border bg-muted/30 p-4 text-left font-mono text-xs">
-          <div className="flex justify-between">
-            <span className="text-muted-foreground">From:</span>
-            <span className="font-medium text-foreground">
-              {submittedData.email}
-            </span>
-          </div>
-          {submittedData.phoneNumber && (
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Phone:</span>
-              <span className="text-foreground">
-                {submittedData.phoneNumber}
-              </span>
-            </div>
-          )}
-          {submittedData.organization && (
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Organization:</span>
-              <span className="text-foreground">
-                {submittedData.organization}
-              </span>
-            </div>
-          )}
-        </div>
-
-        <p className="mx-auto text-xs text-muted-foreground">
-          I typically respond within 24–48 hours.
-        </p>
-
-        <div className="pt-2">
-          <Button
-            onClick={handleReset}
-            variant="outline"
-            className="cursor-pointer"
-          >
-            Send Another Message
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="space-y-3.5 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 md:p-6"
-    >
+    <AnimatePresence mode="wait" initial={false}>
+      {submittedData ? (
+        <motion.div
+          key="success"
+          initial={{
+            opacity: 0,
+            transform: shouldReduceMotion
+              ? revealTransform(0, 0)
+              : `${revealTransform(0, 10)} scale(0.98)`,
+          }}
+          animate={{
+            opacity: 1,
+            transform: `${revealTransform(0, 0)} scale(1)`,
+          }}
+          exit={{
+            opacity: 0,
+            transition: { duration: DURATION.popover, ease: EASE_OUT },
+          }}
+          transition={{
+            duration: shouldReduceMotion ? DURATION.popover : DURATION.modal,
+            ease: EASE_OUT,
+          }}
+          className="space-y-3 rounded-2xl border border-border bg-card p-6 text-center shadow-sm sm:p-8"
+        >
+          <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-green-500/20 text-green-600 dark:text-green-400">
+            <svg
+              viewBox="0 0 32 32"
+              className="size-8"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <motion.circle
+                cx="16"
+                cy="16"
+                r="13"
+                initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{
+                  duration: shouldReduceMotion ? BEAT.micro : BEAT.editorial,
+                  ease: EASE_EDITORIAL,
+                }}
+              />
+              <motion.path
+                d="M10.5 16.5l3.7 3.7 7.3-7.9"
+                initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{
+                  duration: shouldReduceMotion ? BEAT.micro : 0.42,
+                  delay: shouldReduceMotion ? 0 : 0.18,
+                  ease: EASE_EDITORIAL,
+                }}
+              />
+            </svg>
+          </div>
+          <div className="space-y-1 sm:space-y-2">
+            <h3 className="font-serif text-xl font-bold text-foreground sm:text-2xl">
+              <MaskReveal trigger="mount" delay={0.1}>
+                Thank you, {submittedData.fullName}!
+              </MaskReveal>
+            </h3>
+            <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
+              Your message regarding{" "}
+              <span className="font-semibold text-foreground">
+                {submittedData.subject === "Other"
+                  ? submittedData.customSubject
+                  : submittedData.subject}
+              </span>{" "}
+              has been received.
+            </p>
+          </div>
+
+          <div className="mx-auto max-w-md space-y-1.5 rounded-xl border border-border bg-muted/30 p-4 text-left font-mono text-xs">
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">From:</span>
+              <span className="font-medium text-foreground">
+                {submittedData.email}
+              </span>
+            </div>
+            {submittedData.phoneNumber && (
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Phone:</span>
+                <span className="text-foreground">
+                  {submittedData.phoneNumber}
+                </span>
+              </div>
+            )}
+            {submittedData.organization && (
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Organization:</span>
+                <span className="text-foreground">
+                  {submittedData.organization}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <p className="mx-auto text-xs text-muted-foreground">
+            I typically respond within 24–48 hours.
+          </p>
+
+          <div className="pt-2">
+            <Button
+              onClick={handleReset}
+              variant="outline"
+              className="cursor-pointer"
+            >
+              Send Another Message
+            </Button>
+          </div>
+        </motion.div>
+      ) : (
+        <motion.form
+          key="form"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{
+            opacity: 0,
+            transition: { duration: DURATION.popover, ease: EASE_OUT },
+          }}
+          transition={{ duration: DURATION.popover, ease: EASE_OUT }}
+          onSubmit={handleSubmit}
+          noValidate
+          className="space-y-3.5 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 md:p-6"
+        >
       <div className="grid gap-3.5 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label
@@ -273,7 +336,7 @@ export function ContactForm() {
           {hasAttemptedSubmit && errors.fullName && (
             <p
               id="fullName-error"
-              className="font-mono text-xs text-destructive"
+              className="fade-enter font-mono text-xs text-destructive"
             >
               {errors.fullName}
             </p>
@@ -300,7 +363,7 @@ export function ContactForm() {
             }
           />
           {hasAttemptedSubmit && errors.email && (
-            <p id="email-error" className="font-mono text-xs text-destructive">
+            <p id="email-error" className="fade-enter font-mono text-xs text-destructive">
               {errors.email}
             </p>
           )}
@@ -327,7 +390,7 @@ export function ContactForm() {
             onChange={(val) => handleChange("phoneNumber", val || "")}
           />
           {hasAttemptedSubmit && errors.phoneNumber && (
-            <p className="font-mono text-xs text-destructive">
+            <p className="fade-enter font-mono text-xs text-destructive">
               {errors.phoneNumber}
             </p>
           )}
@@ -380,7 +443,7 @@ export function ContactForm() {
           </SelectContent>
         </Select>
         {hasAttemptedSubmit && errors.subject && (
-          <p id="subject-error" className="font-mono text-xs text-destructive">
+          <p id="subject-error" className="fade-enter font-mono text-xs text-destructive">
             {errors.subject}
           </p>
         )}
@@ -389,10 +452,27 @@ export function ContactForm() {
       <AnimatePresence>
         {formData.subject === "Other" && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
+            initial={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, height: 0 }
+            }
+            animate={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : { opacity: 1, height: "auto" }
+            }
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, height: 0 }
+            }
+            transition={{
+              duration: shouldReduceMotion
+                ? DURATION.popover
+                : DURATION.dropdown,
+              ease: EASE_OUT,
+            }}
             className="space-y-1.5 overflow-hidden"
           >
             <Label
@@ -417,7 +497,7 @@ export function ContactForm() {
             {hasAttemptedSubmit && errors.customSubject && (
               <p
                 id="customSubject-error"
-                className="font-mono text-xs text-destructive"
+                className="fade-enter font-mono text-xs text-destructive"
               >
                 {errors.customSubject}
               </p>
@@ -446,7 +526,7 @@ export function ContactForm() {
           }
         />
         {hasAttemptedSubmit && errors.message && (
-          <p id="message-error" className="font-mono text-xs text-destructive">
+          <p id="message-error" className="fade-enter font-mono text-xs text-destructive">
             {errors.message}
           </p>
         )}
@@ -472,6 +552,8 @@ export function ContactForm() {
           "Send Message"
         )}
       </Button>
-    </form>
+        </motion.form>
+      )}
+    </AnimatePresence>
   );
 }

@@ -103,7 +103,7 @@ const CountrySelect = ({
     >
       <PopoverTrigger
         className={cn(
-          "flex h-8 items-center gap-1.5 rounded-l-lg border border-input bg-background px-2 text-sm font-medium transition-all hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+          "flex h-8 items-center gap-1.5 rounded-l-lg border border-input bg-background px-2 text-sm font-medium transition-[scale,color,background-color,border-color,box-shadow] duration-(--duration-hover) ease-out hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97]",
           disabled && "pointer-events-none opacity-50",
         )}
         disabled={disabled}
@@ -114,7 +114,7 @@ const CountrySelect = ({
         />
         <ChevronsUpDown className="-mr-1 size-4 opacity-50" />
       </PopoverTrigger>
-      <PopoverContent className="w-[300px] p-0">
+      <PopoverContent align="start" className="w-75 p-0">
         <Command>
           <CommandInput
             value={searchValue}

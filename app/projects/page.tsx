@@ -23,6 +23,7 @@ export default function ProjectsPage() {
   return (
     <>
       <Section
+        as="h1"
         title="Projects & Research Systems"
         subtitle="Research engineering alongside independent software and web applications."
       >

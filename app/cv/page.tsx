@@ -3,6 +3,9 @@ import { existsSync } from "fs";
 import path from "path";
 import Link from "next/link";
 import { Download, Mail } from "lucide-react";
+import { KineticCTA } from "@/components/animations/KineticCTA";
+import { MaskReveal } from "@/components/animations/MaskReveal";
+import { RuleDraw } from "@/components/animations/RuleDraw";
 import {
   GithubIcon,
   LinkedinIcon,
@@ -46,25 +49,28 @@ export default function CVPage() {
         subtitle="A summary resume highlighting academic excellence (Rank 1st, CGPA 3.96/4.00), IEEE publication, teaching experience, competitive programming, and technical systems."
         action={
           pdfExists ? (
-            <a
-              href={getCdnUrl(profile.cvUrl)}
-              download="CV_M_Aktaruzzaman_Opu.pdf"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-3.5 py-2 font-mono text-xs font-semibold text-primary-foreground shadow-md shadow-accent/20 transition-colors hover:bg-primary-hover"
-            >
-              <Download className="size-4"/>
-              Download CV
-            </a>
+            <KineticCTA>
+              <a
+                href={getCdnUrl(profile.cvUrl)}
+                download="CV_M_Aktaruzzaman_Opu.pdf"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-3.5 py-2 font-mono text-xs font-semibold text-primary-foreground shadow-md shadow-accent/20 transition-[scale,background-color] duration-(--duration-press) ease-out hover:bg-primary-hover active:scale-[0.97]"
+              >
+                <Download className="size-4" />
+                Download CV
+              </a>
+            </KineticCTA>
           ) : undefined
         }
       >
         <div className="space-y-10 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-10">
           {/* HEADER */}
-          <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-start">
-            <div>
-              <h1 className="font-serif text-3xl font-bold text-foreground sm:text-4xl">
-                {profile.name}
-              </h1>
+          <div className="space-y-6">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+              <div>
+                <h1 className="font-serif text-3xl font-bold text-foreground sm:text-4xl">
+                  <MaskReveal trigger="mount">{profile.name}</MaskReveal>
+                </h1>
               <p className="mt-1 font-mono text-sm font-semibold text-accent-strong">
                 {profile.education.degree} (RMSTU)
               </p>
@@ -125,13 +131,18 @@ export default function CVPage() {
                 </p>
               )}
             </div>
+            </div>
+            <RuleDraw />
           </div>
 
           {/* EDUCATION */}
           <section className="space-y-4">
-            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-              Education
-            </h2>
+            <div>
+              <h2 className="pb-2 font-serif text-xl font-bold text-foreground">
+                Education
+              </h2>
+              <RuleDraw />
+            </div>
             <div className="space-y-4">
               <div className="space-y-2 rounded-xl border border-border bg-muted/40 p-4">
                 <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
@@ -199,9 +210,12 @@ export default function CVPage() {
 
           {/* RESEARCH & UNDERGRADUATE THESIS */}
           <section className="space-y-4">
-            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-              Undergraduate Thesis &amp; Research Interests
-            </h2>
+            <div>
+              <h2 className="pb-2 font-serif text-xl font-bold text-foreground">
+                Undergraduate Thesis &amp; Research Interests
+              </h2>
+              <RuleDraw />
+            </div>
             <div className="space-y-3 rounded-xl border border-border bg-card p-5">
               <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
                 <h3 className="font-sans text-base font-bold text-foreground">
@@ -250,9 +264,12 @@ export default function CVPage() {
 
           {/* PEER-REVIEWED PUBLICATIONS */}
           <section className="space-y-4">
-            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-              Peer-Reviewed Publications
-            </h2>
+            <div>
+              <h2 className="pb-2 font-serif text-xl font-bold text-foreground">
+                Peer-Reviewed Publications
+              </h2>
+              <RuleDraw />
+            </div>
             <div className="space-y-4">
               {publications.map((pub, idx) => (
                 <div
@@ -312,9 +329,12 @@ export default function CVPage() {
 
           {/* TEACHING EXPERIENCE */}
           <section className="space-y-4">
-            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-              Teaching Experience &amp; Curriculum Interests
-            </h2>
+            <div>
+              <h2 className="pb-2 font-serif text-xl font-bold text-foreground">
+                Teaching Experience &amp; Curriculum Interests
+              </h2>
+              <RuleDraw />
+            </div>
             <div className="space-y-4">
               {profile.teachingExperience.map((exp, idx) => (
                 <div
@@ -361,9 +381,12 @@ export default function CVPage() {
 
           {/* AWARDS, SCHOLARSHIPS, CERTIFICATIONS & CONTESTS */}
           <section className="space-y-4">
-            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-              Awards, Certifications &amp; Competitive Programming
-            </h2>
+            <div>
+              <h2 className="pb-2 font-serif text-xl font-bold text-foreground">
+                Awards, Certifications &amp; Competitive Programming
+              </h2>
+              <RuleDraw />
+            </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {achievements
                 .filter(
@@ -401,9 +424,12 @@ export default function CVPage() {
 
           {/* KEY ENGINEERING PROJECTS */}
           <section className="space-y-4">
-            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-              Research Systems &amp; Selected Projects
-            </h2>
+            <div>
+              <h2 className="pb-2 font-serif text-xl font-bold text-foreground">
+                Research Systems &amp; Selected Projects
+              </h2>
+              <RuleDraw />
+            </div>
             <div className="space-y-4">
               {featuredWork.map((proj) => (
                 <div
@@ -442,9 +468,12 @@ export default function CVPage() {
 
           {/* TECHNICAL SKILLS & LANGUAGES */}
           <section className="space-y-4">
-            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-              Technical Proficiencies &amp; Languages
-            </h2>
+            <div>
+              <h2 className="pb-2 font-serif text-xl font-bold text-foreground">
+                Technical Proficiencies &amp; Languages
+              </h2>
+              <RuleDraw />
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {skillGroups.map((group) => (
                 <div
@@ -474,9 +503,12 @@ export default function CVPage() {
 
           {/* ACADEMIC REFERENCES */}
           <section className="space-y-4">
-            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-              Academic References
-            </h2>
+            <div>
+              <h2 className="pb-2 font-serif text-xl font-bold text-foreground">
+                Academic References
+              </h2>
+              <RuleDraw />
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {profile.references.map((ref, idx) => (
                 <div

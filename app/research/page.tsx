@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { KineticArrow } from "@/components/animations/KineticCTA";
+import { RuleDraw } from "@/components/animations/RuleDraw";
+import { SpotlightCard } from "@/components/animations/SpotlightCard";
 import { BibtexCopyButton } from "@/components/BibtexCopyButton";
 import { GithubIcon, OrcidIcon } from "@/components/icons/BrandIcons";
 import { Section } from "@/components/Section";
 import { ResearchStructuredData } from "@/components/StructuredData";
 import { profile, projects, publications } from "@/lib/content";
+import { STAGGER } from "@/lib/motion";
 
 export const metadata: Metadata = {
   title: "Computer Vision & Research Exploration",
@@ -93,6 +98,7 @@ export default function ResearchPage() {
   return (
     <>
       <Section
+        as="h1"
         title="Research & Academic Publications"
         subtitle="Exploring where theoretical computer science, mathematical abstraction, computer vision, and decision systems converge."
         action={
@@ -115,15 +121,16 @@ export default function ResearchPage() {
         <div className="space-y-8">
           {/* Peer-Reviewed Publications Section */}
           <div className="space-y-4">
-            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-              Peer-Reviewed Conference Publications
-            </h2>
+            <div>
+              <h2 className="pb-2 font-serif text-xl font-bold text-foreground">
+                Peer-Reviewed Conference Publications
+              </h2>
+              <RuleDraw />
+            </div>
             <div className="space-y-4">
               {publications.map((pub, idx) => (
-                <div
-                  key={idx}
-                  className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:border-accent/50 sm:p-8"
-                >
+                <FadeIn key={idx} direction="up" distance={20} delay={idx * 0.08}>
+                  <SpotlightCard className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm transition-[border-color] duration-(--duration-hover) ease-out hover:border-accent/50 sm:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-faint">
                     <span className="rounded-full border border-border bg-primary/10 px-3 py-1 font-bold text-accent-strong">
                       {pub.publisher} Conference Proceedings
@@ -165,7 +172,7 @@ export default function ResearchPage() {
                         href={pub.ieeeXploreUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover active:scale-95"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground shadow-sm transition-[scale,background-color] duration-(--duration-press) ease-out hover:bg-primary-hover active:scale-[0.97]"
                       >
                         IEEE Xplore Digital Library ↗
                       </a>
@@ -175,7 +182,7 @@ export default function ResearchPage() {
                         href={pub.doiUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-foreground transition-colors hover:border-accent hover:text-accent-strong active:scale-95"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-foreground transition-[scale,border-color,color] duration-(--duration-press) ease-out hover:border-accent hover:text-accent-strong active:scale-[0.97]"
                       >
                         DOI: {pub.doi} ↗
                       </a>
@@ -186,13 +193,15 @@ export default function ResearchPage() {
                   <div className="border-t border-border/60 pt-2">
                     <BibtexCopyButton publication={pub} />
                   </div>
-                </div>
+                  </SpotlightCard>
+                </FadeIn>
               ))}
             </div>
           </div>
 
           {/* Main Thesis Spotlight */}
-          <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+          <FadeIn direction="none" scale={0.97} delay={0.08}>
+            <SpotlightCard className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-faint">
               <span className="rounded-full border border-border bg-muted px-3 py-1 font-bold text-accent-strong">
                 Undergraduate Research Thesis
@@ -236,16 +245,17 @@ export default function ResearchPage() {
               <div className="flex flex-wrap gap-4 pt-2 font-mono text-xs">
                 <Link
                   href={`/projects/${thesisProject.slug}`}
-                  className="inline-flex items-center gap-1 font-bold text-accent-strong hover:underline"
+                  className="kinetic-trigger inline-flex items-center gap-1 font-bold text-accent-strong hover:underline"
                 >
-                  Read Full Research Case Study →
+                  <span>Read Full Research Case Study</span>
+                  <KineticArrow glyph="→" />
                 </Link>
                 {thesisProject.github && (
                   <a
                     href={thesisProject.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-muted-foreground transition-transform hover:text-foreground active:scale-95"
+                    className="inline-flex items-center gap-1.5 text-muted-foreground transition-[scale,color] duration-(--duration-press) ease-out hover:text-foreground active:scale-[0.97]"
                   >
                     <GithubIcon className="size-3.5" />
                     <span>GitHub Code Repository</span>
@@ -253,36 +263,44 @@ export default function ResearchPage() {
                 )}
               </div>
             )}
-          </div>
+            </SpotlightCard>
+          </FadeIn>
 
-          {/* Research Focus Grid */}
+          {/* Research Focus Grid: diagonal wave */}
           <div className="space-y-4">
-            <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
-              Research &amp; Theoretical Focus Areas
-            </h2>
+            <div>
+              <h2 className="pb-2 font-serif text-xl font-bold text-foreground">
+                Research &amp; Theoretical Focus Areas
+              </h2>
+              <RuleDraw />
+            </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {researchFocusAreas.map((area) => (
-                <div
+              {researchFocusAreas.map((area, idx) => (
+                <FadeIn
                   key={area.title}
-                  className="space-y-3 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:border-accent/50"
+                  direction="none"
+                  scale={0.95}
+                  delay={(Math.floor(idx / 3) + (idx % 3)) * STAGGER.normal}
                 >
-                  <h3 className="font-serif text-lg font-bold text-foreground">
-                    {area.title}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {area.description}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {area.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-border bg-muted px-3 py-0.5 font-mono text-[0.68rem] text-foreground"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                  <SpotlightCard className="h-full space-y-3 rounded-2xl border border-border bg-card p-6 shadow-sm transition-[border-color] duration-(--duration-hover) ease-out hover:border-accent/50">
+                    <h3 className="font-serif text-lg font-bold text-foreground">
+                      {area.title}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      {area.description}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {area.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-border bg-muted px-3 py-0.5 font-mono text-[0.68rem] text-foreground"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </SpotlightCard>
+                </FadeIn>
               ))}
             </div>
           </div>

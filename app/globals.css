@@ -51,6 +51,12 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: var(--ease-out);
+
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
 
@@ -109,6 +115,16 @@
     --ring: hsl(199 89% 38%);
 
     --radius: 0.75rem;
+
+    --duration-press: 140ms;
+    --duration-hover: 160ms;
+    --duration-popover: 160ms;
+    --duration-dropdown: 200ms;
+    --duration-modal: 240ms;
+    --duration-reveal: 380ms;
+    --duration-editorial: 520ms;
+    --duration-signature: 760ms;
+    --duration-theme: 450ms;
 
     --sidebar-background: hsl(0 0% 98%);
     --sidebar-foreground: hsl(240 5.3% 26.1%);
@@ -470,34 +486,282 @@ html.preloader-boot .preloader-static {
 
 /* Subtle silhouette outline glow for transparent cutout portraits */
 @utility portrait-cutout-glow {
-  filter:
-    drop-shadow(0 0 1px color-mix(in srgb, var(--accent-strong) 45%, transparent))
+  filter: drop-shadow(
+      0 0 1px color-mix(in srgb, var(--accent-strong) 45%, transparent)
+    )
     drop-shadow(0 0 10px color-mix(in srgb, var(--primary) 22%, transparent));
 }
 
 .dark .portrait-cutout-glow {
-  filter:
-    drop-shadow(0 0 1.5px color-mix(in srgb, var(--accent-strong) 65%, transparent))
+  filter: drop-shadow(
+      0 0 1.5px color-mix(in srgb, var(--accent-strong) 65%, transparent)
+    )
     drop-shadow(0 0 14px color-mix(in srgb, var(--primary) 34%, transparent));
 }
 
 /* Borderless floating hero portrait: soft edge dissolve + ambient silhouette glow */
 @utility portrait-hero-glow {
-  filter:
-    drop-shadow(0 0 1.25px color-mix(in srgb, var(--accent-strong) 45%, transparent))
+  filter: drop-shadow(
+      0 0 1.25px color-mix(in srgb, var(--accent-strong) 45%, transparent)
+    )
     drop-shadow(0 0 16px color-mix(in srgb, var(--primary) 26%, transparent));
 }
 
 .dark .portrait-hero-glow {
-  filter:
-    drop-shadow(0 0 1.5px color-mix(in srgb, var(--accent-strong) 70%, transparent))
+  filter: drop-shadow(
+      0 0 1.5px color-mix(in srgb, var(--accent-strong) 70%, transparent)
+    )
     drop-shadow(0 0 22px color-mix(in srgb, var(--primary) 42%, transparent));
 }
 
 @utility portrait-cutout-fade {
-  mask-image: radial-gradient(
-    62% 62% at 50% 38%,
-    #000 62%,
-    transparent 98%
+  mask-image: radial-gradient(62% 62% at 50% 38%, #000 62%, transparent 98%);
+}
+
+/* PURE-CSS MARQUEE (off main thread, paused offscreen & on pointer hover) */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll var(--marquee-duration, 45s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-viewport[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-viewport:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
   );
+}
+
+/* Cursor-tracked specular spotlight overlay (empty leaf div: zero child recalc) */
+.spotlight-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--duration-surface, var(--duration-modal))
+    var(--ease-out);
+}
+
+/* Dual-arrow kinetic exchange inside CTAs and directional links */
+.kinetic-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+}
+
+.kinetic-arrow-lead,
+.kinetic-arrow-trail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--duration-modal) var(--ease-editorial);
+}
+
+.kinetic-arrow-trail {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-120%, 0, 0);
+}
+
+.kinetic-arrow[data-diagonal="true"] .kinetic-arrow-trail {
+  transform: translate3d(-110%, 110%, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kinetic-trigger:hover .kinetic-arrow-lead {
+    transform: translate3d(120%, 0, 0);
+  }
+  .kinetic-trigger:hover .kinetic-arrow-trail {
+    transform: translate3d(0, 0, 0);
+  }
+  .kinetic-trigger:hover
+    .kinetic-arrow[data-diagonal="true"]
+    .kinetic-arrow-lead {
+    transform: translate3d(110%, -110%, 0);
+  }
+  .kinetic-trigger:hover
+    .kinetic-arrow[data-diagonal="true"]
+    .kinetic-arrow-trail {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* One-shot restrained ring expansion when scroll spine activates a milestone dot */
+@keyframes timeline-dot-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.timeline-dot-ring[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--accent-strong);
+  pointer-events: none;
+  animation: timeline-dot-pulse var(--duration-signature) var(--ease-editorial)
+    1 forwards;
+}
+
+/* Subtle @starting-style enter transitions for copy feedback & inline errors */
+.swap-enter {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+  transition:
+    opacity var(--duration-hover) var(--ease-out),
+    transform var(--duration-hover) var(--ease-out),
+    filter var(--duration-hover) var(--ease-out);
+}
+
+@starting-style {
+  .swap-enter {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(1.5px);
+  }
+}
+
+.fade-enter {
+  opacity: 1;
+  transition: opacity var(--duration-hover) var(--ease-out);
+}
+
+@starting-style {
+  .fade-enter {
+    opacity: 0;
+  }
+}
+
+/* Interruptible CSS grid-row collapse for expandable blocks (e.g. BibTeX) */
+.collapse-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--duration-dropdown) var(--ease-out),
+    opacity var(--duration-dropdown) var(--ease-out);
+}
+
+.collapse-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.collapse-grid-inner {
+  overflow: hidden;
+  transform: translate3d(0, -4px, 0);
+  transition: transform var(--duration-dropdown) var(--ease-out);
+}
+
+.collapse-grid[data-open="true"] .collapse-grid-inner {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Desktop navbar active pill clip-path overlay */
+.nav-pill-overlay {
+  clip-path: inset(0 100% 0 0 round 9999px);
+  transition:
+    clip-path var(--duration-modal) var(--ease-in-out),
+    opacity var(--duration-hover) var(--ease-out);
+}
+
+.nav-pill-overlay[data-no-slide="true"] {
+  transition: opacity var(--duration-hover) var(--ease-out);
+}
+
+/* Global reduced motion: drop movement & looping transforms, keep gentle opacity/color */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+
+  .marquee-duplicate {
+    display: none;
+  }
+
+  .swap-enter {
+    filter: none;
+    transform: none;
+    transition: opacity var(--duration-hover) var(--ease-out);
+  }
+
+  @starting-style {
+    .swap-enter {
+      opacity: 0;
+      transform: none;
+      filter: none;
+    }
+  }
+
+  .collapse-grid-inner {
+    transform: none;
+    transition: none;
+  }
+
+  .nav-pill-overlay {
+    transition: opacity var(--duration-hover) var(--ease-out);
+  }
+
+  .spotlight-layer {
+    display: none;
+  }
+
+  .kinetic-arrow-lead,
+  .kinetic-arrow-trail {
+    transition: none;
+  }
+
+  .timeline-dot-ring[data-active="true"]::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+  }
 }

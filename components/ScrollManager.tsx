@@ -2,6 +2,10 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { cubicBezier } from "framer-motion";
+import { EASE_IN_OUT } from "@/lib/motion";
+
+const easeScroll = cubicBezier(...EASE_IN_OUT);
 
 /* Route-change scroll manager:
    Next.js resets the scroll to 0 synchronously during navigation commit —
@@ -68,11 +72,8 @@ export function ScrollManager() {
       window.scrollTo(0, startY);
     }
 
-    const duration = Math.max(280, Math.min(680, startY * 0.45));
+    const duration = Math.max(200, Math.min(360, startY * 0.25));
     const start = performance.now();
-
-    const easeInOutCubic = (t: number) =>
-      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
     let cancelled = false;
     const aborters: [string, () => void][] = [
@@ -96,7 +97,7 @@ export function ScrollManager() {
         return;
       }
       const progress = Math.min(1, (now - start) / duration);
-      window.scrollTo(0, Math.round(startY * (1 - easeInOutCubic(progress))));
+      window.scrollTo(0, Math.round(startY * (1 - easeScroll(progress))));
       if (progress < 1) {
         raf.current = requestAnimationFrame(step);
       } else {

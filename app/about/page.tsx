@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail } from "lucide-react";
+import { ApertureReveal } from "@/components/animations/ApertureReveal";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { MaskReveal } from "@/components/animations/MaskReveal";
+import { RuleDraw } from "@/components/animations/RuleDraw";
+import { SpotlightCard } from "@/components/animations/SpotlightCard";
 import {
   GithubIcon,
   LinkedinIcon,
@@ -9,6 +14,7 @@ import {
 import { Portrait } from "@/components/Portrait";
 import { Section } from "@/components/Section";
 import { achievements, profile } from "@/lib/content";
+import { STAGGER } from "@/lib/motion";
 
 export const metadata: Metadata = {
   title: "About Me & Academic Vision",
@@ -30,16 +36,20 @@ export default function AboutPage() {
     <>
       {/* WHO I AM */}
       <Section
+        as="h1"
         title="About M. Aktaruzzaman Opu"
         subtitle="CSE graduate (Rank 1st), Computer Vision researcher, and aspiring university Lecturer."
       >
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-6">
-          {/* Primary Portrait */}
-          <Portrait
-            variant="primary"
-            priority
+          {/* Primary Portrait: shutter wipe + subtle parallax */}
+          <ApertureReveal
+            from="bottom"
+            trigger="mount"
+            parallaxOffset={18}
             className="mx-auto w-full max-w-xs lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:max-w-none"
-          />
+          >
+            <Portrait variant="primary" priority className="w-full" />
+          </ApertureReveal>
 
           {/* Main Story Column */}
           <div className="space-y-6 text-base leading-relaxed text-muted-foreground lg:col-span-8 lg:col-start-1 lg:row-span-2 lg:row-start-1">
@@ -87,9 +97,12 @@ export default function AboutPage() {
               <h2 className="border-b border-border pb-2 font-serif text-xl font-bold text-foreground">
                 Academic Career &amp; Teaching Vision
               </h2>
-              <blockquote className="border-l-2 border-accent pl-4 font-serif text-lg text-foreground">
-                “{profile.statement}”
-              </blockquote>
+              <div className="flex gap-4">
+                <RuleDraw orientation="vertical" accent delay={0.1} />
+                <blockquote className="font-serif text-lg text-foreground">
+                  <MaskReveal delay={0.08}>“{profile.statement}”</MaskReveal>
+                </blockquote>
+              </div>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 {profile.longTermGoal}
               </p>
@@ -241,28 +254,32 @@ export default function AboutPage() {
       >
         <div className="grid gap-4 sm:grid-cols-2">
           {achievements.map((item, idx) => (
-            <div
+            <FadeIn
               key={idx}
-              className="space-y-2.5 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:border-accent/50"
+              direction={idx % 2 === 0 ? "right" : "left"}
+              distance={20}
+              delay={Math.min(idx, 5) * STAGGER.editorial}
             >
-              <div className="flex items-center justify-between font-mono text-xs text-faint">
-                <span className="rounded-full border border-border bg-muted px-3 py-0.5 font-semibold text-accent-strong">
-                  {item.category}
-                </span>
-                <span>{item.year}</span>
-              </div>
-              <h3 className="font-serif text-base font-bold text-foreground">
-                {item.title}
-              </h3>
-              {item.organization && (
-                <p className="font-mono text-xs text-faint">
-                  {item.organization}
+              <SpotlightCard className="h-full space-y-2.5 rounded-2xl border border-border bg-card p-6 shadow-sm transition-[border-color] duration-(--duration-hover) ease-out hover:border-accent/50">
+                <div className="flex items-center justify-between font-mono text-xs text-faint">
+                  <span className="rounded-full border border-border bg-muted px-3 py-0.5 font-semibold text-accent-strong">
+                    {item.category}
+                  </span>
+                  <span>{item.year}</span>
+                </div>
+                <h3 className="font-serif text-base font-bold text-foreground">
+                  {item.title}
+                </h3>
+                {item.organization && (
+                  <p className="font-mono text-xs text-faint">
+                    {item.organization}
+                  </p>
+                )}
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {item.description}
                 </p>
-              )}
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                {item.description}
-              </p>
-            </div>
+              </SpotlightCard>
+            </FadeIn>
           ))}
         </div>
       </Section>

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { CopyEmail } from "@/components/CopyEmail";
 import { FadeIn } from "@/components/animations/FadeIn";
+import { KineticArrow, KineticCTA } from "@/components/animations/KineticCTA";
+import { MaskReveal } from "@/components/animations/MaskReveal";
+import { RuleDraw } from "@/components/animations/RuleDraw";
 import {
   GithubIcon,
   LinkedinIcon,
@@ -13,23 +16,29 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-background/80 transition-colors max-md:pb-24">
-      {/* Big CTA band — Aditya Gupta language: giant uppercase closing question */}
+    <footer className="bg-background/80 transition-colors max-md:pb-24">
+      <RuleDraw />
+      {/* Big CTA band — monumental masked display reveal + magnetic CTA */}
       <div className="px-6 py-16 text-center sm:py-20">
-        <FadeIn direction="up" duration={0.45}>
+        <FadeIn direction="up" distance={10}>
           <p className="mb-3 font-mono text-[0.68rem] font-semibold tracking-widest text-accent-strong uppercase sm:text-xs">
             Academic &amp; Research Inquiries
           </p>
-          <h2 className="font-serif text-3xl leading-[0.95] font-bold tracking-tight text-foreground uppercase sm:text-5xl lg:text-6xl">
-            Let&apos;s Connect
-          </h2>
+        </FadeIn>
+        <h2 className="font-serif text-3xl leading-[0.95] font-bold tracking-tight text-foreground uppercase sm:text-5xl lg:text-6xl">
+          <MaskReveal delay={0.08}>Let&apos;s Connect</MaskReveal>
+        </h2>
+        <FadeIn direction="up" distance={14} delay={0.18}>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-md shadow-accent/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover"
-            >
-              Get in Touch →
-            </Link>
+            <KineticCTA>
+              <Link
+                href="/contact"
+                className="kinetic-trigger inline-flex items-center gap-1.5 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-md shadow-accent/25 transition-[translate,scale,background-color,box-shadow] duration-(--duration-hover) ease-out hover:-translate-y-0.5 hover:bg-primary-hover active:scale-[0.97]"
+              >
+                <span>Get in Touch</span>
+                <KineticArrow glyph="→" />
+              </Link>
+            </KineticCTA>
             <CopyEmail />
           </div>
         </FadeIn>

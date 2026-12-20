@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { Mail, ArrowUpRight } from "lucide-react";
+import { Mail } from "lucide-react";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { KineticArrow } from "@/components/animations/KineticCTA";
+import { SpotlightCard } from "@/components/animations/SpotlightCard";
 import {
   GithubIcon,
   LinkedinIcon,
@@ -9,6 +12,7 @@ import {
 import { Section } from "@/components/Section";
 import { ContactForm } from "@/components/ContactForm";
 import { profile } from "@/lib/content";
+import { STAGGER } from "@/lib/motion";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -73,6 +77,7 @@ export default function ContactPage() {
   return (
     <>
       <Section
+        as="h1"
         title="Send a Message"
         subtitle="Open to university Lecturer positions, academic opportunities, and research collaborations. Send a message below."
       >
@@ -84,38 +89,48 @@ export default function ContactPage() {
         subtitle="Prefer direct communication? Feel free to reach out via these channels."
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          {contactItems.map((item) => {
+          {contactItems.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <a
+              <FadeIn
                 key={item.label}
-                href={item.href}
-                target={item.href.startsWith("mailto:") ? undefined : "_blank"}
-                rel="noreferrer"
-                className="group block cursor-pointer space-y-3 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-md hover:shadow-accent/5 active:scale-[0.99]"
+                direction={idx % 2 === 0 ? "right" : "left"}
+                distance={18}
+                delay={idx * STAGGER.normal}
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex size-8 items-center justify-center rounded-xl border border-border bg-muted/60 text-foreground transition-colors group-hover:border-accent/40 group-hover:text-accent-strong">
-                      <Icon className="size-4" />
+                <SpotlightCard className="group h-full rounded-2xl border border-border bg-card shadow-sm transition-[translate,scale,border-color,box-shadow] duration-(--duration-hover) ease-out hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-md hover:shadow-accent/5 active:scale-[0.99]">
+                  <a
+                    href={item.href}
+                    target={item.href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel="noreferrer"
+                    className="kinetic-trigger block cursor-pointer space-y-3 p-6"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2.5">
+                        <div className="flex size-8 items-center justify-center rounded-xl border border-border bg-muted/60 text-foreground transition-colors group-hover:border-accent/40 group-hover:text-accent-strong">
+                          <Icon className="size-4" />
+                        </div>
+                        <span className="font-mono text-xs font-semibold text-accent-strong">
+                          {item.label}
+                        </span>
+                      </div>
+                      <span className="text-sm text-muted-foreground transition-colors group-hover:text-accent-strong">
+                        <KineticArrow glyph="↗" diagonal />
+                      </span>
                     </div>
-                    <span className="font-mono text-xs font-semibold text-accent-strong">
-                      {item.label}
-                    </span>
-                  </div>
-                  <ArrowUpRight className="size-4 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-strong" />
-                </div>
 
-                <div>
-                  <span className="block font-serif text-lg font-bold text-foreground transition-colors group-hover:text-accent-strong">
-                    {item.value}
-                  </span>
-                </div>
+                    <div>
+                      <span className="block font-serif text-lg font-bold text-foreground transition-colors group-hover:text-accent-strong">
+                        {item.value}
+                      </span>
+                    </div>
 
-                <p className="font-mono text-xs text-muted-foreground">
-                  {item.note}
-                </p>
-              </a>
+                    <p className="font-mono text-xs text-muted-foreground">
+                      {item.note}
+                    </p>
+                  </a>
+                </SpotlightCard>
+              </FadeIn>
             );
           })}
         </div>

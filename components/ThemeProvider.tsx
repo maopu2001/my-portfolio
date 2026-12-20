@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { MotionConfig } from "framer-motion";
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 import { usePalette, type PaletteId } from "@/lib/themes";
 
@@ -49,9 +50,11 @@ export function ThemeProvider({
   ...props
 }: React.ComponentProps<typeof NextThemesProvider>) {
   return (
-    <NextThemesProvider {...props}>
-      <FaviconSync />
-      {children}
-    </NextThemesProvider>
+    <MotionConfig reducedMotion="user">
+      <NextThemesProvider {...props}>
+        <FaviconSync />
+        {children}
+      </NextThemesProvider>
+    </MotionConfig>
   );
 }

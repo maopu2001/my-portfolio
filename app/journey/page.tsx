@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/animations/StaggerContainer";
+import {
+  TimelineEntry,
+  TimelineSpine,
+} from "@/components/animations/TimelineSpine";
 import { Section } from "@/components/Section";
 import { timeline } from "@/lib/content";
+import { STAGGER } from "@/lib/motion";
 
 export const metadata: Metadata = {
   title: "Academic & Engineering Journey",
@@ -22,15 +31,16 @@ export default function JourneyPage() {
   return (
     <>
       <Section
+        as="h1"
         title="Academic & Engineering Journey"
         subtitle="A chronological record of academic milestones, teaching experience, competitive programming, research, and side projects (2022–2026)."
       >
-        <div className="relative ml-4 space-y-12 border-l border-border pb-4 pl-8">
+        <TimelineSpine className="ml-4 space-y-12 pb-4 pl-8">
           {timeline.map((item) => (
-            <div key={item.year} className="group relative">
-              {/* Timeline Node Dot */}
-              <div className="absolute top-1.5 left-[-41px] size-4 rounded-full border-2 border-accent bg-background transition-transform group-hover:scale-125" />
-
+            <TimelineEntry
+              key={item.year}
+              dotClassName="-left-[39.5px] size-4"
+            >
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
                   <span className="text-sm font-bold text-accent-strong">
@@ -50,33 +60,41 @@ export default function JourneyPage() {
                   {item.description}
                 </p>
 
-                {/* Associated Projects */}
+                {/* Associated Projects: cascading tag chips */}
                 <div className="pt-2">
-                  <div className="flex flex-wrap gap-2">
+                  <StaggerContainer
+                    staggerDelay={STAGGER.pill}
+                    initialDelay={0.08}
+                    className="flex flex-wrap gap-2"
+                  >
                     {item.projects.map((p) => (
-                      <div
+                      <StaggerItem
                         key={p.title}
-                        className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1 font-mono text-xs text-foreground shadow-sm"
+                        offsetY={6}
+                        scale={0.92}
+                        duration={0.28}
                       >
-                        <span className="font-bold text-accent-strong">#</span>
-                        {p.slug ? (
-                          <Link
-                            href={`/projects/${p.slug}`}
-                            className="font-medium hover:text-accent-strong hover:underline"
-                          >
-                            {p.title}
-                          </Link>
-                        ) : (
-                          <span>{p.title}</span>
-                        )}
-                      </div>
+                        <div className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1 font-mono text-xs text-foreground shadow-sm">
+                          <span className="font-bold text-accent-strong">#</span>
+                          {p.slug ? (
+                            <Link
+                              href={`/projects/${p.slug}`}
+                              className="font-medium hover:text-accent-strong hover:underline"
+                            >
+                              {p.title}
+                            </Link>
+                          ) : (
+                            <span>{p.title}</span>
+                          )}
+                        </div>
+                      </StaggerItem>
                     ))}
-                  </div>
+                  </StaggerContainer>
                 </div>
               </div>
-            </div>
+            </TimelineEntry>
           ))}
-        </div>
+        </TimelineSpine>
       </Section>
     </>
   );

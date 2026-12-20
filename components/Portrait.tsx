@@ -16,7 +16,7 @@ export function Portrait({
 }: PortraitProps) {
   const portrait = profile.portrait;
   const rawSrc =
-    variant === "headshot" || "header"
+    variant === "headshot" || variant === "header"
       ? (portrait?.headshot ?? portrait?.primary)
       : (portrait?.primary ?? portrait?.headshot);
   const src = getCdnUrl(rawSrc);

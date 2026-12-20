@@ -2,41 +2,69 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
+import {
+  BEAT,
+  DURATION,
+  EASE_EDITORIAL,
+  STAGGER,
+  VIEWPORT_ONCE,
+  revealTransform,
+} from "@/lib/motion";
 
 type StaggerContainerProps = {
   children: ReactNode;
   staggerDelay?: number;
-  /** While held, children render statically (no hidden state) — used to keep
-   *  above-the-fold entrances from playing behind the session preloader. */
+  initialDelay?: number;
+  /** While held, children stay in their initial hidden state behind the preloader. */
   hold?: boolean;
+  /** Skip the initial entrance animation (renders visible at frame 0, e.g. when preloader was skipped). */
+  skipInitial?: boolean;
+  /** Use mount-driven animation for above-the-fold sections instead of whileInView. */
+  trigger?: "inView" | "mount";
   className?: string;
 };
 
 export function StaggerContainer({
   children,
-  staggerDelay = 0.1,
+  staggerDelay = STAGGER.normal,
+  initialDelay = 0,
   hold = false,
+  skipInitial = false,
+  trigger = "inView",
   className = "",
 }: StaggerContainerProps) {
   const shouldReduceMotion = useReducedMotion();
+  const effectiveStagger = shouldReduceMotion ? 0 : staggerDelay;
 
-  if (shouldReduceMotion || hold) {
-    return <div className={className}>{children}</div>;
+  const variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: effectiveStagger,
+        delayChildren: shouldReduceMotion ? 0 : initialDelay,
+      },
+    },
+  };
+
+  if (trigger === "mount") {
+    return (
+      <motion.div
+        initial={skipInitial ? false : "hidden"}
+        animate={hold ? "hidden" : "visible"}
+        variants={variants}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
   }
 
   return (
     <motion.div
-      initial="hidden"
+      initial={skipInitial ? false : "hidden"}
       whileInView="visible"
-      viewport={{ once: true, margin: "-40px" }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: staggerDelay,
-          },
-        },
-      }}
+      viewport={VIEWPORT_ONCE}
+      variants={variants}
       className={className}
     >
       {children}
@@ -46,27 +74,38 @@ export function StaggerContainer({
 
 export function StaggerItem({
   children,
+  offsetX = 0,
+  offsetY = 18,
+  scale = 1,
+  duration = DURATION.reveal,
   className = "",
 }: {
   children: ReactNode;
+  offsetX?: number;
+  offsetY?: number;
+  scale?: number;
+  duration?: number;
   className?: string;
 }) {
   const shouldReduceMotion = useReducedMotion();
 
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 20 },
+        hidden: {
+          opacity: 0,
+          transform: revealTransform(
+            shouldReduceMotion ? 0 : offsetX,
+            shouldReduceMotion ? 0 : offsetY,
+            shouldReduceMotion ? 1 : scale,
+          ),
+        },
         visible: {
           opacity: 1,
-          y: 0,
+          transform: revealTransform(0, 0, 1),
           transition: {
-            duration: 0.45,
-            ease: [0.25, 0.1, 0.25, 1.0],
+            duration: shouldReduceMotion ? BEAT.micro : duration,
+            ease: EASE_EDITORIAL,
           },
         },
       }}

@@ -15,9 +15,11 @@ import {
   X,
   SlidersHorizontal,
   RotateCcw,
-  ArrowUpRight,
   ExternalLink,
 } from "lucide-react";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { KineticArrow } from "@/components/animations/KineticCTA";
+import { SpotlightCard } from "@/components/animations/SpotlightCard";
 import { GithubIcon } from "@/components/icons/BrandIcons";
 import { Button } from "@/components/ui/button";
 import {
@@ -75,112 +77,136 @@ function getVisiblePages(
   return pages;
 }
 
-function ProjectArchiveCard({ project }: { project: Project }) {
-  return (
-    <article className="group flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 transition-all duration-300 hover:border-accent/50 hover:shadow-md hover:shadow-accent/5 active:scale-[0.995] sm:gap-6 sm:p-6 lg:flex-row lg:items-start">
-      {/* Thumbnail */}
-      {project.image && (
-        <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-border bg-muted lg:h-full lg:w-64">
-          <Image
-            src={getCdnUrl(project.image)}
-            alt={project.title}
-            fill
-            unoptimized
-            sizes="(max-width: 1024px) 100vw, 256px"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
-      )}
+function ProjectArchiveCard({
+  project,
+  index,
+  skipInitial,
+}: {
+  project: Project;
+  index: number;
+  skipInitial: boolean;
+}) {
+  const isEven = index % 2 === 0;
+  const card = (
+    <SpotlightCard className="group rounded-2xl border border-border bg-card p-4 transition-[scale,border-color,box-shadow] duration-(--duration-hover) ease-out hover:border-accent/50 hover:shadow-md hover:shadow-accent/5 active:scale-[0.99] sm:p-6">
+      <article className="flex flex-col gap-4 sm:gap-6 lg:flex-row lg:items-start">
+        {/* Thumbnail */}
+        {project.image && (
+          <div className="relative aspect-7/5 w-full shrink-0 overflow-hidden rounded-xl border border-border bg-muted lg:h-full lg:w-64">
+            <Image
+              src={getCdnUrl(project.image)}
+              alt={project.title}
+              fill
+              unoptimized
+              sizes="(max-width: 1024px) 100vw, 256px"
+              className="object-cover transition-transform duration-(--duration-reveal) ease-out group-hover:scale-[1.03]"
+            />
+          </div>
+        )}
 
-      {/* Body */}
-      <div className="flex flex-1 flex-col justify-between gap-3">
-        <div>
-          <div className="mb-1 flex items-center justify-between font-mono text-[0.7rem] text-muted-foreground sm:text-xs">
-            <span className="font-semibold text-accent-strong">
-              {project.categoryLabel}
-            </span>
-            <div className="flex items-center gap-2">
-              <span>{project.year}</span>
-              <span>•</span>
-              <span className="font-medium text-foreground">
-                {project.status}
+        {/* Body */}
+        <div className="flex flex-1 flex-col justify-between gap-3">
+          <div>
+            <div className="mb-1 flex items-center justify-between font-mono text-[0.7rem] text-muted-foreground sm:text-xs">
+              <span className="font-semibold text-accent-strong">
+                {project.categoryLabel}
               </span>
+              <div className="flex items-center gap-2">
+                <span>{project.year}</span>
+                <span>•</span>
+                <span className="font-medium text-foreground">
+                  {project.status}
+                </span>
+              </div>
+            </div>
+
+            <h3 className="font-serif text-lg font-bold text-foreground transition-colors group-hover:text-accent-strong sm:text-xl">
+              <Link
+                href={`/projects/${project.slug}`}
+                className="hover:underline"
+              >
+                {project.title}
+              </Link>
+            </h3>
+
+            <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              {project.description}
+            </p>
+          </div>
+
+          <div>
+            {/* Tech stack */}
+            <div className="mt-2 flex flex-wrap gap-1 sm:mt-3 sm:gap-1.5">
+              {project.technologies.slice(0, 5).map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full border border-border bg-muted px-2.5 py-0.5 font-mono text-[0.65rem] text-foreground sm:text-[0.7rem]"
+                >
+                  {tech}
+                </span>
+              ))}
+              {project.technologies.length > 5 && (
+                <span className="rounded-full border border-border bg-muted/60 px-2.5 py-0.5 font-mono text-[0.65rem] text-faint sm:text-[0.7rem]">
+                  +{project.technologies.length - 5}
+                </span>
+              )}
+            </div>
+
+            {/* Actions */}
+            <div className="mt-3 flex items-center gap-3 font-mono text-xs sm:mt-4 sm:gap-4">
+              <Link
+                href={`/projects/${project.slug}`}
+                className="kinetic-trigger inline-flex items-center gap-1 font-semibold text-accent-strong transition-transform duration-(--duration-press) ease-out hover:underline active:scale-[0.97]"
+              >
+                <span>Read Case Study</span>
+                <KineticArrow glyph="↗" diagonal />
+              </Link>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-muted-foreground transition-[scale,color] duration-(--duration-press) ease-out hover:text-foreground active:scale-[0.97]"
+                >
+                  <GithubIcon className="size-3.5" />
+                  <span>GitHub</span>
+                </a>
+              )}
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-muted-foreground transition-[scale,color] duration-(--duration-press) ease-out hover:text-foreground active:scale-[0.97]"
+                >
+                  <ExternalLink className="size-3.5" />
+                  <span>Live Demo</span>
+                </a>
+              )}
             </div>
           </div>
-
-          <h3 className="font-serif text-lg font-bold text-foreground transition-colors group-hover:text-accent-strong sm:text-xl">
-            <Link
-              href={`/projects/${project.slug}`}
-              className="hover:underline"
-            >
-              {project.title}
-            </Link>
-          </h3>
-
-          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-            {project.description}
-          </p>
         </div>
+      </article>
+    </SpotlightCard>
+  );
 
-        <div>
-          {/* Tech stack */}
-          <div className="mt-2 flex flex-wrap gap-1 sm:mt-3 sm:gap-1.5">
-            {project.technologies.slice(0, 5).map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-border bg-muted px-2.5 py-0.5 font-mono text-[0.65rem] text-foreground sm:text-[0.7rem]"
-              >
-                {tech}
-              </span>
-            ))}
-            {project.technologies.length > 5 && (
-              <span className="rounded-full border border-border bg-muted/60 px-2.5 py-0.5 font-mono text-[0.65rem] text-faint sm:text-[0.7rem]">
-                +{project.technologies.length - 5}
-              </span>
-            )}
-          </div>
+  if (skipInitial) return card;
 
-          {/* Actions */}
-          <div className="mt-3 flex items-center gap-3 font-mono text-xs sm:mt-4 sm:gap-4">
-            <Link
-              href={`/projects/${project.slug}`}
-              className="inline-flex items-center gap-1 font-semibold text-accent-strong hover:underline active:scale-95"
-            >
-              <span>Read Case Study</span>
-              <ArrowUpRight className="size-3.5" />
-            </Link>
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground active:scale-95"
-              >
-                <GithubIcon className="size-3.5" />
-                <span>GitHub</span>
-              </a>
-            )}
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground active:scale-95"
-              >
-                <ExternalLink className="size-3.5" />
-                <span>Live Demo</span>
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    </article>
+  return (
+    <FadeIn
+      direction={isEven ? "right" : "left"}
+      distance={56}
+      viewport={{ once: true, margin: "0px 0px -100px 0px" }}
+    >
+      {card}
+    </FadeIn>
   );
 }
 
 export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [hasInteracted, setHasInteracted] = useState(false);
   const archiveTopRef = useRef<HTMLDivElement>(null);
 
   const router = useRouter();
@@ -286,16 +312,19 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
   );
 
   const handleCategoryChange = (category: string) => {
+    setHasInteracted(true);
     setSelectedCategory(category);
     resetPageQuery();
   };
 
   const handleSearchChange = (value: string) => {
+    setHasInteracted(true);
     setSearchQuery(value);
     resetPageQuery();
   };
 
   const handleResetFilters = () => {
+    setHasInteracted(true);
     setSelectedCategory("all");
     setSearchQuery("");
     resetPageQuery();
@@ -327,7 +356,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
             aria-label="Search projects by title, description or technology"
-            className="h-10 w-full rounded-full border border-border bg-card px-11 text-xs text-foreground shadow-sm transition-all duration-200 outline-none placeholder:text-muted-foreground focus:border-accent focus:ring-2 focus:ring-accent/20 sm:h-11 sm:text-sm"
+            className="h-10 w-full rounded-full border border-border bg-card px-11 text-xs text-foreground shadow-sm transition-[border-color,box-shadow] duration-(--duration-hover) ease-out outline-none placeholder:text-muted-foreground focus:border-accent focus:ring-2 focus:ring-accent/20 sm:h-11 sm:text-sm"
           />
           {searchQuery && (
             <button
@@ -410,7 +439,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
           <button
             type="button"
             onClick={handleResetFilters}
-            className="mt-4 inline-flex cursor-pointer items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-all hover:bg-primary-hover active:scale-95"
+            className="mt-4 inline-flex cursor-pointer items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-[scale,background-color] duration-(--duration-press) ease-out hover:bg-primary-hover active:scale-[0.97]"
           >
             Reset Filters
           </button>
@@ -433,9 +462,14 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                   {featuredOnPage.length} highlighted
                 </span>
               </div>
-              <div className="grid gap-4 sm:gap-6">
-                {featuredOnPage.map((project) => (
-                  <ProjectArchiveCard key={project.slug} project={project} />
+              <div className="grid gap-4 overflow-x-clip sm:gap-6">
+                {featuredOnPage.map((project, idx) => (
+                  <ProjectArchiveCard
+                    key={project.slug}
+                    project={project}
+                    index={idx}
+                    skipInitial={hasInteracted}
+                  />
                 ))}
               </div>
             </section>
@@ -457,9 +491,14 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                   {otherOnPage.length} on this page
                 </span>
               </div>
-              <div className="grid gap-4 sm:gap-6">
-                {otherOnPage.map((project) => (
-                  <ProjectArchiveCard key={project.slug} project={project} />
+              <div className="grid gap-4 overflow-x-clip sm:gap-6">
+                {otherOnPage.map((project, idx) => (
+                  <ProjectArchiveCard
+                    key={project.slug}
+                    project={project}
+                    index={featuredOnPage.length + idx}
+                    skipInitial={hasInteracted}
+                  />
                 ))}
               </div>
             </section>

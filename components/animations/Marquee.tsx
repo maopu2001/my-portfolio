@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 type MarqueeProps = {
   children: ReactNode;
@@ -13,48 +12,48 @@ type MarqueeProps = {
 export function Marquee({
   children,
   direction = "left",
-  speed = 25,
+  speed = 45,
   className = "",
 }: MarqueeProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(containerRef);
-  const shouldReduceMotion = useReducedMotion();
+  const [inView, setInView] = useState(true);
 
-  if (shouldReduceMotion) {
-    return (
-      <div
-        ref={containerRef}
-        className={`flex overflow-x-auto whitespace-nowrap ${className}`}
-      >
-        <div className="flex shrink-0 items-center gap-6">{children}</div>
-      </div>
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry?.isIntersecting ?? true);
+      },
+      { threshold: 0 },
     );
-  }
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const trackStyle = {
+    "--marquee-duration": `${speed}s`,
+    animationDirection: direction === "right" ? "reverse" : "normal",
+  } as CSSProperties;
 
   return (
     <div
       ref={containerRef}
-      className={`flex overflow-hidden whitespace-nowrap ${className}`}
+      data-paused={!inView ? "true" : undefined}
+      className={`marquee-viewport flex overflow-hidden whitespace-nowrap ${className}`}
     >
-      <motion.div
-        className="flex shrink-0 items-center gap-6"
-        animate={
-          inView
-            ? { x: direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"] }
-            : {}
-        }
-        transition={{
-          repeat: Infinity,
-          ease: "linear",
-          duration: speed,
-        }}
-      >
+      <div className="marquee-track flex shrink-0 items-center gap-6" style={trackStyle}>
         <div className="flex shrink-0 items-center gap-6">{children}</div>
-        {/* Duplicate copy for the seamless loop — hidden from screen readers */}
-        <div className="flex shrink-0 items-center gap-6" aria-hidden="true">
+        {/* Duplicate copy for the seamless loop — hidden from screen readers and reduced-motion */}
+        <div
+          className="marquee-duplicate flex shrink-0 items-center gap-6"
+          aria-hidden="true"
+        >
           {children}
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,9 @@
 "use client";
 
+import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Home, FolderGit2, BookOpen, User, Mail, Search } from "lucide-react";
 import { openCommandPalette } from "@/components/CommandPalette";
 import { ThemeCustomizer } from "@/components/ThemeCustomizer";
@@ -32,13 +34,74 @@ function isLinkActive(pathname: string, href: string) {
 
 export function Navbar() {
   const pathname = usePathname();
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+  const dockTransform = useTransform(
+    scrollY,
+    [0, 64],
+    ["scale(1)", "scale(0.985)"],
+  );
+  const dockShadow = useTransform(
+    scrollY,
+    [0, 64],
+    [
+      "0 4px 12px -4px rgba(0, 0, 0, 0.08)",
+      "0 12px 28px -8px rgba(0, 0, 0, 0.22)",
+    ],
+  );
+  const navRef = useRef<HTMLElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const prevActiveRef = useRef<number | null>(null);
+
+  const activeIndex = DESKTOP_NAV_ITEMS.findIndex((item) =>
+    isLinkActive(pathname, item.href),
+  );
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const overlay = overlayRef.current;
+    if (!nav || !overlay) return;
+
+    const updateClip = (shouldSlide: boolean) => {
+      if (activeIndex === -1) {
+        overlay.dataset.active = "false";
+        return;
+      }
+      const el = linkRefs.current[activeIndex];
+      if (!el) return;
+
+      const left = el.offsetLeft;
+      const right = Math.max(0, nav.offsetWidth - (el.offsetLeft + el.offsetWidth));
+
+      overlay.dataset.noSlide = shouldSlide ? "false" : "true";
+      overlay.style.clipPath = `inset(0 ${right}px 0 ${left}px round 9999px)`;
+      overlay.dataset.active = "true";
+    };
+
+    const prev = prevActiveRef.current;
+    const shouldSlide = prev !== null && prev !== -1 && activeIndex !== -1 && prev !== activeIndex;
+    updateClip(shouldSlide);
+    prevActiveRef.current = activeIndex;
+
+    const ro = new ResizeObserver(() => updateClip(false));
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [activeIndex]);
 
   return (
     <>
       {/* 1. DESKTOP FLOATING NAVBAR (lg+) - Full, spacious, comfortable proportions */}
       <header className="fixed inset-x-0 top-5 z-50 flex justify-center px-4 max-lg:hidden">
         <div className="absolute inset-x-0 -top-5 h-22 bg-linear-to-b from-background to-background/0" />
-        <div className="flex h-12 items-center justify-between gap-6 rounded-full border border-border bg-background/90 px-2.5 shadow-md backdrop-blur-xl transition-all duration-300 hover:border-accent/50 xl:gap-8">
+        <motion.div
+          style={
+            shouldReduceMotion
+              ? undefined
+              : { transform: dockTransform, boxShadow: dockShadow }
+          }
+          className="flex h-12 items-center justify-between gap-6 rounded-full border border-border bg-background/92 px-2.5 backdrop-blur-xl transition-[border-color] duration-(--duration-hover) ease-out hover:border-accent/50 xl:gap-8"
+        >
           {/* Logo / Home Link */}
           <Link
             href="/"
@@ -46,33 +109,51 @@ export function Navbar() {
             aria-label={`${profile.name} Home`}
           >
             <Portrait variant="header" priority className="size-8" />
-            <span className="font-mono text-sm tracking-tight font-semibold transition-colors group-hover:text-accent-strong xl:text-base">
+            <span className="font-mono text-sm font-semibold tracking-tight transition-colors duration-(--duration-hover) ease-out group-hover:text-accent-strong xl:text-base">
               {profile.name}
             </span>
           </Link>
 
-          {/* Primary Navigation Links */}
+          {/* Primary Navigation Links with pure-CSS clip-path sliding active pill */}
           <nav
-            className="flex items-center gap-1.5"
+            ref={navRef}
+            className="relative flex items-center gap-1.5"
             aria-label="Main Navigation"
           >
-            {DESKTOP_NAV_ITEMS.map((item) => {
-              const active = isLinkActive(pathname, item.href);
+            {DESKTOP_NAV_ITEMS.map((item, i) => {
+              const active = i === activeIndex;
               return (
                 <Link
                   key={item.href}
+                  ref={(node) => {
+                    linkRefs.current[i] = node;
+                  }}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-full px-4 py-2 text-xs font-medium transition-all duration-150 ${
-                    active
-                      ? "bg-primary font-semibold text-primary-foreground shadow-sm shadow-accent/25"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                  }`}
+                  className="rounded-full px-4 py-2 text-xs font-medium text-muted-foreground transition-[color,background-color] duration-(--duration-hover) ease-out hover:bg-muted hover:text-foreground"
                 >
                   {item.label}
                 </Link>
               );
             })}
+
+            {/* Duplicate active-styled copy clipped to active tab bounds (off main thread) */}
+            <div
+              ref={overlayRef}
+              aria-hidden="true"
+              data-active={activeIndex === -1 ? "false" : "true"}
+              data-no-slide="true"
+              className="nav-pill-overlay pointer-events-none absolute inset-0 flex items-center gap-1.5 bg-primary text-primary-foreground shadow-sm shadow-accent/25 data-[active=false]:opacity-0 data-[active=true]:opacity-100"
+            >
+              {DESKTOP_NAV_ITEMS.map((item) => (
+                <span
+                  key={item.href}
+                  className="rounded-full px-4 py-2 text-xs font-medium whitespace-nowrap"
+                >
+                  {item.label}
+                </span>
+              ))}
+            </div>
           </nav>
 
           {/* Utility Cluster: Search + Theme + CV */}
@@ -81,7 +162,7 @@ export function Navbar() {
               type="button"
               onClick={openCommandPalette}
               aria-label="Open command palette (Press ⌘K)"
-              className="flex cursor-pointer items-center gap-2 rounded-full border border-border bg-muted/60 px-3.5 py-1.5 font-mono text-xs text-muted-foreground transition-all duration-150 hover:border-accent hover:text-foreground active:scale-95"
+              className="flex cursor-pointer items-center gap-2 rounded-full border border-border bg-muted/60 px-3.5 py-1.5 font-mono text-xs text-muted-foreground transition-[scale,border-color,color] duration-(--duration-hover) ease-out hover:border-accent hover:text-foreground active:scale-[0.97]"
             >
               <Search className="size-3.5 text-muted-foreground" />
               <span className="text-xs">Search</span>
@@ -94,12 +175,12 @@ export function Navbar() {
 
             <Link
               href="/cv"
-              className="rounded-full border border-border bg-card px-4 py-1.5 font-mono text-xs text-foreground transition-all duration-150 hover:border-accent hover:text-accent-strong active:scale-95"
+              className="rounded-full border border-border bg-card px-4 py-1.5 font-mono text-xs text-foreground transition-[scale,border-color,color] duration-(--duration-hover) ease-out hover:border-accent hover:text-accent-strong active:scale-[0.97]"
             >
               CV ↗
             </Link>
           </div>
-        </div>
+        </motion.div>
       </header>
 
       {/* 2. MOBILE TOP BAR (Mobile only: Logo on left + Search & Theme on right) */}
@@ -107,7 +188,7 @@ export function Navbar() {
         <div className="absolute inset-x-0 -top-3 h-16 bg-linear-to-b from-background to-background/0" />
         <Link
           href="/"
-          className="pointer-events-auto flex h-10 items-center gap-2 rounded-full border border-border bg-background/90 pl-1.5 pr-4 py-1.5 font-mono text-xs font-semibold text-foreground shadow-sm backdrop-blur-xl transition-transform active:scale-95"
+          className="pointer-events-auto flex h-10 items-center gap-2 rounded-full border border-border bg-background/90 py-1.5 pr-4 pl-1.5 font-mono text-xs font-semibold text-foreground shadow-sm backdrop-blur-xl transition-transform duration-(--duration-press) ease-out active:scale-[0.97]"
           aria-label={`${profile.name} Home`}
         >
           <Portrait variant="header" priority className="size-7" />
@@ -119,7 +200,7 @@ export function Navbar() {
             type="button"
             onClick={openCommandPalette}
             aria-label="Search portfolio"
-            className="flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-transform hover:text-foreground active:scale-90"
+            className="flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-[scale,color] duration-(--duration-press) ease-out hover:text-foreground active:scale-[0.97]"
           >
             <Search className="size-4" />
           </button>
@@ -144,14 +225,14 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1 transition-all active:scale-95 ${
+                className={`flex min-h-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1 transition-[scale,color] duration-(--duration-press) ease-out active:scale-[0.97] ${
                   active
-                    ? "text-accent-strong font-bold"
+                    ? "font-bold text-accent-strong"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <Icon
-                  className={`size-4 transition-transform ${active ? "scale-110" : ""}`}
+                  className={`size-4 transition-transform duration-(--duration-hover) ease-out ${active ? "scale-110" : ""}`}
                 />
                 <span className="text-[0.65rem] leading-none font-medium tracking-tight">
                   {item.label}

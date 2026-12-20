@@ -2,12 +2,26 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
+import {
+  BEAT,
+  DURATION,
+  EASE_EDITORIAL,
+  VIEWPORT_ONCE,
+  revealTransform,
+} from "@/lib/motion";
 
 type FadeInProps = {
   children: ReactNode;
   delay?: number;
   direction?: "up" | "down" | "left" | "right" | "none";
+  distance?: number;
+  scale?: number;
   duration?: number;
+  viewport?: {
+    once?: boolean;
+    amount?: "some" | "all" | number;
+    margin?: string;
+  };
   className?: string;
 };
 
@@ -15,25 +29,25 @@ export function FadeIn({
   children,
   delay = 0,
   direction = "up",
-  duration = 0.5,
+  distance = 22,
+  scale = 1,
+  duration = DURATION.reveal,
+  viewport = VIEWPORT_ONCE,
   className = "",
 }: FadeInProps) {
   const shouldReduceMotion = useReducedMotion();
 
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   const getOffset = () => {
+    if (shouldReduceMotion) return { x: 0, y: 0 };
     switch (direction) {
       case "up":
-        return { y: 24, x: 0 };
+        return { x: 0, y: distance };
       case "down":
-        return { y: -24, x: 0 };
+        return { x: 0, y: -distance };
       case "left":
-        return { x: 24, y: 0 };
+        return { x: distance, y: 0 };
       case "right":
-        return { x: -24, y: 0 };
+        return { x: -distance, y: 0 };
       case "none":
       default:
         return { x: 0, y: 0 };
@@ -44,13 +58,23 @@ export function FadeIn({
 
   return (
     <motion.div
-      initial={{ opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
+      initial={{
+        opacity: 0,
+        transform: revealTransform(
+          offset.x,
+          offset.y,
+          shouldReduceMotion ? 1 : scale,
+        ),
+      }}
+      whileInView={{
+        opacity: 1,
+        transform: revealTransform(0, 0, 1),
+      }}
+      viewport={viewport}
       transition={{
-        duration,
-        delay,
-        ease: [0.25, 0.1, 0.25, 1.0], // smooth cubic-bezier
+        duration: shouldReduceMotion ? BEAT.micro : duration,
+        delay: shouldReduceMotion ? 0 : delay,
+        ease: EASE_EDITORIAL,
       }}
       className={className}
     >

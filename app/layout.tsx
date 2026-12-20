@@ -53,7 +53,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://maopu.com.bd"),
   title: {
-    default: `${profile.name} — Computer Science, Research & Teaching`,
+    default: `${profile.name} — Computer Science, Teaching & Research`,
     template: `%s | ${profile.name}`,
   },
   description: `${profile.name} — ${profile.headline}. ${profile.intro}`,
@@ -97,7 +97,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `${profile.name} — Computer Science, Research & Teaching`,
+    title: `${profile.name} — Computer Science, Teaching & Research`,
     description: profile.intro,
     url: "https://maopu.com.bd",
     siteName: profile.name,
@@ -106,7 +106,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — Computer Science, Research & Teaching`,
+    title: `${profile.name} — Computer Science, Teaching & Research`,
     description: profile.intro,
     creator: "@maopu2001",
   },

@@ -12,10 +12,22 @@ import {
   Layers,
   Cpu,
 } from "lucide-react";
+import { ApertureReveal } from "@/components/animations/ApertureReveal";
+import { MaskReveal } from "@/components/animations/MaskReveal";
+import {
+  ProjectToc,
+  ReadingProgressBar,
+} from "@/components/animations/ReadingProgress";
+import { RuleDraw } from "@/components/animations/RuleDraw";
+import {
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/animations/StaggerContainer";
 import { GithubIcon } from "@/components/icons/BrandIcons";
 import { ProjectStructuredData } from "@/components/StructuredData";
 import { getCdnUrl } from "@/lib/cdn";
 import { profile, projects } from "@/lib/content";
+import { STAGGER } from "@/lib/motion";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -116,20 +128,21 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   return (
     <>
+      <ReadingProgressBar />
       <article className="space-y-10 pb-8">
         {/* Back Link */}
         <div>
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-accent-strong active:scale-95"
+            className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-[scale,color] duration-(--duration-press) ease-out hover:text-accent-strong active:scale-[0.97]"
           >
-            <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1" />
+            <ArrowLeft className="size-3.5 transition-transform duration-(--duration-hover) ease-out group-hover:-translate-x-1" />
             <span>Back to All Projects</span>
           </Link>
         </div>
 
         {/* HEADER */}
-        <header className="space-y-4 border-b border-border pb-8">
+        <header className="space-y-4 pb-8">
           <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
             <span className="rounded-full border border-border bg-primary/10 px-3 py-1 font-bold text-accent-strong">
               {project.categoryLabel}
@@ -144,48 +157,60 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
 
           <h1 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            {project.title}
+            <MaskReveal trigger="mount">{project.title}</MaskReveal>
           </h1>
 
           <p className="font-serif text-lg font-medium text-accent-strong sm:text-xl">
             {project.tagline}
           </p>
 
-          {/* Quick Spec Metrics Grid */}
-          <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
-            <div className="rounded-xl border border-border bg-card p-3 font-mono">
-              <span className="block text-[0.65rem] tracking-wider text-muted-foreground uppercase">
-                Domain
-              </span>
-              <span className="block truncate text-xs font-semibold text-foreground">
-                {project.categoryLabel}
-              </span>
-            </div>
-            <div className="rounded-xl border border-border bg-card p-3 font-mono">
-              <span className="block text-[0.65rem] tracking-wider text-muted-foreground uppercase">
-                Timeline
-              </span>
-              <span className="block text-xs font-semibold text-foreground">
-                {project.year}
-              </span>
-            </div>
-            <div className="rounded-xl border border-border bg-card p-3 font-mono">
-              <span className="block text-[0.65rem] tracking-wider text-muted-foreground uppercase">
-                Technologies
-              </span>
-              <span className="block text-xs font-semibold text-foreground">
-                {project.technologies.length} Stack Tools
-              </span>
-            </div>
-            <div className="rounded-xl border border-border bg-card p-3 font-mono">
-              <span className="block text-[0.65rem] tracking-wider text-muted-foreground uppercase">
-                Status
-              </span>
-              <span className="block text-xs font-semibold text-accent-strong">
-                {project.status}
-              </span>
-            </div>
-          </div>
+          {/* Quick Spec Metrics Grid: staggered scale-settle */}
+          <StaggerContainer
+            trigger="mount"
+            staggerDelay={STAGGER.normal}
+            className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4"
+          >
+            <StaggerItem offsetY={10} scale={0.95}>
+              <div className="rounded-xl border border-border bg-card p-3 font-mono">
+                <span className="block text-[0.65rem] tracking-wider text-muted-foreground uppercase">
+                  Domain
+                </span>
+                <span className="block truncate text-xs font-semibold text-foreground">
+                  {project.categoryLabel}
+                </span>
+              </div>
+            </StaggerItem>
+            <StaggerItem offsetY={10} scale={0.95}>
+              <div className="rounded-xl border border-border bg-card p-3 font-mono">
+                <span className="block text-[0.65rem] tracking-wider text-muted-foreground uppercase">
+                  Timeline
+                </span>
+                <span className="block text-xs font-semibold text-foreground">
+                  {project.year}
+                </span>
+              </div>
+            </StaggerItem>
+            <StaggerItem offsetY={10} scale={0.95}>
+              <div className="rounded-xl border border-border bg-card p-3 font-mono">
+                <span className="block text-[0.65rem] tracking-wider text-muted-foreground uppercase">
+                  Technologies
+                </span>
+                <span className="block text-xs font-semibold text-foreground">
+                  {project.technologies.length} Stack Tools
+                </span>
+              </div>
+            </StaggerItem>
+            <StaggerItem offsetY={10} scale={0.95}>
+              <div className="rounded-xl border border-border bg-card p-3 font-mono">
+                <span className="block text-[0.65rem] tracking-wider text-muted-foreground uppercase">
+                  Status
+                </span>
+                <span className="block text-xs font-semibold text-accent-strong">
+                  {project.status}
+                </span>
+              </div>
+            </StaggerItem>
+          </StaggerContainer>
 
           {/* Action buttons */}
           <div className="flex flex-wrap items-center gap-3 pt-3 font-mono text-xs">
@@ -194,7 +219,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 href={project.demo}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground shadow-md shadow-accent/25 transition-all hover:bg-primary-hover active:scale-95"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground shadow-md shadow-accent/25 transition-[scale,background-color] duration-(--duration-press) ease-out hover:bg-primary-hover active:scale-[0.97]"
               >
                 <span>Live Website / App</span>
                 <ExternalLink className="size-3.5" />
@@ -205,18 +230,24 @@ export default async function ProjectDetailPage({ params }: Props) {
                 href={project.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-5 py-2.5 text-foreground shadow-sm transition-all hover:border-accent hover:text-accent-strong active:scale-95"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-5 py-2.5 text-foreground shadow-sm transition-[scale,border-color,color] duration-(--duration-press) ease-out hover:border-accent hover:text-accent-strong active:scale-[0.97]"
               >
                 <GithubIcon className="size-3.5" />
                 <span>Source Repository</span>
               </a>
             )}
           </div>
+          <RuleDraw className="mt-4" />
         </header>
 
-        {/* PROJECT HERO IMAGE */}
+        {/* PROJECT HERO IMAGE: shutter wipe + subtle parallax */}
         {project.image && (
-          <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border bg-muted shadow-sm">
+          <ApertureReveal
+            from="bottom"
+            trigger="mount"
+            delay={0.14}
+            className="relative aspect-video w-full rounded-2xl border border-border bg-muted shadow-sm"
+          >
             <Image
               src={getCdnUrl(project.image)}
               alt={project.title}
@@ -224,9 +255,9 @@ export default async function ProjectDetailPage({ params }: Props) {
               priority
               unoptimized
               sizes="(max-width: 1200px) 100vw, 1000px"
-              className="object-cover"
+              className="object-fill object-top rounded-2xl p-1.5 overflow-hidden"
             />
-          </div>
+          </ApertureReveal>
         )}
 
         {/* CONTENT SECTIONS & SIDEBAR */}
@@ -324,18 +355,9 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <ListCollapse className="size-3.5 text-accent-strong" />
                 <span>On This Page</span>
               </h3>
-              <nav className="flex flex-col space-y-1.5 font-mono text-xs">
-                {tocItems.map((item) => (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-muted-foreground transition-all hover:bg-muted hover:text-accent-strong"
-                  >
-                    <span className="size-1 rounded-full bg-accent-strong" />
-                    <span>{item.label}</span>
-                  </a>
-                ))}
-              </nav>
+              <ProjectToc
+                items={tocItems.map(({ id, label }) => ({ id, label }))}
+              />
             </div>
 
             {/* Tech Stack */}

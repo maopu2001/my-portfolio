@@ -1,34 +1,69 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { profile } from "@/lib/content";
+import { DURATION, EASE_EDITORIAL, EASE_IN_OUT, EASE_OUT } from "@/lib/motion";
 
-/* Replicates aditya-gupta.com.np's GSAP preloader with framer-motion:
-   orange overlay -> blurred letter stagger -> line sweep -> subtitle ->
-   letters scatter out -> overlay slides up. Shown once per session,
-   skipped on reloads and for prefers-reduced-motion users. */
+/* Session preloader: brand overlay -> blurred letter stagger -> line sweep ->
+   subtitle -> letters exit -> overlay slides up. Shown once per session,
+   skipped on reloads and for prefers-reduced-motion users. Cadence preserved
+   at ~4.3s with unified EASE_OUT / EASE_IN_OUT curves and GPU transforms. */
 
 const BRAND = (profile.shortName || profile.name).split("");
-const SUBTITLE = "COMPUTER SCIENCE · RESEARCH · TEACHING";
-
-// GSAP-equivalent easing curves
-const POWER3_OUT = [0.215, 0.61, 0.355, 1] as const;
-const POWER2_IN_OUT = [0.45, 0, 0.55, 1] as const;
-const POWER2_IN = [0.55, 0.06, 0.68, 0.19] as const;
-const POWER4_IN_OUT = [0.77, 0, 0.175, 1] as const;
+const SUBTITLE = "COMPUTER SCIENCE · TEACHING · RESEARCH";
 
 type Phase = "pending" | "playing" | "leaving" | "done";
+export type PreloaderState = "static" | "hold" | "reveal";
 
 declare global {
   interface Window {
+    __preloaderPlaying?: boolean;
+    __preloaderRevealed?: boolean;
     __preloaderDone?: boolean;
   }
+}
+
+function notifyPreloaderReveal() {
+  window.__preloaderRevealed = true;
+  window.dispatchEvent(new Event("preloader:reveal"));
 }
 
 function notifyPreloaderDone() {
   window.__preloaderDone = true;
   window.dispatchEvent(new Event("preloader:done"));
+}
+
+function subscribePreloader(callback: () => void) {
+  window.addEventListener("preloader:reveal", callback);
+  window.addEventListener("preloader:done", callback);
+  return () => {
+    window.removeEventListener("preloader:reveal", callback);
+    window.removeEventListener("preloader:done", callback);
+  };
+}
+
+function getPreloaderSnapshot(): PreloaderState {
+  if (typeof window === "undefined") return "static";
+  if (window.__preloaderDone) return "static";
+  if (window.__preloaderRevealed) return "reveal";
+  if (
+    window.__preloaderPlaying ||
+    document.documentElement.classList.contains("preloader-boot")
+  ) {
+    return "hold";
+  }
+  return "static";
+}
+
+function getPreloaderServerSnapshot(): PreloaderState {
+  return "static";
 }
 
 export function Preloader() {
@@ -55,16 +90,23 @@ export function Preloader() {
       return;
     }
 
+    window.__preloaderPlaying = true;
     document.body.style.overflow = "hidden";
     const t: number[] = [];
-    // Timeline mirrors the original GSAP positions:
-    // letters in @0.6, line @1.34, subtitle @1.74, hold, out @2.84, slide @3.43
+    // Cadence preserved: letters in @0.6, line @1.34, subtitle @1.74,
+    // exit + overlay slide @3.43 (Hero begins revealing behind curtain), done @4.30
     t.push(window.setTimeout(() => setPhase("playing"), 0));
-    t.push(window.setTimeout(() => setPhase("leaving"), 3430));
+    t.push(
+      window.setTimeout(() => {
+        notifyPreloaderReveal();
+        setPhase("leaving");
+      }, 3430),
+    );
     t.push(
       window.setTimeout(() => {
         document.body.style.overflow = "";
         sessionStorage.setItem("preloaderSeen", "1");
+        window.__preloaderPlaying = false;
         notifyPreloaderDone();
         setPhase("done");
       }, 4300),
@@ -85,10 +127,14 @@ export function Preloader() {
     <motion.div
       className="preloader-overlay"
       aria-hidden="true"
-      initial={{ y: 0 }}
-      animate={leaving ? { y: "-100%" } : { y: 0 }}
+      initial={{ transform: "translate3d(0, 0, 0)" }}
+      animate={{
+        transform: leaving
+          ? "translate3d(0, -100%, 0)"
+          : "translate3d(0, 0, 0)",
+      }}
       transition={
-        leaving ? { duration: 0.8, ease: [...POWER4_IN_OUT] } : undefined
+        leaving ? { duration: 0.8, ease: EASE_IN_OUT } : undefined
       }
     >
       <div className="preloader-grain" />
@@ -103,28 +149,26 @@ export function Preloader() {
               variants={{
                 hidden: {
                   opacity: 0,
-                  y: 40,
-                  scale: 0.85,
-                  filter: "blur(12px)",
+                  transform: "translate3d(0, 24px, 0) scale(0.94)",
+                  filter: "blur(6px)",
                 },
                 visible: {
                   opacity: 1,
-                  y: 0,
-                  scale: 1,
+                  transform: "translate3d(0, 0, 0) scale(1)",
                   filter: "blur(0px)",
                   transition: {
                     duration: 0.8,
-                    ease: [...POWER3_OUT],
+                    ease: EASE_EDITORIAL,
                     delay: 0.6 + i * 0.08,
                   },
                 },
                 out: {
                   opacity: 0,
-                  scale: 1.08,
+                  transform: "translate3d(0, 0, 0) scale(1.04)",
                   filter: "blur(4px)",
                   transition: {
-                    duration: 0.5,
-                    ease: [...POWER2_IN],
+                    duration: DURATION.reveal,
+                    ease: EASE_OUT,
                     delay: i * 0.03,
                   },
                 },
@@ -145,13 +189,13 @@ export function Preloader() {
               scaleX: 1,
               transition: {
                 duration: 0.6,
-                ease: [...POWER2_IN_OUT],
+                ease: EASE_IN_OUT,
                 delay: 1.34,
               },
             },
             out: {
               opacity: 0,
-              transition: { duration: 0.3, ease: [...POWER2_IN] },
+              transition: { duration: DURATION.modal, ease: EASE_OUT },
             },
           }}
         />
@@ -161,19 +205,22 @@ export function Preloader() {
           initial="hidden"
           animate={leaving ? "out" : "visible"}
           variants={{
-            hidden: { opacity: 0, y: 20 },
+            hidden: {
+              opacity: 0,
+              transform: "translate3d(0, 14px, 0)",
+            },
             visible: {
               opacity: 1,
-              y: 0,
+              transform: "translate3d(0, 0, 0)",
               transition: {
                 duration: 0.5,
-                ease: [...POWER2_IN_OUT],
+                ease: EASE_EDITORIAL,
                 delay: 1.74,
               },
             },
             out: {
               opacity: 0,
-              transition: { duration: 0.3, ease: [...POWER2_IN] },
+              transition: { duration: DURATION.modal, ease: EASE_OUT },
             },
           }}
         >
@@ -184,20 +231,12 @@ export function Preloader() {
   );
 }
 
-/** True once the preloader has finished (or was skipped) — lets above-the-fold
- *  sections hold their entrance animations until the reveal happens. */
-export function usePreloaderDone() {
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    if (window.__preloaderDone) {
-      const id = window.setTimeout(() => setDone(true), 0);
-      return () => window.clearTimeout(id);
-    }
-    const onDone = () => setDone(true);
-    window.addEventListener("preloader:done", onDone, { once: true });
-    return () => window.removeEventListener("preloader:done", onDone);
-  }, []);
-
-  return done;
+/** Syncs Hero entrance with the session preloader without causing a
+ *  visible flash-to-hidden when the preloader is skipped. */
+export function usePreloaderState(): PreloaderState {
+  return useSyncExternalStore(
+    subscribePreloader,
+    getPreloaderSnapshot,
+    getPreloaderServerSnapshot,
+  );
 }
