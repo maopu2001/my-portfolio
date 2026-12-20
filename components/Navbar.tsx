@@ -6,6 +6,7 @@ import { Home, FolderGit2, BookOpen, User, Mail, Search } from "lucide-react";
 import { openCommandPalette } from "@/components/CommandPalette";
 import { ThemeCustomizer } from "@/components/ThemeCustomizer";
 import { profile } from "@/lib/content";
+import { Portrait } from "./Portrait";
 
 // Complete desktop navigation items (Home is represented by brand logo)
 const DESKTOP_NAV_ITEMS = [
@@ -37,15 +38,15 @@ export function Navbar() {
       {/* 1. DESKTOP FLOATING NAVBAR (lg+) - Full, spacious, comfortable proportions */}
       <header className="fixed inset-x-0 top-5 z-50 flex justify-center px-4 max-lg:hidden">
         <div className="absolute inset-x-0 -top-5 h-22 bg-linear-to-b from-background to-background/0" />
-        <div className="flex h-12 items-center justify-between gap-6 rounded-full border border-border bg-background/90 pr-3 pl-5 shadow-md backdrop-blur-xl transition-all duration-300 hover:border-accent/50 xl:gap-8">
+        <div className="flex h-12 items-center justify-between gap-6 rounded-full border border-border bg-background/90 px-2.5 shadow-md backdrop-blur-xl transition-all duration-300 hover:border-accent/50 xl:gap-8">
           {/* Logo / Home Link */}
           <Link
             href="/"
-            className="group flex items-center gap-2.5 pr-1 font-mono text-sm tracking-tight text-foreground"
+            className="group flex items-center gap-2.5 text-foreground"
             aria-label={`${profile.name} Home`}
           >
-            <span className="flex size-2.5 animate-pulse rounded-full bg-accent" />
-            <span className="text-sm font-semibold transition-colors group-hover:text-accent-strong xl:text-base">
+            <Portrait variant="header" priority className="size-8" />
+            <span className="font-mono text-sm tracking-tight font-semibold transition-colors group-hover:text-accent-strong xl:text-base">
               {profile.name}
             </span>
           </Link>
@@ -106,10 +107,10 @@ export function Navbar() {
         <div className="absolute inset-x-0 -top-3 h-16 bg-linear-to-b from-background to-background/0" />
         <Link
           href="/"
-          className="pointer-events-auto flex h-10 items-center gap-2 rounded-full border border-border bg-background/90 px-5 py-1.5 font-mono text-xs font-semibold text-foreground shadow-sm backdrop-blur-xl transition-transform active:scale-95"
+          className="pointer-events-auto flex h-10 items-center gap-2 rounded-full border border-border bg-background/90 pl-1.5 pr-4 py-1.5 font-mono text-xs font-semibold text-foreground shadow-sm backdrop-blur-xl transition-transform active:scale-95"
           aria-label={`${profile.name} Home`}
         >
-          <span className="flex size-2 animate-pulse rounded-full bg-accent" />
+          <Portrait variant="header" priority className="size-7" />
           <span>{profile.name}</span>
         </Link>
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { existsSync } from "fs";
 import path from "path";
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Download, Mail } from "lucide-react";
 import {
   GithubIcon,
   LinkedinIcon,
@@ -48,11 +48,12 @@ export default function CVPage() {
           pdfExists ? (
             <a
               href={getCdnUrl(profile.cvUrl)}
-              target="_blank"
+              download="CV_M_Aktaruzzaman_Opu.pdf"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 font-mono text-xs font-semibold text-primary-foreground shadow-md shadow-accent/20 transition-colors hover:bg-primary-hover"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-3.5 py-2 font-mono text-xs font-semibold text-primary-foreground shadow-md shadow-accent/20 transition-colors hover:bg-primary-hover"
             >
-              Curriculum Vitae ↗
+              <Download className="size-4"/>
+              Download CV
             </a>
           ) : undefined
         }
@@ -372,29 +373,29 @@ export default function CVPage() {
                       .includes("undergraduate research thesis"),
                 )
                 .map((item, idx) => (
-                <div
-                  key={idx}
-                  className="space-y-1.5 rounded-xl border border-border bg-card p-4 shadow-sm"
-                >
-                  <div className="flex items-center justify-between font-mono text-xs">
-                    <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-[0.7rem] font-semibold text-accent-strong">
-                      {item.category}
-                    </span>
-                    <span className="text-faint">{item.year}</span>
-                  </div>
-                  <h3 className="font-sans text-sm font-bold text-foreground">
-                    {item.title}
-                  </h3>
-                  {item.organization && (
-                    <p className="font-mono text-[0.72rem] text-faint">
-                      {item.organization}
+                  <div
+                    key={idx}
+                    className="space-y-1.5 rounded-xl border border-border bg-card p-4 shadow-sm"
+                  >
+                    <div className="flex items-center justify-between font-mono text-xs">
+                      <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-[0.7rem] font-semibold text-accent-strong">
+                        {item.category}
+                      </span>
+                      <span className="text-faint">{item.year}</span>
+                    </div>
+                    <h3 className="font-sans text-sm font-bold text-foreground">
+                      {item.title}
+                    </h3>
+                    {item.organization && (
+                      <p className="font-mono text-[0.72rem] text-faint">
+                        {item.organization}
+                      </p>
+                    )}
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      {item.description}
                     </p>
-                  )}
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
+                  </div>
+                ))}
             </div>
           </section>
 
