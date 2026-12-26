@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/content";
 
+export const dynamic = "force-static";
+
 const BASE_URL = "https://maopu.com.bd";
 
 export default function sitemap(): MetadataRoute.Sitemap {

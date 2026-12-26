@@ -44,3 +44,6 @@ next-env.d.ts
 
 
 /graphify-out
+
+# cloudflare wrangler
+.wrangler/

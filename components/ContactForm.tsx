@@ -3,9 +3,16 @@
 import { useState } from "react";
 import * as z from "zod";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { Check, Copy, ExternalLink, Mail } from "lucide-react";
 import { MaskReveal } from "@/components/animations/MaskReveal";
-import { BEAT, DURATION, EASE_EDITORIAL, EASE_OUT, revealTransform } from "@/lib/motion";
+import { profile } from "@/lib/content";
+import {
+  BEAT,
+  DURATION,
+  EASE_EDITORIAL,
+  EASE_OUT,
+  revealTransform,
+} from "@/lib/motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -83,6 +90,38 @@ const initialValues: FormValues = {
   message: "",
 };
 
+const MAILTO_SAFE_LENGTH = 1900;
+
+function buildEmailDraft(data: FormValues) {
+  const recipient = profile.socialLinks.rawEmail;
+  const resolvedSubject =
+    data.subject === "Other" && data.customSubject
+      ? data.customSubject
+      : data.subject;
+  const emailSubject = `${resolvedSubject} — from ${data.fullName}`;
+  const emailBody = [
+    `Name: ${data.fullName}`,
+    `Email: ${data.email}`,
+    `Phone: ${data.phoneNumber || "Not provided"}`,
+    `Organization: ${data.organization || "Not provided"}`,
+    `Subject: ${resolvedSubject}`,
+    "",
+    data.message,
+  ].join("\n");
+
+  const mailtoHref = `mailto:${recipient}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+  const gmailComposeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+  const copyText = `To: ${recipient}\nSubject: ${emailSubject}\n\n${emailBody}`;
+
+  return {
+    resolvedSubject,
+    mailtoHref,
+    gmailComposeHref,
+    copyText,
+    isLongDraft: mailtoHref.length > MAILTO_SAFE_LENGTH,
+  };
+}
+
 export function ContactForm() {
   const shouldReduceMotion = useReducedMotion();
   const [formData, setFormData] = useState<FormValues>(initialValues);
@@ -90,12 +129,13 @@ export function ContactForm() {
     Partial<Record<keyof FormValues, string>>
   >({});
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const [submittedData, setSubmittedData] = useState<FormValues | null>(null);
 
+  const draft = submittedData ? buildEmailDraft(submittedData) : null;
+
   const handleChange = (field: keyof FormValues, value: string) => {
-    setSubmitError(null);
     setFormData((prev) => {
       const next: FormValues = {
         ...prev,
@@ -125,7 +165,7 @@ export function ContactForm() {
     });
   };
 
-  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setHasAttemptedSubmit(true);
 
@@ -143,42 +183,31 @@ export function ContactForm() {
     }
 
     setErrors({});
-    setSubmitError(null);
-    setIsSubmitting(true);
+    setCopied(false);
+    setCopyError(false);
 
+    const { mailtoHref } = buildEmailDraft(validation.data);
+    setSubmittedData(validation.data);
+    window.location.href = mailtoHref;
+  };
+
+  const handleCopyDraft = async () => {
+    if (!draft) return;
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(validation.data),
-      });
-
-      const resData = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          resData?.error || "Failed to send message. Please try again later.",
-        );
-      }
-
-      setSubmittedData(validation.data);
-    } catch (err) {
-      setSubmitError(
-        err instanceof Error
-          ? err.message
-          : "Failed to send message. Please check your network or try again.",
-      );
-    } finally {
-      setIsSubmitting(false);
+      await navigator.clipboard.writeText(draft.copyText);
+      setCopyError(false);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopyError(true);
     }
   };
 
   const handleReset = () => {
     setFormData(initialValues);
     setErrors({});
-    setSubmitError(null);
+    setCopied(false);
+    setCopyError(false);
     setHasAttemptedSubmit(false);
     setSubmittedData(null);
   };
@@ -223,7 +252,9 @@ export function ContactForm() {
                 cx="16"
                 cy="16"
                 r="13"
-                initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
+                initial={
+                  shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }
+                }
                 animate={{ pathLength: 1 }}
                 transition={{
                   duration: shouldReduceMotion ? BEAT.micro : BEAT.editorial,
@@ -232,7 +263,9 @@ export function ContactForm() {
               />
               <motion.path
                 d="M10.5 16.5l3.7 3.7 7.3-7.9"
-                initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
+                initial={
+                  shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }
+                }
                 animate={{ pathLength: 1 }}
                 transition={{
                   duration: shouldReduceMotion ? BEAT.micro : 0.42,
@@ -245,17 +278,15 @@ export function ContactForm() {
           <div className="space-y-1 sm:space-y-2">
             <h3 className="font-serif text-xl font-bold text-foreground sm:text-2xl">
               <MaskReveal trigger="mount" delay={0.1}>
-                Thank you, {submittedData.fullName}!
+                Almost done, {submittedData.fullName}!
               </MaskReveal>
             </h3>
             <p className="mx-auto max-w-2xl text-sm text-muted-foreground">
-              Your message regarding{" "}
+              Your email app should be opening with your draft regarding{" "}
               <span className="font-semibold text-foreground">
-                {submittedData.subject === "Other"
-                  ? submittedData.customSubject
-                  : submittedData.subject}
-              </span>{" "}
-              has been received.
+                {draft?.resolvedSubject}
+              </span>
+              . Press Send there to deliver your message.
             </p>
           </div>
 
@@ -284,15 +315,68 @@ export function ContactForm() {
             )}
           </div>
 
+          {draft?.isLongDraft && (
+            <p className="mx-auto max-w-md font-mono text-xs text-muted-foreground">
+              Note: This draft is quite long — if your email app truncates it,
+              use &ldquo;Open in Gmail&rdquo; or &ldquo;Copy Message&rdquo;
+              below.
+            </p>
+          )}
+
+          {copyError && (
+            <p className="mx-auto max-w-md font-mono text-xs text-destructive">
+              Could not access clipboard automatically. Please try &ldquo;Open
+              in Gmail&rdquo; instead.
+            </p>
+          )}
+
           <p className="mx-auto text-xs text-muted-foreground">
-            I typically respond within 24–48 hours.
+            Didn&apos;t open automatically? Choose an option below:
           </p>
 
-          <div className="pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            {draft && (
+              <>
+                <a
+                  href={draft.mailtoHref}
+                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                >
+                  <Mail className="size-4" />
+                  <span>Open in Email App</span>
+                </a>
+                <a
+                  href={draft.gmailComposeHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                >
+                  <ExternalLink className="size-4" />
+                  <span>Open in Gmail</span>
+                </a>
+              </>
+            )}
             <Button
-              onClick={handleReset}
+              type="button"
+              onClick={handleCopyDraft}
               variant="outline"
-              className="cursor-pointer"
+              className="min-h-[40px] cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="size-4" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="size-4" />
+                </>
+              )}
+            </Button>
+            <Button
+              type="button"
+              onClick={handleReset}
+              variant="ghost"
+              className="min-h-[40px] cursor-pointer"
             >
               Send Another Message
             </Button>
@@ -312,246 +396,248 @@ export function ContactForm() {
           noValidate
           className="space-y-3.5 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 md:p-6"
         >
-      <div className="grid gap-3.5 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <Label
-            htmlFor="fullName"
-            className="font-mono text-xs font-medium text-foreground"
-          >
-            Full Name <span className="text-destructive">*</span>
-          </Label>
-          <Input
-            id="fullName"
-            className="text-sm"
-            placeholder="Enter your full name"
-            value={formData.fullName}
-            onChange={(e) => handleChange("fullName", e.target.value)}
-            aria-invalid={hasAttemptedSubmit ? !!errors.fullName : false}
-            aria-describedby={
-              hasAttemptedSubmit && errors.fullName
-                ? "fullName-error"
-                : undefined
-            }
-          />
-          {hasAttemptedSubmit && errors.fullName && (
-            <p
-              id="fullName-error"
-              className="fade-enter font-mono text-xs text-destructive"
-            >
-              {errors.fullName}
-            </p>
-          )}
-        </div>
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label
+                htmlFor="fullName"
+                className="font-mono text-xs font-medium text-foreground"
+              >
+                Full Name <span className="text-destructive">*</span>
+              </Label>
+              <Input
+                id="fullName"
+                className="text-sm"
+                placeholder="Enter your full name"
+                value={formData.fullName}
+                onChange={(e) => handleChange("fullName", e.target.value)}
+                aria-invalid={hasAttemptedSubmit ? !!errors.fullName : false}
+                aria-describedby={
+                  hasAttemptedSubmit && errors.fullName
+                    ? "fullName-error"
+                    : undefined
+                }
+              />
+              {hasAttemptedSubmit && errors.fullName && (
+                <p
+                  id="fullName-error"
+                  className="fade-enter font-mono text-xs text-destructive"
+                >
+                  {errors.fullName}
+                </p>
+              )}
+            </div>
 
-        <div className="space-y-1.5">
-          <Label
-            htmlFor="email"
-            className="font-mono text-xs font-medium text-foreground"
-          >
-            Email Address <span className="text-destructive">*</span>
-          </Label>
-          <Input
-            id="email"
-            className="text-sm"
-            type="email"
-            placeholder="contact@example.com"
-            value={formData.email}
-            onChange={(e) => handleChange("email", e.target.value)}
-            aria-invalid={hasAttemptedSubmit ? !!errors.email : false}
-            aria-describedby={
-              hasAttemptedSubmit && errors.email ? "email-error" : undefined
-            }
-          />
-          {hasAttemptedSubmit && errors.email && (
-            <p id="email-error" className="fade-enter font-mono text-xs text-destructive">
-              {errors.email}
-            </p>
-          )}
-        </div>
-      </div>
+            <div className="space-y-1.5">
+              <Label
+                htmlFor="email"
+                className="font-mono text-xs font-medium text-foreground"
+              >
+                Email Address <span className="text-destructive">*</span>
+              </Label>
+              <Input
+                id="email"
+                className="text-sm"
+                type="email"
+                placeholder="contact@example.com"
+                value={formData.email}
+                onChange={(e) => handleChange("email", e.target.value)}
+                aria-invalid={hasAttemptedSubmit ? !!errors.email : false}
+                aria-describedby={
+                  hasAttemptedSubmit && errors.email ? "email-error" : undefined
+                }
+              />
+              {hasAttemptedSubmit && errors.email && (
+                <p
+                  id="email-error"
+                  className="fade-enter font-mono text-xs text-destructive"
+                >
+                  {errors.email}
+                </p>
+              )}
+            </div>
+          </div>
 
-      <div className="grid gap-3.5 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <Label
-            htmlFor="phoneNumber"
-            className="font-mono text-xs text-muted-foreground"
-          >
-            Contact Number{" "}
-            <span className="font-normal text-muted-foreground">
-              (Optional)
-            </span>
-          </Label>
-          <PhoneInput
-            id="phoneNumber"
-            className="*:text-sm"
-            placeholder="01XXXXXXXXX"
-            value={formData.phoneNumber}
-            defaultCountry="BD"
-            onChange={(val) => handleChange("phoneNumber", val || "")}
-          />
-          {hasAttemptedSubmit && errors.phoneNumber && (
-            <p className="fade-enter font-mono text-xs text-destructive">
-              {errors.phoneNumber}
-            </p>
-          )}
-        </div>
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label
+                htmlFor="phoneNumber"
+                className="font-mono text-xs text-muted-foreground"
+              >
+                Contact Number{" "}
+                <span className="font-normal text-muted-foreground">
+                  (Optional)
+                </span>
+              </Label>
+              <PhoneInput
+                id="phoneNumber"
+                className="*:text-sm"
+                placeholder="01XXXXXXXXX"
+                value={formData.phoneNumber}
+                defaultCountry="BD"
+                onChange={(val) => handleChange("phoneNumber", val || "")}
+              />
+              {hasAttemptedSubmit && errors.phoneNumber && (
+                <p className="fade-enter font-mono text-xs text-destructive">
+                  {errors.phoneNumber}
+                </p>
+              )}
+            </div>
 
-        <div className="space-y-1.5">
-          <Label
-            htmlFor="organization"
-            className="font-mono text-xs text-muted-foreground"
-          >
-            Organization{" "}
-            <span className="font-normal text-muted-foreground">
-              (Optional)
-            </span>
-          </Label>
-          <Input
-            id="organization"
-            className="text-sm"
-            placeholder="University or Company"
-            value={formData.organization}
-            onChange={(e) => handleChange("organization", e.target.value)}
-          />
-        </div>
-      </div>
+            <div className="space-y-1.5">
+              <Label
+                htmlFor="organization"
+                className="font-mono text-xs text-muted-foreground"
+              >
+                Organization{" "}
+                <span className="font-normal text-muted-foreground">
+                  (Optional)
+                </span>
+              </Label>
+              <Input
+                id="organization"
+                className="text-sm"
+                placeholder="University or Company"
+                value={formData.organization}
+                onChange={(e) => handleChange("organization", e.target.value)}
+              />
+            </div>
+          </div>
 
-      <div className="space-y-1.5">
-        <Label
-          htmlFor="subject"
-          className="font-mono text-xs font-medium text-foreground"
-        >
-          Subject <span className="text-destructive">*</span>
-        </Label>
-        <Select
-          value={formData.subject}
-          onValueChange={(val) => handleChange("subject", val || "")}
-        >
-          <SelectTrigger
-            id="subject"
-            className="w-full text-left"
-            aria-invalid={hasAttemptedSubmit ? !!errors.subject : false}
-          >
-            <SelectValue placeholder="Select a topic of inquiry..." />
-          </SelectTrigger>
-          <SelectContent>
-            {subjects.map((sub) => (
-              <SelectItem key={sub} value={sub} className="text-sm">
-                {sub}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        {hasAttemptedSubmit && errors.subject && (
-          <p id="subject-error" className="fade-enter font-mono text-xs text-destructive">
-            {errors.subject}
-          </p>
-        )}
-      </div>
-
-      <AnimatePresence>
-        {formData.subject === "Other" && (
-          <motion.div
-            initial={
-              shouldReduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, height: 0 }
-            }
-            animate={
-              shouldReduceMotion
-                ? { opacity: 1 }
-                : { opacity: 1, height: "auto" }
-            }
-            exit={
-              shouldReduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, height: 0 }
-            }
-            transition={{
-              duration: shouldReduceMotion
-                ? DURATION.popover
-                : DURATION.dropdown,
-              ease: EASE_OUT,
-            }}
-            className="space-y-1.5 overflow-hidden"
-          >
+          <div className="space-y-1.5">
             <Label
-              htmlFor="customSubject"
+              htmlFor="subject"
               className="font-mono text-xs font-medium text-foreground"
             >
-              Specify Subject <span className="text-destructive">*</span>
+              Subject <span className="text-destructive">*</span>
             </Label>
-            <Input
-              id="customSubject"
+            <Select
+              value={formData.subject}
+              onValueChange={(val) => handleChange("subject", val || "")}
+            >
+              <SelectTrigger
+                id="subject"
+                className="w-full text-left"
+                aria-invalid={hasAttemptedSubmit ? !!errors.subject : false}
+              >
+                <SelectValue placeholder="Select a topic of inquiry..." />
+              </SelectTrigger>
+              <SelectContent>
+                {subjects.map((sub) => (
+                  <SelectItem key={sub} value={sub} className="text-sm">
+                    {sub}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            {hasAttemptedSubmit && errors.subject && (
+              <p
+                id="subject-error"
+                className="fade-enter font-mono text-xs text-destructive"
+              >
+                {errors.subject}
+              </p>
+            )}
+          </div>
+
+          <AnimatePresence>
+            {formData.subject === "Other" && (
+              <motion.div
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, height: 0 }
+                }
+                animate={
+                  shouldReduceMotion
+                    ? { opacity: 1 }
+                    : { opacity: 1, height: "auto" }
+                }
+                exit={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, height: 0 }
+                }
+                transition={{
+                  duration: shouldReduceMotion
+                    ? DURATION.popover
+                    : DURATION.dropdown,
+                  ease: EASE_OUT,
+                }}
+                className="space-y-1.5 overflow-hidden"
+              >
+                <Label
+                  htmlFor="customSubject"
+                  className="font-mono text-xs font-medium text-foreground"
+                >
+                  Specify Subject <span className="text-destructive">*</span>
+                </Label>
+                <Input
+                  id="customSubject"
+                  className="text-sm"
+                  placeholder="What would you like to discuss?"
+                  value={formData.customSubject}
+                  onChange={(e) =>
+                    handleChange("customSubject", e.target.value)
+                  }
+                  aria-invalid={
+                    hasAttemptedSubmit ? !!errors.customSubject : false
+                  }
+                  aria-describedby={
+                    hasAttemptedSubmit && errors.customSubject
+                      ? "customSubject-error"
+                      : undefined
+                  }
+                />
+                {hasAttemptedSubmit && errors.customSubject && (
+                  <p
+                    id="customSubject-error"
+                    className="fade-enter font-mono text-xs text-destructive"
+                  >
+                    {errors.customSubject}
+                  </p>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <div className="space-y-1.5">
+            <Label
+              htmlFor="message"
+              className="font-mono text-xs font-medium text-foreground"
+            >
+              Message <span className="text-destructive">*</span>
+            </Label>
+            <Textarea
+              id="message"
               className="text-sm"
-              placeholder="What would you like to discuss?"
-              value={formData.customSubject}
-              onChange={(e) => handleChange("customSubject", e.target.value)}
-              aria-invalid={hasAttemptedSubmit ? !!errors.customSubject : false}
+              rows={3}
+              placeholder="Share details about the academic/Lecturer position, research collaboration, or question..."
+              value={formData.message}
+              onChange={(e) => handleChange("message", e.target.value)}
+              aria-invalid={hasAttemptedSubmit ? !!errors.message : false}
               aria-describedby={
-                hasAttemptedSubmit && errors.customSubject
-                  ? "customSubject-error"
+                hasAttemptedSubmit && errors.message
+                  ? "message-error"
                   : undefined
               }
             />
-            {hasAttemptedSubmit && errors.customSubject && (
+            {hasAttemptedSubmit && errors.message && (
               <p
-                id="customSubject-error"
+                id="message-error"
                 className="fade-enter font-mono text-xs text-destructive"
               >
-                {errors.customSubject}
+                {errors.message}
               </p>
             )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
 
-      <div className="space-y-1.5">
-        <Label
-          htmlFor="message"
-          className="font-mono text-xs font-medium text-foreground"
-        >
-          Message <span className="text-destructive">*</span>
-        </Label>
-        <Textarea
-          id="message"
-          className="text-sm"
-          rows={3}
-          placeholder="Share details about the academic/Lecturer position, research collaboration, or question..."
-          value={formData.message}
-          onChange={(e) => handleChange("message", e.target.value)}
-          aria-invalid={hasAttemptedSubmit ? !!errors.message : false}
-          aria-describedby={
-            hasAttemptedSubmit && errors.message ? "message-error" : undefined
-          }
-        />
-        {hasAttemptedSubmit && errors.message && (
-          <p id="message-error" className="fade-enter font-mono text-xs text-destructive">
-            {errors.message}
-          </p>
-        )}
-      </div>
-
-      {submitError && (
-        <div className="rounded-xl border border-destructive/30 bg-background/50 p-3 font-mono text-xs text-destructive">
-          {submitError}
-        </div>
-      )}
-
-      <Button
-        type="submit"
-        disabled={isSubmitting}
-        className="min-h-[44px] w-full min-w-36 cursor-pointer sm:w-auto"
-      >
-        {isSubmitting ? (
-          <>
-            <Loader2 className="size-4 animate-spin" />
-            <span>Sending...</span>
-          </>
-        ) : (
-          "Send Message"
-        )}
-      </Button>
+          <Button
+            type="submit"
+            className="min-h-[44px] w-full min-w-36 cursor-pointer sm:w-auto"
+          >
+            <Mail className="size-4" />
+            <span>Open in Email App</span>
+          </Button>
         </motion.form>
       )}
     </AnimatePresence>
